@@ -8,7 +8,7 @@
   position: relative;
   overflow-x: clip;
   border-bottom: 1px solid var(--line);
-  padding-block: clamp(96px, 11vw, 150px) 0;
+  padding-block: clamp(88px, 8vw, 108px) 0;
 }
 
 .grid {
@@ -26,9 +26,9 @@
 
 .headline {
   margin: 0;
-  font-size: clamp(3rem, 1.5rem + 7.2vw, 7.5rem);
-  line-height: 0.88;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.8rem, 1.4rem + 5.6vw, 5.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.042em;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -75,7 +75,7 @@
 }
 
 .lede {
-  margin: clamp(26px, 3vw, 40px) 0 0;
+  margin: clamp(20px, 2.2vw, 28px) 0 0;
   max-width: 34ch;
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
@@ -90,8 +90,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: clamp(16px, 2vw, 26px);
-  margin-top: clamp(30px, 3.4vw, 44px);
+  gap: clamp(14px, 1.8vw, 22px);
+  margin-top: clamp(22px, 2.4vw, 32px);
 }
 .note {
   font-family: var(--font-mono);
@@ -154,7 +154,7 @@
 .routes {
   position: relative;
   z-index: 3;
-  margin-top: clamp(44px, 5vw, 76px);
+  margin-top: clamp(32px, 3.8vw, 52px);
   padding-inline: var(--edge);
   display: grid;
   grid-template-columns: 1fr;
@@ -288,7 +288,7 @@
 
 @media (min-width: 1024px) {
   .section {
-    padding-block: clamp(120px, 12vw, 176px) 0;
+    padding-block: clamp(92px, 7.2vw, 112px) 0;
   }
   .grid {
     grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
@@ -304,16 +304,18 @@
   .media {
     grid-column: 2;
     grid-row: 1;
-    margin-left: clamp(-180px, -9vw, -60px);
+    margin-left: clamp(-140px, -7vw, -48px);
   }
   .frame {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
+    max-height: min(600px, calc(100svh - 160px));
+    width: 100%;
   }
   .headline {
     /* let the long line run past the gutter into the photo */
-    width: min(132%, calc(100% + 190px));
+    width: min(124%, calc(100% + 140px));
   }
   .lede {
-    max-width: 30ch;
+    max-width: 32ch;
   }
 }

@@ -70,23 +70,21 @@ export default function Hero() {
         </div>
 
         <div className={s.media}>
-          <Reveal y={32} delay={0.1}>
-            <div className={s.frame}>
-              <Parallax speed={0.12} className={s.frameInner}>
-                <Image
-                  src="/img/hero.jpg"
-                  alt="Aerial view of the Screamin' Wheels & Blades mobile roller rink set up and full of skaters."
-                  width={960}
-                  height={1200}
-                  priority
-                  sizes="(max-width: 1023px) 100vw, 54vw"
-                  className={s.img}
-                />
-              </Parallax>
-              <div className={s.scrim} aria-hidden="true" />
-              <p className={s.caption}>The rink, from above — Charlotte, NC</p>
-            </div>
-          </Reveal>
+          <div className={s.frame}>
+            <Parallax speed={0.08} className={s.frameInner}>
+              <Image
+                src="/img/hero.jpg"
+                alt="Aerial view of the Screamin' Wheels & Blades mobile roller rink set up and full of skaters."
+                width={600}
+                height={600}
+                priority
+                sizes="(max-width: 1023px) 100vw, 54vw"
+                className={s.img}
+              />
+            </Parallax>
+            <div className={s.scrim} aria-hidden="true" />
+            <p className={s.caption}>The rink, from above — Charlotte, NC</p>
+          </div>
         </div>
       </div>
 

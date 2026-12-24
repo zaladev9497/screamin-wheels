@@ -142,8 +142,8 @@ export default function CorporatePage() {
               <Image
                 src="/img/hero.jpg"
                 alt="Aerial view of a Screamin' Wheels and Blades mobile roller rink set up outdoors, skaters circling inside the fenced perimeter."
-                width={960}
-                height={1200}
+                width={600}
+                height={600}
                 priority
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className={styles.heroImg}

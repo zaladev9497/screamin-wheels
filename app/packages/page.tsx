@@ -144,8 +144,8 @@ export default function PackagesPage() {
                   <Image
                     src="/img/hero.jpg"
                     alt="Aerial view of the full SWB mobile roller rink with fencing and skaters"
-                    width={960}
-                    height={1200}
+                    width={600}
+                    height={600}
                     sizes="(max-width: 899px) 92vw, 52vw"
                     className={s.pkgImg}
                   />

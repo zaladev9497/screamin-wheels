@@ -404,13 +404,16 @@ a:focus-visible {
 }
 
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-transform: none;
   color: var(--flame);
+  padding-left: 10px;
+  border-left: 2px solid var(--flame);
 }
 
 /* Buttons: a credential, not a bubble. Mono uppercase label, generous
@@ -428,7 +431,7 @@ a:focus-visible {
   min-height: 54px;
   padding: 0 clamp(26px, 2.6vw, 38px);
   border: 1px solid var(--btn-line);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-sm);
   background-color: var(--btn-bg);
   color: var(--btn-fg);
   font-family: var(--font-mono);

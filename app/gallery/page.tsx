@@ -25,7 +25,6 @@ export default function GalleryPage() {
         <div className="container">
           <div className={s.mastheadGrid}>
             <div className={s.mastheadMain}>
-              <p className="eyebrow">Event Gallery</p>
               <SplitText
                 as="h1"
                 text="What it looks like when the rink lands."
@@ -94,7 +93,6 @@ export default function GalleryPage() {
 
             <div className={s.filmText}>
               <Reveal>
-                <p className="eyebrow">Featured</p>
                 <h2 id="film-title" className={s.filmTitle}>
                   The Charlotte spot
                 </h2>
@@ -146,7 +144,6 @@ export default function GalleryPage() {
         <div className="container">
           <div className={s.socialGrid}>
             <Reveal className={s.socialText}>
-              <p className="eyebrow">Keep up</p>
               <h2 id="social-title" className={s.handle}>
                 @popupandroll
               </h2>

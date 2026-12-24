@@ -57,43 +57,18 @@
 }
 
 .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  padding: 8px 16px 8px 12px;
-  border: 1px solid var(--flame);
-  border-radius: var(--r-pill);
-  background-color: var(--flame-dim);
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  font-weight: 700;
-  letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  display: inline-block;
+  padding-left: 12px;
+  border-left: 2px solid var(--flame);
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  letter-spacing: -0.005em;
   color: var(--flame-hi);
 }
 
-.badgeDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--flame);
-  animation: pulse 2.4s var(--ease-in-out) infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.8);
-  }
-}
-
 .title {
-  margin-top: clamp(18px, 2.4vw, 28px);
+  margin-top: 0;
   font-size: var(--fs-d1);
   line-height: 0.95;
   letter-spacing: var(--ls-d1);
@@ -650,33 +625,37 @@
 }
 
 .tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-3);
+  display: grid;
+  grid-template-columns: 1fr;
   margin-top: clamp(26px, 3vw, 38px);
+  border-top: 1px solid var(--line-hi);
 }
 
 .tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 11px 20px;
-  border: 1px solid var(--line-hi);
-  border-radius: var(--r-pill);
-  background-color: var(--bg-card);
-  font-size: var(--fs-sm);
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-body);
   font-weight: 600;
   color: var(--ink);
   transition:
-    border-color var(--t-fast) var(--ease-out),
     color var(--t-fast) var(--ease-out),
-    background-color var(--t-fast) var(--ease-out);
+    padding-left var(--t-fast) var(--ease-out);
+}
+
+.tagIndex {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  color: var(--flame);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .tag:hover {
-    border-color: var(--flame);
-    background-color: var(--flame-dim);
     color: var(--flame-hi);
+    padding-left: 10px;
   }
 }
 
@@ -808,10 +787,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .badgeDot {
-    animation: none;
-  }
-
   .tile:hover {
     transform: none;
   }

@@ -19,7 +19,7 @@ export default function WhoWeAre() {
         <div className={s.labelCol}>
           <Reveal y={10}>
             <p className={s.label} id="who-we-are-title">
-              <span>01</span> / Who we are
+              Who we are
             </p>
           </Reveal>
         </div>

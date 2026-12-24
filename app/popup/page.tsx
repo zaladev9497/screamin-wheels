@@ -92,13 +92,6 @@ export default function PopupPage() {
       <section className={styles.hero} aria-label="Pop-Up Skate Experience">
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroType}>
-            <Reveal y={10}>
-              <p className={styles.badge}>
-                <span className={styles.badgeDot} aria-hidden="true" />
-                Pop-Up Skate Experience
-              </p>
-            </Reveal>
-
             <SplitText
               as="h1"
               className={styles.title}
@@ -267,7 +260,6 @@ export default function PopupPage() {
       <section className={styles.kit} aria-labelledby="popup-kit">
         <div className={`container ${styles.kitInner}`}>
           <Reveal className={styles.kitHead}>
-            <p className="eyebrow">What rolls up</p>
             <h2 id="popup-kit" className={styles.kitTitle}>
               Five things arrive. Nothing else is asked of you.
             </h2>
@@ -323,7 +315,6 @@ export default function PopupPage() {
 
           <div className={styles.whoText}>
             <Reveal>
-              <p className="eyebrow">Ideal for</p>
               <h2 id="popup-who" className={styles.whoTitle}>
                 Mostly one-offs. Always memorable.
               </h2>
@@ -335,9 +326,14 @@ export default function PopupPage() {
             </Reveal>
 
             <Stagger className={styles.tags} gap={0.05}>
-              {FOR.map((tag) => (
+              {FOR.map((tag, i) => (
                 <Reveal key={tag}>
-                  <span className={styles.tag}>{tag}</span>
+                  <span className={styles.tag}>
+                    <span className={styles.tagIndex} aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {tag}
+                  </span>
                 </Reveal>
               ))}
             </Stagger>

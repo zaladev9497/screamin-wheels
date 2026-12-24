@@ -24,25 +24,6 @@
   max-width: 44rem;
 }
 
-.kicker {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: clamp(22px, 2.6vw, 34px);
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-.kicker::before {
-  content: "";
-  width: clamp(28px, 4vw, 56px);
-  height: 1px;
-  background: var(--flame);
-  flex: none;
-}
-
 .headline {
   margin: 0;
   font-size: clamp(3rem, 1.5rem + 7.2vw, 7.5rem);

@@ -32,7 +32,7 @@ export default function Reviews() {
     <section className={s.section} aria-labelledby="reviews-title">
       <div className={s.head}>
         <p className={s.eyebrowRow} id="reviews-title">
-          <span>05</span> / Reviews
+          Client reviews
         </p>
         <p className={s.headMeta}>Six years with the same client</p>
       </div>

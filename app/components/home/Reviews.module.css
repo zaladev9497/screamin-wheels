@@ -23,21 +23,15 @@
 }
 .eyebrowRow {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.eyebrowRow span {
-  color: var(--flame);
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--ink-2);
 }
 .headMeta {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
   color: var(--ink-3);
 }
 

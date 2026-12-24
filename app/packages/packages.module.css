@@ -149,17 +149,16 @@
 
 .pkgFlag {
   position: absolute;
-  left: clamp(14px, 1.8vw, 22px);
-  bottom: clamp(14px, 1.8vw, 22px);
-  padding: 7px 13px;
-  border-radius: var(--r-pill);
+  left: 0;
+  bottom: clamp(16px, 2vw, 24px);
+  padding: 7px 14px;
+  border-radius: 0;
   background: var(--flame);
   color: var(--on-flame);
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
   font-weight: 700;
-  letter-spacing: var(--ls-btn);
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
 }
 
 .pkgBody {

@@ -51,11 +51,6 @@ export default function WhatWeBring() {
   return (
     <section className={s.section} aria-labelledby="what-we-bring-title">
       <div className={s.head}>
-        <Reveal y={10}>
-          <p className={s.eyebrowRow}>
-            <span>03</span> / What we bring
-          </p>
-        </Reveal>
         <Reveal>
           <h2 id="what-we-bring-title" className={s.title}>
             The whole rink, in a trailer
@@ -137,7 +132,6 @@ export default function WhatWeBring() {
         </Parallax>
         <div className={s.worksScrim} aria-hidden="true" />
         <div className={s.worksBody}>
-          <p className={s.worksTag}>Optional upgrade</p>
           <h3 className={s.worksTitle}>The Works</h3>
           <p className={s.worksText}>
             A DJ on the mic and event lighting over the floor. It turns a skate session into the

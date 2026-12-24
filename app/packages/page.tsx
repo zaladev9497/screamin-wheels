@@ -55,7 +55,6 @@ export default function PackagesPage() {
         <div className="container">
           <div className={s.mastheadGrid}>
             <div className={s.mastheadMain}>
-              <p className="eyebrow">Packages</p>
               <SplitText
                 as="h1"
                 text="Two ways to put a rink on the ground."
@@ -194,7 +193,6 @@ export default function PackagesPage() {
         <div className="container">
           <div className={s.specHead}>
             <div>
-              <p className="eyebrow">Line by line</p>
               <h2 id="spec-title" className={s.specTitle}>
                 What you get, and what you don&apos;t.
               </h2>
@@ -234,7 +232,6 @@ export default function PackagesPage() {
             </Reveal>
 
             <Reveal delay={0.1} className={s.worksText}>
-              <p className="eyebrow">Add-on</p>
               <h2 id="works-title" className={s.worksTitle}>
                 The Works
               </h2>
@@ -257,7 +254,6 @@ export default function PackagesPage() {
       <section className={s.req} aria-labelledby="req-title">
         <div className="container">
           <div className={s.reqHead}>
-            <p className="eyebrow">Booking requirements</p>
             <h2 id="req-title" className={s.reqTitle}>
               Three things to know before you book.
             </h2>

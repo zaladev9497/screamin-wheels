@@ -46,9 +46,6 @@ export default function Faqs() {
     <section className={s.section} aria-labelledby="faqs-title">
       <div className={s.grid}>
         <div className={s.aside}>
-          <p className={s.eyebrowRow}>
-            <span>06</span> / FAQs
-          </p>
           <h2 id="faqs-title" className={s.title}>
             Before you ask
           </h2>

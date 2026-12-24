@@ -332,7 +332,6 @@ export default function ProposalForm({ variant }: { variant: ProposalVariant }) 
   return (
     <div className={styles.wrap} data-variant={variant}>
       <div className={styles.head}>
-        <p className="eyebrow">{copy.eyebrow}</p>
         <h2 className={styles.heading}>{copy.heading}</h2>
         <p className={styles.lede}>{copy.lede}</p>
       </div>

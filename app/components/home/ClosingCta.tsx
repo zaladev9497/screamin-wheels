@@ -11,9 +11,6 @@ export default function ClosingCta() {
       </div>
 
       <div className={s.inner}>
-        <Reveal y={10}>
-          <p className={s.eyebrowRow}>Next step</p>
-        </Reveal>
         <Reveal>
           <h2 id="closing-title" className={s.title}>
             Tell us about your event

@@ -16,15 +16,16 @@
   margin-bottom: clamp(40px, 5vw, 72px);
 }
 .eyebrowRow {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
-  color: var(--ink-3);
+  display: inline-block;
+  justify-self: start;
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--ink-2);
+  padding-left: 10px;
+  border-left: 2px solid var(--flame);
   margin: 0;
-}
-.eyebrowRow span {
-  color: var(--flame);
 }
 .title {
   margin: 0;
@@ -225,12 +226,16 @@
   max-width: 62rem;
 }
 .worksTag {
+  display: inline-block;
+  justify-self: start;
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  letter-spacing: -0.005em;
   color: var(--signal);
+  padding-left: 10px;
+  border-left: 2px solid var(--signal);
 }
 .worksTitle {
   margin: 0;

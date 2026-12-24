@@ -28,11 +28,6 @@ export default function Owner() {
         </div>
 
         <div className={s.copy}>
-          <Reveal y={10}>
-            <p className={s.eyebrowRow}>
-              <span>04</span> / About the owner
-            </p>
-          </Reveal>
           <Reveal>
             <h2 id="owner-title" className={s.name}>
               Carmen

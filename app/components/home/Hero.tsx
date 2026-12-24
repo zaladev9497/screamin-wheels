@@ -35,10 +35,6 @@ export default function Hero() {
     <section className={s.section} aria-labelledby="hero-title">
       <div className={s.grid}>
         <div className={s.copy}>
-          <Reveal y={12}>
-            <p className={s.kicker}>Charlotte, NC · Mobile roller rink</p>
-          </Reveal>
-
           {/* Line-by-line mask reveal is done in CSS here rather than with
               <SplitText> so each line can carry its own treatment (the third
               line is outlined) and so the above-the-fold h1 needs no JS. */}

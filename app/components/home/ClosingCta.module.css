@@ -31,14 +31,6 @@
   display: grid;
   gap: clamp(20px, 2.6vw, 32px);
 }
-.eyebrowRow {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
-  color: var(--flame);
-}
 .title {
   margin: 0;
   font-size: var(--fs-d2);

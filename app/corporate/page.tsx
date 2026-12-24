@@ -87,14 +87,6 @@ export default function CorporatePage() {
       >
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroType}>
-            <Reveal y={12}>
-              <p className={styles.kicker}>
-                <span className="eyebrow">Corporate &amp; Community</span>
-                <span className={styles.kickerRule} aria-hidden="true" />
-                <span className={styles.kickerMeta}>Skating Experience</span>
-              </p>
-            </Reveal>
-
             <SplitText
               as="h1"
               className={styles.title}
@@ -196,7 +188,6 @@ export default function CorporatePage() {
         <div className={`container ${styles.buildInner}`}>
           <div className={styles.buildHead}>
             <Reveal className={styles.buildIntro}>
-              <p className="eyebrow">Included as standard</p>
               <h2 id="corp-build" className={styles.sectionTitle}>
                 Everything that comes off the truck
               </h2>
@@ -316,7 +307,6 @@ export default function CorporatePage() {
         <div className={`container ${styles.audienceInner}`}>
           <div className={styles.audienceList}>
             <Reveal>
-              <p className="eyebrow">Built for</p>
               <h2 id="corp-audience" className={styles.sectionTitle}>
                 Who books this
               </h2>
@@ -374,7 +364,6 @@ export default function CorporatePage() {
         </div>
         <div className={`container ${styles.worksInner}`}>
           <Reveal className={styles.worksHead}>
-            <p className="eyebrow">Optional upgrade</p>
             <h2 id="corp-works" className={styles.worksTitle}>
               The Works
             </h2>

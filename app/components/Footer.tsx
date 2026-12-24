@@ -88,11 +88,6 @@ export default function Footer() {
       <section className={styles.band} aria-labelledby="footer-cta-title">
         <div className={`container ${styles.bandInner}`}>
           <div>
-            <Reveal>
-              <p className={`eyebrow ${styles.bandEyebrow}`}>
-                Book the 2027 season
-              </p>
-            </Reveal>
             <Reveal delay={0.06}>
               <h2 id="footer-cta-title" className={styles.bandTitle}>
                 We bring the rink.

@@ -1,0 +1,338 @@
+/* Hero — asymmetric editorial split.
+   Copy sits on the container's left edge; the drone photo runs off the right
+   edge of the viewport. The headline overlaps the photo and is kept legible by
+   a feathered scrim rather than a flat overlay. */
+
+.section {
+  --edge: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)));
+  position: relative;
+  overflow-x: clip;
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(96px, 11vw, 150px) 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(40px, 5vw, 64px);
+}
+
+.copy {
+  position: relative;
+  z-index: 3;
+  padding-inline: var(--edge);
+  max-width: 44rem;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: clamp(22px, 2.6vw, 34px);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.kicker::before {
+  content: "";
+  width: clamp(28px, 4vw, 56px);
+  height: 1px;
+  background: var(--flame);
+  flex: none;
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(3rem, 1.5rem + 7.2vw, 7.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+.line {
+  display: block;
+  transform: translateY(102%);
+  animation: lineUp 0.72s var(--ease-expo) forwards;
+}
+.line1 .line {
+  animation-delay: 0.08s;
+}
+.line2 {
+  padding-left: clamp(0px, 3vw, 54px);
+}
+.line2 .line {
+  animation-delay: 0.2s;
+}
+/* Outlined word: the third line reads as a counterpoint, not a shout. */
+.line3 {
+  padding-left: clamp(0px, 6vw, 112px);
+}
+.line3 .line {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 241, 236, 0.46);
+  animation-delay: 0.32s;
+}
+
+@keyframes lineUp {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    transform: none;
+    animation: none;
+  }
+}
+
+.lede {
+  margin: clamp(26px, 3vw, 40px) 0 0;
+  max-width: 34ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--ink-2);
+}
+.lede b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(16px, 2vw, 26px);
+  margin-top: clamp(30px, 3.4vw, 44px);
+}
+.note {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+
+/* ---- media ---------------------------------------------------------- */
+
+.media {
+  position: relative;
+  z-index: 1;
+  align-self: start;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background: var(--bg-raise);
+}
+/* the parallax wrapper fills the frame, with bleed top and bottom */
+.frameInner {
+  position: absolute;
+  inset: -7% 0;
+}
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+/* Feather the left edge into the page so overlapping type stays readable. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--bg) 0%, rgba(10, 10, 11, 0.72) 22%, rgba(10, 10, 11, 0) 62%),
+    linear-gradient(0deg, rgba(10, 10, 11, 0.62) 0%, rgba(10, 10, 11, 0) 40%);
+}
+
+.caption {
+  position: absolute;
+  right: clamp(16px, 2vw, 28px);
+  bottom: clamp(14px, 1.8vw, 22px);
+  z-index: 2;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 236, 0.66);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* ---- routes rail ----------------------------------------------------- */
+
+.routes {
+  position: relative;
+  z-index: 3;
+  margin-top: clamp(44px, 5vw, 76px);
+  padding-inline: var(--edge);
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--line);
+}
+
+.route {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: clamp(14px, 2vw, 28px);
+  padding: clamp(22px, 2.6vw, 32px) 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    padding-left var(--t-base) var(--ease-out),
+    border-color var(--t-base) var(--ease-out);
+}
+.routeIndex {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.16em;
+  color: var(--ink-3);
+  transition: color var(--t-base) var(--ease-out);
+}
+.routeBody {
+  min-width: 0;
+}
+.routeTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: var(--ls-head);
+  line-height: 1.1;
+}
+.arrow {
+  display: inline-block;
+  color: var(--flame);
+  transform: translateX(-6px);
+  opacity: 0;
+  transition:
+    transform var(--t-base) var(--ease-out),
+    opacity var(--t-base) var(--ease-out);
+}
+.routeDesc {
+  margin: 8px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.routePrice {
+  justify-self: end;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 0.9rem + 0.9vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--signal);
+  white-space: nowrap;
+}
+.routePrice small {
+  display: block;
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .route:hover {
+    padding-left: 14px;
+    border-color: var(--line-hi);
+  }
+  .route:hover .routeIndex {
+    color: var(--flame);
+  }
+  .route:hover .arrow {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.route:focus-visible .arrow {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* ---- ticker ---------------------------------------------------------- */
+
+.ticker {
+  margin-top: clamp(40px, 5vw, 72px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-raise);
+  padding-block: 16px;
+}
+.tickItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-inline: 14px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.tickItem::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--flame);
+  flex: none;
+}
+
+/* ---- breakpoints ----------------------------------------------------- */
+
+@media (min-width: 700px) {
+  .routes {
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(32px, 5vw, 72px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-block: clamp(120px, 12vw, 176px) 0;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    align-items: center;
+    gap: 0;
+  }
+  .copy {
+    grid-column: 1;
+    grid-row: 1;
+    padding-right: 0;
+    max-width: none;
+  }
+  .media {
+    grid-column: 2;
+    grid-row: 1;
+    margin-left: clamp(-180px, -9vw, -60px);
+  }
+  .frame {
+    aspect-ratio: 4 / 5;
+  }
+  .headline {
+    /* let the long line run past the gutter into the photo */
+    width: min(132%, calc(100% + 190px));
+  }
+  .lede {
+    max-width: 30ch;
+  }
+}

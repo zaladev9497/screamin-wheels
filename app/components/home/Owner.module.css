@@ -1,0 +1,175 @@
+/* About the Owner — a magazine profile.
+   Portrait anchored to the left page edge, her name set large and cropping over
+   the top of the frame, the story running in a narrow measure beside it. */
+
+.section {
+  --edge: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)));
+  position: relative;
+  padding-block: var(--section-y);
+  background: var(--bg-raise);
+  border-bottom: 1px solid var(--line);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 4vw, 56px);
+  padding-inline: var(--edge);
+}
+
+/* ---- portrait -------------------------------------------------------- */
+
+.portraitCol {
+  position: relative;
+  margin-left: calc(-1 * var(--edge));
+  width: calc(100% + var(--edge));
+}
+.portrait {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+/* the parallax wrapper fills the frame with bleed on both ends */
+.portraitInner {
+  position: absolute;
+  inset: -8% 0;
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+.portraitScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(10, 10, 11, 0.55) 0%, rgba(10, 10, 11, 0) 45%);
+}
+.credit {
+  position: absolute;
+  left: var(--edge);
+  bottom: clamp(14px, 1.8vw, 20px);
+  z-index: 2;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 236, 0.74);
+}
+
+/* vertical rail that runs alongside the portrait */
+.rail {
+  display: none;
+}
+
+/* ---- copy ------------------------------------------------------------ */
+
+.copy {
+  display: grid;
+  gap: clamp(18px, 2.2vw, 26px);
+  align-content: start;
+}
+.eyebrowRow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.eyebrowRow span {
+  color: var(--flame);
+}
+.name {
+  margin: 0;
+  font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.role {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--flame);
+}
+.story {
+  display: grid;
+  gap: clamp(14px, 1.6vw, 20px);
+  max-width: 54ch;
+}
+.story p {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-loose);
+  color: var(--ink-2);
+}
+.story p:first-child::first-letter {
+  float: left;
+  font-size: 3.1em;
+  line-height: 0.78;
+  padding-right: 0.1em;
+  padding-top: 0.06em;
+  font-weight: 800;
+  color: var(--ink);
+}
+.story .pull {
+  margin: clamp(8px, 1.2vw, 14px) 0 0;
+  padding-left: clamp(16px, 2vw, 24px);
+  border-left: 2px solid var(--flame);
+  font-size: var(--fs-h4);
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: var(--ls-head);
+  color: var(--ink);
+  max-width: 34ch;
+}
+.story .sign {
+  margin: clamp(6px, 1vw, 10px) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr);
+    gap: clamp(40px, 5vw, 86px);
+    align-items: center;
+  }
+  .portraitCol {
+    position: sticky;
+    top: 108px;
+    align-self: start;
+  }
+  .portrait {
+    aspect-ratio: 4 / 5;
+  }
+  .rail {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: calc(-1 * clamp(26px, 2.6vw, 40px));
+    writing-mode: vertical-rl;
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0;
+  }
+  /* the name crops back over the portrait's top-right corner */
+  .name {
+    margin-left: clamp(-120px, -7vw, -40px);
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 2px 24px rgba(10, 10, 11, 0.7);
+  }
+}

@@ -1,0 +1,233 @@
+/* Lightbox — modal image viewer. Portal-rendered into document.body. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 3vw, 40px);
+  background:
+    radial-gradient(
+      120% 90% at 50% 0%,
+      rgba(226, 97, 58, 0.09) 0%,
+      transparent 60%
+    ),
+    rgba(6, 6, 7, 0.95);
+  overscroll-behavior: contain;
+}
+
+.dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.6vw, 20px);
+  width: 100%;
+  max-width: 1040px;
+  max-height: 100%;
+}
+
+/* ---- top bar: counter + close ----------------------------------------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.counter {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: var(--ls-mono);
+}
+
+.counterNow {
+  color: var(--signal);
+  font-weight: 700;
+}
+
+.counterSlash,
+.counterAll {
+  color: var(--ink-3);
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 10px 16px;
+  border: 1px solid var(--line-hi);
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--ls-btn);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    background-color var(--t-fast) var(--ease-out);
+}
+
+/* ---- the photo --------------------------------------------------------- */
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.4vw, 18px);
+  min-height: 0;
+}
+
+.frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.img {
+  width: auto;
+  max-width: 100%;
+  max-height: min(66vh, 740px);
+  height: auto;
+  object-fit: contain;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-3) var(--sp-5);
+}
+
+.tag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--flame);
+}
+
+.capText {
+  flex: 1 1 18ch;
+  max-width: var(--measure-tight);
+  font-size: var(--fs-h5);
+  line-height: var(--lh-sub);
+  letter-spacing: var(--ls-head);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+/* ---- bottom rail: prev / next ------------------------------------------ */
+
+.rail {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+}
+
+.nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8em;
+  min-height: 46px;
+  padding: 0 clamp(16px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--ls-btn);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out),
+    background-color var(--t-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .close:hover,
+  .nav:hover {
+    color: var(--ink);
+    border-color: var(--flame);
+    background-color: var(--flame-dim);
+  }
+}
+
+/* ---- motion ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .overlay {
+    animation: lb-fade 240ms var(--ease-out) both;
+  }
+
+  .dialog {
+    animation: lb-rise 420ms var(--ease-out) both;
+  }
+
+  .img {
+    animation: lb-fade 320ms var(--ease-out) both;
+  }
+}
+
+@keyframes lb-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lb-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---- narrow ------------------------------------------------------------ */
+
+@media (max-width: 560px) {
+  .img {
+    max-height: 56vh;
+  }
+
+  .nav span {
+    display: none;
+  }
+
+  .nav {
+    padding: 0 22px;
+  }
+
+  .close span {
+    display: none;
+  }
+
+  .close {
+    padding: 12px;
+  }
+}

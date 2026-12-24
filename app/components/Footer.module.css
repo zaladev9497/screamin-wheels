@@ -1,0 +1,374 @@
+/* =============================================================================
+   Footer.module.css — chrome agent. Component-scoped only.
+   Three movements: the closing CTA band, the ticker, the editorial footer.
+   ========================================================================== */
+
+/* ------------------------------------------------------------- CTA band --- */
+.band {
+  position: relative;
+  border-top: 1px solid var(--line);
+  background-color: var(--bg-raise);
+  overflow: hidden;
+}
+
+.band::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(420px, 48%);
+  height: 2px;
+  background: linear-gradient(90deg, var(--flame), rgba(226, 97, 58, 0));
+}
+
+.bandInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: clamp(36px, 5vw, 80px);
+  padding-block: clamp(64px, 8vw, 128px);
+}
+
+.bandEyebrow {
+  margin-bottom: clamp(18px, 2vw, 26px);
+}
+
+.bandTitle {
+  font-size: clamp(2.25rem, 1.3rem + 4vw, 4.5rem);
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.bandTitle em {
+  font-style: normal;
+  color: var(--flame);
+}
+
+.bandCopy {
+  max-width: 44ch;
+  margin-top: clamp(20px, 2.4vw, 30px);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--ink-2);
+}
+
+.bandActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: clamp(28px, 3vw, 40px);
+}
+
+/* The right rail reads as a price card from a production deck, not a widget. */
+.rail {
+  display: grid;
+  gap: 1px;
+  background-color: var(--line);
+  border: 1px solid var(--line);
+}
+
+.railRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 22px;
+  background-color: var(--bg-raise);
+}
+
+.railLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.railPrice {
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--signal);
+  font-variant-numeric: tabular-nums;
+}
+
+.railNote {
+  padding: 14px 22px;
+  background-color: var(--bg-raise);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* --------------------------------------------------------------- ticker --- */
+.ticker {
+  border-block: 1px solid var(--line);
+  background-color: var(--bg);
+  padding-block: 13px;
+}
+
+.tickerTrack {
+  display: inline-flex;
+  align-items: center;
+}
+
+.tickerItem {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(22px, 3vw, 42px);
+  padding-right: clamp(22px, 3vw, 42px);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.tickerStar {
+  color: var(--flame);
+  flex: 0 0 auto;
+}
+
+/* --------------------------------------------------------------- footer --- */
+.footer {
+  position: relative;
+  background-color: var(--bg);
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 0.8fr));
+  gap: clamp(32px, 4vw, 56px);
+  padding-top: clamp(56px, 6vw, 88px);
+  padding-bottom: clamp(40px, 4vw, 64px);
+}
+
+.brand {
+  max-width: 38ch;
+}
+
+.brandMark {
+  height: 46px;
+  width: auto;
+}
+
+.brandLine {
+  margin-top: 22px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-2);
+}
+
+.brandLine strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.social {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line-hi);
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  transition:
+    color 260ms var(--ease-out),
+    border-color 260ms var(--ease-out),
+    background-color 260ms var(--ease-out),
+    transform 260ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social:hover {
+    color: var(--flame-hi);
+    border-color: var(--flame);
+    background-color: var(--flame-dim);
+    transform: translateY(-2px);
+  }
+}
+
+.colTitle {
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.colList {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.colLink {
+  position: relative;
+  display: inline-block;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  transition:
+    color 240ms var(--ease-out),
+    transform 400ms var(--ease-expo);
+}
+
+.colLink::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -14px;
+  width: 7px;
+  height: 1px;
+  background-color: var(--flame);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 400ms var(--ease-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .colLink:hover {
+    color: var(--ink);
+    transform: translateX(8px);
+  }
+
+  .colLink:hover::before {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.colMeta {
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+.colMetaMono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------- wordmark --- */
+.bigmark {
+  position: relative;
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* SVG so the wordmark always fits its column exactly — never an overflow,
+   never a reflow. The viewBox is 8 units shorter than the baseline, which
+   crops the type against the bottom edge on purpose. */
+.bigmarkSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 1) 22%,
+    rgba(0, 0, 0, 0) 96%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 1) 22%,
+    rgba(0, 0, 0, 0) 96%
+  );
+}
+
+.bigmarkText {
+  font-family: var(--font-display);
+  font-size: 100px;
+  font-weight: 900;
+  fill: rgba(244, 241, 236, 0.07);
+}
+
+.bigmarkStack {
+  display: none;
+}
+
+@media (max-width: 679px) {
+  .bigmarkWide {
+    display: none;
+  }
+
+  .bigmarkStack {
+    display: block;
+  }
+}
+
+/* --------------------------------------------------------------- bottom --- */
+.bottom {
+  border-top: 1px solid var(--line);
+}
+
+.bottomInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 22px calc(22px + env(safe-area-inset-bottom));
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ----------------------------------------------------------- responsive --- */
+@media (max-width: 1023px) {
+  .bandInner {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+    max-width: 46ch;
+  }
+}
+
+@media (max-width: 599px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+
+  .bandActions > * {
+    width: 100%;
+  }
+
+  .railRow {
+    padding: 16px 18px;
+  }
+}

@@ -1,0 +1,586 @@
+/* =============================================================================
+   SWB — Screamin' Wheels & Blades
+   globals.css — design-system foundation ONLY.
+
+   Contains: tokens, reset, base typography, focus states, and exactly five
+   utilities (.container, .eyebrow, .btn*, .sr-only, .u-noscrollbar).
+   Everything else is component-scoped in *.module.css. Do not add global
+   classes here.
+
+   Fonts (Hanken Grotesk 300–900 + Space Mono 400/700) are loaded via <link>
+   in app/layout.tsx. No @import here — it would duplicate the request and
+   block the critical path.
+   ========================================================================== */
+
+/* -----------------------------------------------------------------------------
+   1. TOKENS
+   Canonical values are fixed by DESIGN_CONTRACT.md. Everything under
+   "extensions" is additive and safe to consume from any module.
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  /* --- canonical: surfaces --- */
+  --bg: #0a0a0b;
+  --bg-raise: #121214;
+  --bg-card: #171719;
+  --bg-card-hi: #1f1f22;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-hi: rgba(255, 255, 255, 0.14);
+
+  /* --- canonical: ink --- */
+  --ink: #f4f1ec;
+  --ink-2: #9a948c;
+  --ink-3: #615c56;
+
+  /* --- canonical: accent --- */
+  --flame: #e2613a;
+  --flame-hi: #f47a4e;
+  --flame-dim: rgba(226, 97, 58, 0.14);
+  --signal: #fdf15f;
+  --signal-dim: rgba(253, 241, 95, 0.12);
+
+  /* --- canonical: type families --- */
+  --font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  /* --- canonical: motion + layout --- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --gutter: clamp(20px, 4vw, 56px);
+  --maxw: 1320px;
+
+  /* ======================= EXTENSIONS (additive) ======================= */
+
+  /* --- ink on a flame fill: never pure white, always the page black --- */
+  --on-flame: #0a0a0b;
+  --on-signal: #0a0a0b;
+
+  /* --- fluid type scale ---
+     Display sizes crop large on desktop and stay honest at 390px.
+     Tracking tightens and line-height compresses as size grows. */
+  --fs-d1: clamp(2.75rem, 1.9rem + 3.6vw, 5.5rem); /* 44 → 88 */
+  --fs-d2: clamp(2.25rem, 1.55rem + 2.95vw, 4.25rem); /* 36 → 68 */
+  --fs-d3: clamp(1.875rem, 1.4rem + 2vw, 3.125rem); /* 30 → 50 */
+  --fs-h3: clamp(1.375rem, 1.15rem + 0.95vw, 1.9375rem); /* 22 → 31 */
+  --fs-h4: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem); /* 18 → 22 */
+  --fs-h5: clamp(1rem, 0.96rem + 0.2vw, 1.125rem); /* 16 → 18 */
+  --fs-lead: clamp(1.125rem, 1.04rem + 0.36vw, 1.375rem); /* 18 → 22 */
+  --fs-body: clamp(1rem, 0.97rem + 0.14vw, 1.0625rem); /* 16 → 17 */
+  --fs-sm: 0.9375rem; /* 15 */
+  --fs-meta: 0.8125rem; /* 13 */
+  --fs-micro: 0.6875rem; /* 11 */
+
+  /* --- line-heights --- */
+  --lh-d1: 0.92;
+  --lh-d2: 0.95;
+  --lh-head: 1.06;
+  --lh-sub: 1.22;
+  --lh-lead: 1.45;
+  --lh-body: 1.65;
+  --lh-loose: 1.72;
+
+  /* --- tracking --- */
+  --ls-d1: -0.04em;
+  --ls-d2: -0.034em;
+  --ls-d3: -0.026em;
+  --ls-head: -0.018em;
+  --ls-body: -0.004em;
+  --ls-mono: 0.06em;
+  --ls-eyebrow: 0.2em;
+  --ls-btn: 0.14em;
+
+  /* --- measure --- */
+  --measure: 64ch;
+  --measure-tight: 46ch;
+
+  /* --- spacing (4px base, non-linear at the top end) --- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+  --section-y: clamp(72px, 9vw, 152px);
+  --section-y-tight: clamp(48px, 6vw, 96px);
+
+  /* --- radii: deliberately NOT uniform. Sharp for editorial panels,
+         pill only for controls, soft-large only for media. --- */
+  --r-0: 0px;
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 10px;
+  --r-lg: 18px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* --- elevation: dark-theme shadows are deep and tight, never grey haze --- */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-2: 0 12px 28px -14px rgba(0, 0, 0, 0.8);
+  --shadow-3: 0 32px 64px -24px rgba(0, 0, 0, 0.86);
+  --shadow-flame: 0 14px 34px -16px rgba(226, 97, 58, 0.6);
+  --ring-inset: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  /* --- timing --- */
+  --t-fast: 160ms;
+  --t-base: 320ms;
+  --t-slow: 560ms;
+  --t-xslow: 820ms;
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+
+  /* --- z-index scale --- */
+  --z-under: -1;
+  --z-base: 0;
+  --z-raise: 10;
+  --z-sticky: 100;
+  --z-nav: 200;
+  --z-overlay: 800;
+  --z-modal: 900;
+  --z-top: 1000;
+}
+
+/* -----------------------------------------------------------------------------
+   2. RESET
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* no white flash on first paint or on overscroll */
+  background-color: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100svh;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+}
+
+/* Author-classed lists are layout, not prose — strip the marker. */
+ul[class],
+ol[class] {
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+fieldset {
+  border: 0;
+}
+
+address {
+  font-style: normal;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* -----------------------------------------------------------------------------
+   3. BASE TYPOGRAPHY
+   Editorial by default: confident display sizes, a real optical hierarchy,
+   mono reserved for meta/numbers.
+   -------------------------------------------------------------------------- */
+body {
+  font-family: var(--font-display);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis-weight: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 800;
+  color: var(--ink);
+  text-wrap: balance;
+  font-synthesis-weight: none;
+}
+
+h1 {
+  font-size: var(--fs-d1);
+  line-height: var(--lh-d1);
+  letter-spacing: var(--ls-d1);
+  font-weight: 900;
+}
+
+h2 {
+  font-size: var(--fs-d3);
+  line-height: var(--lh-head);
+  letter-spacing: var(--ls-d3);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-sub);
+  letter-spacing: var(--ls-head);
+  font-weight: 700;
+}
+
+h4 {
+  font-size: var(--fs-h4);
+  line-height: 1.3;
+  letter-spacing: var(--ls-head);
+  font-weight: 700;
+}
+
+h5 {
+  font-size: var(--fs-h5);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+h6 {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  line-height: 1.4;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+p + p {
+  margin-top: 1em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+strong,
+b {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+em,
+i {
+  font-style: italic;
+}
+
+small {
+  font-size: var(--fs-meta);
+  color: var(--ink-2);
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  letter-spacing: 0;
+}
+
+blockquote {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  border-left: 2px solid var(--flame);
+  padding-left: clamp(16px, 2.4vw, 28px);
+  max-width: var(--measure);
+}
+
+blockquote cite {
+  display: block;
+  margin-top: 0.9em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  font-style: normal;
+  color: var(--ink-3);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+/* Prices and stats read as display type, not UI text. */
+time,
+[data-numeric] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* -----------------------------------------------------------------------------
+   4. FOCUS — visible, never removed
+   -------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--flame);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+
+/* Mouse users don't get the ring, keyboard users always do. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.btn:focus-visible,
+a:focus-visible {
+  outline-offset: 3px;
+}
+
+/* -----------------------------------------------------------------------------
+   5. UTILITIES — these five and nothing more
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--flame);
+}
+
+/* Buttons: a credential, not a bubble. Mono uppercase label, generous
+   horizontal padding, pill only because the brand is motion. No gradient,
+   no 8px radius, no drop-shadow glow at rest. */
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink);
+  --btn-line: var(--line-hi);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  min-height: 54px;
+  padding: 0 clamp(26px, 2.6vw, 38px);
+  border: 1px solid var(--btn-line);
+  border-radius: var(--r-pill);
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--ls-btn);
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--t-base) var(--ease-out),
+    border-color var(--t-base) var(--ease-out),
+    color var(--t-base) var(--ease-out),
+    transform var(--t-base) var(--ease-out),
+    box-shadow var(--t-base) var(--ease-out);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.btn--primary {
+  --btn-bg: var(--flame);
+  --btn-fg: var(--on-flame);
+  --btn-line: var(--flame);
+  font-weight: 700;
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink);
+  --btn-line: var(--line-hi);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover {
+    --btn-bg: var(--flame-hi);
+    --btn-line: var(--flame-hi);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-flame);
+  }
+
+  .btn--ghost:hover {
+    --btn-bg: var(--flame-dim);
+    --btn-fg: var(--flame-hi);
+    --btn-line: var(--flame);
+    transform: translateY(-2px);
+  }
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.u-noscrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.u-noscrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* -----------------------------------------------------------------------------
+   6. SELECTION + SCROLLBAR (dark)
+   -------------------------------------------------------------------------- */
+::selection {
+  background-color: var(--flame);
+  color: var(--on-flame);
+  text-shadow: none;
+}
+
+::-moz-selection {
+  background-color: var(--flame);
+  color: var(--on-flame);
+  text-shadow: none;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2e2e33 var(--bg);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #2e2e33;
+  border: 2px solid var(--bg);
+  border-radius: var(--r-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #3f3f46;
+}
+
+::-webkit-scrollbar-corner {
+  background-color: var(--bg);
+}
+
+/* -----------------------------------------------------------------------------
+   7. MOTION PREFERENCES
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+}

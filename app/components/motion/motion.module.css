@@ -1,0 +1,220 @@
+/* ═══════════════════════════════════════════════════════
+   SWB MOTION LIBRARY — component-scoped styles
+   House curve: cubic-bezier(0.16, 1, 0.3, 1)  (--ease-out)
+   Enter-animations are CSS-driven so that
+   `prefers-reduced-motion: reduce` can switch them off
+   declaratively — no inline-style flash, no JS race.
+   ═══════════════════════════════════════════════════════ */
+
+/* ── shared visually-hidden (local, does not depend on globals) ── */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ═══════════ REVEAL / STAGGER ITEM ═══════════ */
+.reveal {
+  --mo-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --mo-y: 24px;
+  --mo-dur: 0.7s;
+  --mo-delay: 0s;
+  opacity: 0;
+  transform: translate3d(0, var(--mo-y), 0);
+  transition:
+    opacity var(--mo-dur) var(--mo-ease) var(--mo-delay),
+    transform var(--mo-dur) var(--mo-ease) var(--mo-delay);
+  will-change: opacity, transform;
+}
+
+.revealIn {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* dropped once the transition has finished — keeps long pages cheap */
+.settled {
+  will-change: auto;
+}
+
+/* ═══════════ SPLIT TEXT ═══════════ */
+.split {
+  --mo-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --mo-dur: 0.8s;
+  --mo-bleed-top: 0.1em;
+  --mo-bleed-bottom: 0.22em;
+}
+
+/* The mask. `vertical-align: top` keeps the glyphs on the exact baseline
+   they would occupy in normal flow; the padding/negative-margin pair buys
+   room for ascenders + descenders without changing the line box height,
+   so there is zero layout shift versus unsplit text. */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-top: var(--mo-bleed-top);
+  padding-bottom: var(--mo-bleed-bottom);
+  margin-top: calc(var(--mo-bleed-top) * -1);
+  margin-bottom: calc(var(--mo-bleed-bottom) * -1);
+}
+
+.maskInner {
+  display: inline-block;
+  transform: translate3d(0, 130%, 0);
+  transition: transform var(--mo-dur) var(--mo-ease) var(--mo-delay, 0s);
+  will-change: transform;
+}
+
+.splitIn .maskInner {
+  transform: translate3d(0, 0, 0);
+}
+
+.splitSettled .maskInner {
+  will-change: auto;
+}
+
+/* ═══════════ PARALLAX ═══════════ */
+.parallax {
+  will-change: transform;
+}
+
+/* ═══════════ MAGNETIC ═══════════ */
+.magnetic {
+  display: inline-flex;
+  will-change: transform;
+}
+
+/* ═══════════ COUNTER ═══════════ */
+.counter {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ═══════════ MARQUEE ═══════════ */
+.marquee {
+  --mo-gap: 48px;
+  --mo-dur: 30s;
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  contain: paint;
+}
+
+.marqueeFade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 9%,
+    #000 91%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 9%,
+    #000 91%,
+    transparent 100%
+  );
+}
+
+.track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  will-change: transform;
+  animation: mo-marquee var(--mo-dur) linear infinite;
+}
+
+.trackReverse {
+  animation-direction: reverse;
+}
+
+.trackPaused {
+  animation-play-state: paused;
+}
+
+/* Each group carries its own trailing gap so the track is exactly
+   2 × group width — the -50% loop point is therefore seamless. */
+.group {
+  display: flex;
+  flex-wrap: nowrap;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--mo-gap);
+  padding-right: var(--mo-gap);
+}
+
+@keyframes mo-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   NO JAVASCRIPT — content must never be stranded invisible
+   ═══════════════════════════════════════════════════════ */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .maskInner {
+    transform: none;
+    transition: none;
+  }
+  .track {
+    animation: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   REDUCED MOTION — final state, immediately. Not faster: off.
+   ═══════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .revealIn {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .mask {
+    overflow: visible;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .maskInner {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .parallax,
+  .magnetic {
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .track {
+    animation: none !important;
+    will-change: auto !important;
+  }
+}

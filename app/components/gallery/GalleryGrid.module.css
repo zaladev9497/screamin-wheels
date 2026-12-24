@@ -1,0 +1,231 @@
+/* Gallery grid — a full-width lead frame over an editorial masonry.
+   Multi-column flow is used deliberately: it can never leave an empty cell,
+   and it keeps DOM order (so tab order) identical to reading order. */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.6vw, 22px);
+}
+
+.leadWrap {
+  display: block;
+}
+
+.columns {
+  column-count: 1;
+  column-gap: clamp(12px, 1.6vw, 22px);
+}
+
+@media (min-width: 640px) {
+  .columns {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .columns {
+    column-count: 3;
+  }
+}
+
+/* Direct child of the multicol container — must not fragment. */
+.cell {
+  display: block;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: clamp(12px, 1.6vw, 22px);
+}
+
+/* ---- tile -------------------------------------------------------------- */
+
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-card);
+  cursor: pointer;
+  isolation: isolate;
+  transition:
+    border-color var(--t-base) var(--ease-out),
+    box-shadow var(--t-base) var(--ease-out);
+}
+
+.lead {
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 767px) {
+  .lead {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+.square {
+  aspect-ratio: 1 / 1;
+}
+
+.portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.landscape {
+  aspect-ratio: 3 / 2;
+}
+
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.001);
+  transition:
+    transform var(--t-xslow) var(--ease-out),
+    filter var(--t-base) var(--ease-out);
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(6, 6, 7, 0.88) 0%,
+    rgba(6, 6, 7, 0.42) 34%,
+    rgba(6, 6, 7, 0) 66%
+  );
+  opacity: 0;
+  transition: opacity var(--t-base) var(--ease-out);
+}
+
+.num {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--ls-mono);
+  color: var(--ink);
+  mix-blend-mode: difference;
+  opacity: 0.72;
+}
+
+.corner {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line-hi);
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  background: rgba(6, 6, 7, 0.5);
+  opacity: 0;
+  transform: translate3d(0, -4px, 0);
+  transition:
+    opacity var(--t-base) var(--ease-out),
+    transform var(--t-base) var(--ease-out),
+    color var(--t-base) var(--ease-out),
+    border-color var(--t-base) var(--ease-out);
+}
+
+.meta {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: clamp(14px, 2vw, 22px);
+  text-align: left;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity var(--t-base) var(--ease-out),
+    transform var(--t-slow) var(--ease-out);
+}
+
+.metaTag {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--flame-hi);
+}
+
+.metaCap {
+  max-width: 28ch;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: var(--lh-sub);
+  letter-spacing: var(--ls-head);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+/* ---- interaction ------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover {
+    border-color: var(--line-hi);
+    box-shadow: var(--shadow-2);
+  }
+
+  .tile:hover .img {
+    transform: scale(1.055);
+  }
+
+  .tile:hover .scrim,
+  .tile:hover .meta,
+  .tile:hover .corner {
+    opacity: 1;
+  }
+
+  .tile:hover .meta,
+  .tile:hover .corner {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .tile:hover .corner {
+    color: var(--on-flame);
+    border-color: var(--flame);
+    background: var(--flame);
+  }
+}
+
+/* Keyboard users get the same information as pointer users. */
+.tile:focus-visible .scrim,
+.tile:focus-visible .meta,
+.tile:focus-visible .corner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* No hover available — captions are the content, so show them. */
+@media (hover: none) {
+  .scrim,
+  .meta {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img,
+  .meta,
+  .corner,
+  .scrim {
+    transition: none;
+  }
+
+  .tile:hover .img {
+    transform: none;
+  }
+}

@@ -1,0 +1,36 @@
+/* =============================================================================
+   layout.module.css — chrome agent. Document shell only.
+   ========================================================================== */
+
+.skip {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  z-index: var(--z-top);
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--flame);
+  border-radius: var(--r-pill);
+  background-color: var(--flame);
+  color: var(--on-flame);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: var(--ls-btn);
+  text-transform: uppercase;
+  box-shadow: var(--shadow-3);
+  transform: translate(-50%, -180%);
+  transition: transform 320ms var(--ease-out);
+}
+
+.skip:focus,
+.skip:focus-visible {
+  transform: translate(-50%, 0);
+  outline-offset: 3px;
+}
+
+.main {
+  display: block;
+}

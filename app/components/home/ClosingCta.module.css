@@ -1,0 +1,104 @@
+/* Closing band — the last ask, on a dark texture wash.
+   Type-led, left-aligned, with the two routes repeated as a rule-separated run
+   rather than a pair of centered buttons. */
+
+.section {
+  --edge: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)));
+  position: relative;
+  padding-block: clamp(72px, 9vw, 140px);
+  padding-inline: var(--edge);
+  overflow: hidden;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.wash {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.18;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 65%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 65%);
+}
+.wash img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(20px, 2.6vw, 32px);
+}
+.eyebrowRow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--flame);
+}
+.title {
+  margin: 0;
+  font-size: var(--fs-d2);
+  line-height: var(--lh-d2);
+  letter-spacing: var(--ls-d2);
+  font-weight: 800;
+  text-transform: uppercase;
+  max-width: 16ch;
+}
+.text {
+  margin: 0;
+  max-width: 44ch;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--ink-2);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(14px, 2vw, 24px);
+  margin-top: clamp(6px, 1vw, 12px);
+}
+.alt {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-hi);
+  padding-bottom: 6px;
+  transition:
+    color var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .alt:hover {
+    color: var(--ink);
+    border-color: var(--flame);
+  }
+}
+.meta {
+  margin: clamp(14px, 2vw, 22px) 0 0;
+  padding-top: clamp(14px, 2vw, 20px);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.meta b {
+  color: var(--signal);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}

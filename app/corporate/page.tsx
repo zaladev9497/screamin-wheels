@@ -9,7 +9,7 @@ import {
   SplitText,
   Stagger,
 } from "@/app/components/motion";
-import ProposalForm from "@/app/components/ProposalForm";
+import GhlForm from "@/app/components/GhlForm";
 import styles from "./corporate.module.css";
 
 export const metadata: Metadata = {
@@ -246,7 +246,7 @@ export default function CorporatePage() {
 
         <div className={`container ${styles.proofInner}`}>
           <h2 id="corp-proof" className="sr-only">
-            Why organisations rebook
+            Why organizations rebook
           </h2>
 
           <Stagger className={styles.stats} gap={0.08}>
@@ -256,7 +256,7 @@ export default function CorporatePage() {
                   <Counter to={6} suffix=" yrs" />
                 </span>
                 <span className={styles.statLabel}>
-                  Longest running organisational partnership
+                  Longest running organizational partnership
                 </span>
               </div>
             </Reveal>
@@ -341,7 +341,7 @@ export default function CorporatePage() {
               />
             </Parallax>
             <p className={styles.audienceNote}>
-              Most organisations that book us come back — usually spring and
+              Most organizations that book us come back — usually spring and
               fall, often the same week each year.
             </p>
           </Reveal>
@@ -448,7 +448,11 @@ export default function CorporatePage() {
             <h2 id="corp-form" className="sr-only">
               Request an event proposal
             </h2>
-            <ProposalForm variant="corporate" />
+            <GhlForm
+              formId="LupQolT9UtVgBCUIe0jC"
+              formName="SWB - corporate event proposal"
+              height={820}
+            />
           </div>
         </div>
       </section>

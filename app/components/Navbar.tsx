@@ -19,8 +19,12 @@ const LINKS: NavItem[] = [
 const MENU_ID = "swb-primary-menu";
 
 function isCurrent(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
+  // The Wix static export serves flat files (/corporate.html), so normalise
+  // the extension away before comparing against the canonical route. No-op
+  // on Next.js hosting, where the pathname never carries one.
+  const path = pathname.replace(/(?:\/index)?\.html$/, "") || "/";
+  if (href === "/") return path === "/";
+  return path === href || path.startsWith(`${href}/`);
 }
 
 function ArrowIcon() {

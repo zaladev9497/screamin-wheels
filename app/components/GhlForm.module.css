@@ -1,0 +1,43 @@
+/* -----------------------------------------------------------------------------
+   The container around the embedded GHL form.
+
+   This is the ONLY part of the form we can style. Everything inside the iframe
+   is on GHL's origin and is styled in GHL's form builder. Keep this box quiet
+   so the seam between the page and the embed is as soft as possible: give the
+   form the section's surface color and let it sit flush, rather than drawing
+   a card around a card.
+   -------------------------------------------------------------------------- */
+
+.wrap {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+
+  /* Matching the GHL form's own background to this value in the form builder
+     is what makes the embed stop looking like an embed. */
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+
+  padding: clamp(14px, 2.4vw, 26px);
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  border: 0;
+
+  /* GHL's form has its own internal padding; it scrolls inside this box only
+     if form_embed.js has not resized it yet. */
+  overflow: hidden;
+  background: transparent;
+}
+
+.fallback {
+  margin: 0;
+  padding: 24px 4px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+}

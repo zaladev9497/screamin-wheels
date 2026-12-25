@@ -9,7 +9,7 @@ import {
   SplitText,
   Stagger,
 } from "@/app/components/motion";
-import ProposalForm from "@/app/components/ProposalForm";
+import GhlForm from "@/app/components/GhlForm";
 import styles from "./popup.module.css";
 
 export const metadata: Metadata = {
@@ -391,7 +391,11 @@ export default function PopupPage() {
             Request an event proposal
           </h2>
           <div className={styles.formCard}>
-            <ProposalForm variant="popup" />
+            <GhlForm
+              formId="WrAfDCPvnXHkc9ynqazJ"
+              formName="SWB - pop-up skate request"
+              height={820}
+            />
           </div>
         </div>
       </section>

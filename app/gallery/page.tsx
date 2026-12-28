@@ -6,7 +6,7 @@ import GalleryGrid from "@/app/components/gallery/GalleryGrid";
 import s from "./gallery.module.css";
 
 export const metadata: Metadata = {
-  title: "Event Gallery — Screamin' Wheels & Blades",
+  title: "Event Gallery",
   description:
     "Photos from Screamin' Wheels & Blades mobile roller rink events across Charlotte and the Carolinas, plus the Charlotte commercial spot.",
 };

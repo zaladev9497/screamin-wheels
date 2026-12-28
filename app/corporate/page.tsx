@@ -13,7 +13,7 @@ import GhlForm from "@/app/components/GhlForm";
 import styles from "./corporate.module.css";
 
 export const metadata: Metadata = {
-  title: "Corporate & Community Skating Experience | Screamin' Wheels & Blades",
+  title: "Corporate & Community Skating Experience",
   description:
     "A professionally staffed mobile roller rink brought to your site in Charlotte and across the Carolinas. Flooring, fencing, transport, setup, breakdown and skates for every age. Starting at $6,900.",
 };
@@ -296,9 +296,10 @@ export default function CorporatePage() {
               <blockquote>
                 They communicate clearly, follow through, and take the time to
                 understand what we&apos;re trying to create and who we&apos;re
-                creating it for. When we call Screamin&apos; Wheels &amp;
-                Blades, I know we&apos;ll be in good hands. That&apos;s why we
-                keep calling.
+                creating it for. &hellip; When we call Screamin&apos; Wheels
+                &amp; Blades, I know we&apos;ll be in good hands, and I know
+                we&apos;ll enjoy working together. That&apos;s why we keep
+                calling.
               </blockquote>
               <figcaption>
                 Winston Robinson

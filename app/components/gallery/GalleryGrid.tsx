@@ -8,7 +8,11 @@ import s from "./GalleryGrid.module.css";
 /** Crop shape for the tile. `lead` is the full-width opening frame. */
 type Crop = "lead" | "square" | "portrait" | "landscape";
 
-type GalleryItem = LightboxItem & { crop: Crop };
+type GalleryItem = LightboxItem & {
+  crop: Crop;
+  /** object-position for the tile crop; the lightbox always shows the whole frame. */
+  focus?: string;
+};
 
 // Real SWB photos only, captioned with what is actually in each frame.
 // The design doc asks to reuse the client's photos, and the grid presents
@@ -26,8 +30,8 @@ const items: GalleryItem[] = [
   {
     src: "/img/hero.jpg",
     alt: "Aerial drone view of the SWB mobile roller rink set up on a lot, with skaters on the yellow floor and fencing around it",
-    width: 960,
-    height: 1200,
+    width: 600,
+    height: 600,
     caption: "The full setup, seen from above.",
     tag: "The rink",
     crop: "lead",
@@ -39,16 +43,10 @@ const items: GalleryItem[] = [
     height: 500,
     caption: "Racking the rental skates at the booth.",
     tag: "The booth",
-    crop: "landscape",
-  },
-  {
-    src: "/img/event2.jpg",
-    alt: "A second aerial view of the SWB rink: the yellow floor inside its fencing, with tents and vendors around the lot",
-    width: 600,
-    height: 600,
-    caption: "Floor down, fencing up.",
-    tag: "The rink",
+    // Square, so the three frames under the lead fill one even row. The
+    // crew member stands at the left edge, so the crop is held to the left.
     crop: "square",
+    focus: "12% 50%",
   },
   {
     src: "/img/wheels.jpg",
@@ -97,6 +95,7 @@ function Tile({ item, index, onOpen, sizes, priority }: TileProps) {
         height={item.height}
         sizes={sizes}
         className={s.img}
+        style={item.focus ? { objectPosition: item.focus } : undefined}
         priority={priority}
       />
       <span className={s.scrim} aria-hidden="true" />

@@ -13,7 +13,7 @@ import GhlForm from "@/app/components/GhlForm";
 import styles from "./popup.module.css";
 
 export const metadata: Metadata = {
-  title: "Pop-Up Skate Experience | Screamin' Wheels & Blades",
+  title: "Pop-Up Skate Experience",
   description:
     "Our mobile skate rental booth, two attendants and skates for every age, brought to your skate-ready surface in Charlotte. Booth only — no rink flooring. Starting at $2,500.",
 };

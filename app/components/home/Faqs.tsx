@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Reveal } from "@/app/components/motion";
 import s from "./Faqs.module.css";
@@ -32,7 +33,8 @@ const FAQS = [
   {
     q: "What happens if it rains?",
     // A summary only. It must agree with the verbatim Rain Clause on /packages.
-    a: "If you postpone before setup begins because of anticipated rain, a mutually agreed rain date may be scheduled at no additional cost. Once setup is complete, no refunds are issued if it rains, and rescheduling after setup means covering setup and crew labor for both dates. We may delay, pause or suspend activities if the weather turns unsafe — rain, lightning, high winds or extreme temperatures. The full Rain Clause & Weather Liability terms are on the Packages page.",
+    a: "If you postpone before setup begins because of anticipated rain, a mutually agreed rain date may be scheduled at no additional cost. Once setup is complete, no refunds are issued if it rains, and rescheduling after setup means covering setup and crew labor for both dates. We may delay, pause or suspend activities if the weather turns unsafe — rain, lightning, high winds or extreme temperatures. The full terms are in the",
+    link: { href: "/packages#rain-title", label: "Rain Clause & Weather Liability on the Packages page" },
   },
   {
     q: "How far ahead should we book?",
@@ -91,7 +93,18 @@ export default function Faqs() {
                     inert={!isOpen}
                   >
                     <div className={s.panelInner}>
-                      <p>{f.a}</p>
+                      <p>
+                        {f.a}
+                        {"link" in f && f.link ? (
+                          <>
+                            {" "}
+                            <Link href={f.link.href} className={s.answerLink}>
+                              {f.link.label}
+                            </Link>
+                            .
+                          </>
+                        ) : null}
+                      </p>
                     </div>
                   </div>
                 </div>

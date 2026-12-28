@@ -156,7 +156,9 @@
   .rail {
     display: block;
     position: absolute;
-    top: 0;
+    /* bottom, not top: the name is pulled back over the portrait's top
+       corner, and a label up there runs straight through it */
+    bottom: 0;
     right: calc(-1 * clamp(26px, 2.6vw, 40px));
     writing-mode: vertical-rl;
     font-family: var(--font-mono);

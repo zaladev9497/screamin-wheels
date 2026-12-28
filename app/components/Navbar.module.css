@@ -109,6 +109,23 @@
   height: 34px;
   width: auto;
   transition: height 420ms var(--ease-out), opacity 300ms var(--ease-out);
+  /* The design doc asks to keep the current site's logo animation: there
+     the logo fades and grows in once when the page loads. `backwards`
+     hands opacity back to the hover rule once it ends; the global
+     reduced-motion rule cuts it to an instant. */
+  transform-origin: left center;
+  animation: brand-in 1.6s var(--ease-out) 0.2s backwards;
+}
+
+@keyframes brand-in {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .header[data-scrolled="true"] .brandMark {

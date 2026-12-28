@@ -7,15 +7,17 @@ const KIT = [
     index: "01",
     title: "Mobile roller rink flooring",
     desc: "Our own floor, laid on your flat surface. Two sizes, hauled in and laid down by us.",
-    img: "/img/event1.jpg",
-    alt: "The SWB mobile roller rink floor laid out and in use at an event.",
+    img: "/img/hero.jpg",
+    alt: "Close-up from above of the SWB rink's yellow floor, with skaters on it.",
+    // Same aerial as card 02 (SWB has one rink photo so far), zoomed onto the floor.
+    zoom: { scale: 1.8, origin: "44% 57%" },
   },
   {
     index: "02",
     title: "Crowd-control fencing",
     desc: "Fencing all the way around, so skaters stay in and everybody watching stays safe.",
-    img: "/img/event2.jpg",
-    alt: "Fencing around the perimeter of the mobile rink at an event.",
+    img: "/img/hero.jpg",
+    alt: "Aerial view of the SWB rink with crowd-control fencing around the floor.",
   },
   {
     index: "03",
@@ -28,15 +30,15 @@ const KIT = [
     index: "04",
     title: "Rink setup and breakdown",
     desc: "We arrive early, build it, and pack it all out. You never have to touch the floor.",
-    img: "/img/gallery3.jpg",
-    alt: "Crew setting up the SWB mobile rink before an event.",
+    img: "/img/event1.jpg",
+    alt: "An SWB crew member racking rental skates while setting up the booth.",
   },
   {
     index: "05",
     title: "Staffed skate rental booth",
     desc: "Our crew works the booth all session — sizing, fitting, swapping, and keeping the line moving.",
-    img: "/img/crowd-01.jpg",
-    alt: "Guests being fitted for skates at the rental booth.",
+    img: "/img/wheels.jpg",
+    alt: "Blue SWB rental skates racked by size at the rental booth.",
   },
   {
     index: "06",
@@ -109,6 +111,11 @@ export default function WhatWeBring() {
                 alt={k.alt}
                 fill
                 sizes="(max-width: 1023px) 64vw, 360px"
+                style={
+                  "zoom" in k && k.zoom
+                    ? { scale: k.zoom.scale, transformOrigin: k.zoom.origin }
+                    : undefined
+                }
               />
             </div>
             <div className={s.cardBody}>

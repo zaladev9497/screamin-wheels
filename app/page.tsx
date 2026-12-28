@@ -10,7 +10,9 @@ import ClosingCta from "./components/home/ClosingCta";
 import BrandActivations from "./components/home/BrandActivations";
 
 export const metadata: Metadata = {
-  title: "Premium Mobile Skating Experience",
+  // The root layout's title template skips a page in its own segment, so the
+  // home page names the brand itself.
+  title: "Premium Mobile Skating Experience — Screamin' Wheels & Blades",
   description:
     "Charlotte's first female, Black-owned mobile roller rink. We bring the floor, the fencing, the skates and the crew to corporate, parks & rec, university, HOA and festival events. Corporate & Community from $6,900; Pop-Up Skate from $2,500.",
   alternates: { canonical: "/" },

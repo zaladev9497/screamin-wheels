@@ -15,7 +15,7 @@ import ProposalChoice from "@/app/components/ProposalChoice";
 import s from "./packages.module.css";
 
 export const metadata: Metadata = {
-  title: "Packages — Screamin' Wheels & Blades",
+  title: "Packages",
   description:
     "Two mobile roller rink packages for Charlotte events: the Pop-Up Skate Experience from $2,500 and the Corporate & Community Skating Experience from $6,900.",
 };

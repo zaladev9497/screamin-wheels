@@ -4,19 +4,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { PROPOSAL_OPTIONS } from "./ProposalChoice";
 import styles from "./Navbar.module.css";
 
 type NavItem = { href: string; label: string; index: string };
 
+// Exactly the four tabs the design doc lists, in its order. There is no Home
+// tab: the logo links home.
 const LINKS: NavItem[] = [
-  { href: "/", label: "Home", index: "01" },
-  { href: "/corporate", label: "Corporate", index: "02" },
+  { href: "/packages", label: "Packages", index: "01" },
+  { href: "/corporate", label: "Corporate & Community", index: "02" },
   { href: "/popup", label: "Pop-Up", index: "03" },
-  { href: "/packages", label: "Packages", index: "04" },
-  { href: "/gallery", label: "Gallery", index: "05" },
+  { href: "/gallery", label: "Gallery", index: "04" },
 ];
 
 const MENU_ID = "swb-primary-menu";
+const PROPOSAL_MENU_ID = "swb-proposal-menu";
 
 function isCurrent(pathname: string, href: string) {
   // The Wix static export serves flat files (/corporate.html), so normalise
@@ -27,19 +30,19 @@ function isCurrent(pathname: string, href: string) {
   return path === href || path.startsWith(`${href}/`);
 }
 
-function ArrowIcon() {
+function ChevronIcon() {
   return (
     <svg
       className={styles.ctaIcon}
-      width="13"
-      height="9"
-      viewBox="0 0 13 9"
+      width="11"
+      height="7"
+      viewBox="0 0 11 7"
       fill="none"
       aria-hidden="true"
       focusable="false"
     >
       <path
-        d="M0 4.5h11M7.6 1 11.5 4.5 7.6 8"
+        d="M1 1.25 5.5 5.75 10 1.25"
         stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="round"
@@ -92,11 +95,14 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [proposalOpen, setProposalOpen] = useState(false);
 
   const headerRef = useRef<HTMLElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const toggleRef = useRef<HTMLButtonElement | null>(null);
   const firstLinkRef = useRef<HTMLAnchorElement | null>(null);
+  const proposalRef = useRef<HTMLLIElement | null>(null);
+  const proposalButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const closeMenu = useCallback((restoreFocus = false) => {
     setOpen(false);
@@ -144,20 +150,50 @@ export default function Navbar() {
     };
   }, []);
 
-  /* --- close the overlay whenever the route changes ---------------------- */
-  useEffect(() => {
+  /* --- close the overlay and the proposal menu whenever the route changes -
+     Adjusted during render rather than in an effect, so the closed state
+     lands in the same render as the new route (no extra cascading render). */
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
     setOpen(false);
-  }, [pathname]);
+    setProposalOpen(false);
+  }
 
-  /* --- close when the viewport grows past the mobile breakpoint ---------- */
+  /* --- close when the viewport crosses the mobile breakpoint ------------- */
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 900px)");
     const onChange = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
+      else setProposalOpen(false);
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
+
+  /* --- proposal dropdown: close on outside press or Escape --------------- */
+  useEffect(() => {
+    if (!proposalOpen) return;
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (!proposalRef.current?.contains(event.target as Node)) {
+        setProposalOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      setProposalOpen(false);
+      proposalButtonRef.current?.focus();
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [proposalOpen]);
 
   /* --- body scroll lock while the overlay is open ------------------------ */
   useEffect(() => {
@@ -232,7 +268,7 @@ export default function Navbar() {
         ref={headerRef}
         className={styles.header}
         data-scrolled={scrolled}
-        data-hidden={hidden && !open}
+        data-hidden={hidden && !open && !proposalOpen}
         data-open={open}
       >
         <nav aria-label="Primary" className={`container ${styles.inner}`}>
@@ -267,12 +303,57 @@ export default function Navbar() {
                 </li>
               );
             })}
-            <li>
-              <Link href="/corporate" className={styles.cta}>
+            {/* "Request an Event Proposal" with one option per event type,
+                as the design doc asks. A disclosure, not an ARIA menu: two
+                plain links that Tab reaches in order. */}
+            <li
+              ref={proposalRef}
+              className={styles.proposal}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+                  setProposalOpen(false);
+                }
+              }}
+            >
+              <button
+                ref={proposalButtonRef}
+                type="button"
+                className={styles.cta}
+                aria-expanded={proposalOpen}
+                aria-controls={PROPOSAL_MENU_ID}
+                onClick={() => setProposalOpen((value) => !value)}
+              >
                 <span className={styles.ctaLong}>Request an Event Proposal</span>
                 <span className={styles.ctaShort}>Request a Proposal</span>
-                <ArrowIcon />
-              </Link>
+                <ChevronIcon />
+              </button>
+
+              <div
+                id={PROPOSAL_MENU_ID}
+                className={styles.proposalMenu}
+                data-open={proposalOpen}
+                inert={!proposalOpen}
+              >
+                <p className={styles.proposalLabel}>Choose your event</p>
+                <ul className={styles.proposalList}>
+                  {PROPOSAL_OPTIONS.map((option) => (
+                    <li key={option.href}>
+                      <Link
+                        href={option.href}
+                        className={styles.proposalOption}
+                        onClick={() => setProposalOpen(false)}
+                      >
+                        <span className={styles.proposalName}>
+                          {option.label}
+                        </span>
+                        <span className={styles.proposalPrice}>
+                          From {option.price}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </li>
           </ul>
 
@@ -326,13 +407,25 @@ export default function Navbar() {
         </ul>
 
         <div className={styles.mFoot}>
-          <Link
-            href="/corporate"
-            className={`btn btn--primary ${styles.mCta}`}
-            onClick={() => setOpen(false)}
-          >
+          <p id="swb-mobile-proposal" className={styles.mCtaLabel}>
             Request an Event Proposal
-          </Link>
+          </p>
+          <div
+            className={styles.mCtas}
+            role="group"
+            aria-labelledby="swb-mobile-proposal"
+          >
+            {PROPOSAL_OPTIONS.map((option, i) => (
+              <Link
+                key={option.href}
+                href={option.href}
+                className={`btn ${i === 0 ? "btn--primary" : "btn--ghost"} ${styles.mCta}`}
+                onClick={() => setOpen(false)}
+              >
+                {option.label}
+              </Link>
+            ))}
+          </div>
 
           <div className={styles.mMeta}>
             <span className={styles.mMetaText}>

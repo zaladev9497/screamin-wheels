@@ -10,18 +10,22 @@ type Crop = "lead" | "square" | "portrait" | "landscape";
 
 type GalleryItem = LightboxItem & { crop: Crop };
 
-// IG: replace this array with the Instagram Basic Display feed.
-// Fetch `GET /me/media?fields=id,media_url,thumbnail_url,caption,permalink,media_type`
-// server-side, then map each node to a GalleryItem:
-//   src = media_url (or thumbnail_url for VIDEO), alt + caption = node.caption,
-//   width/height from the media metadata, tag = "Instagram",
-//   crop = width > height ? "landscape" : width < height ? "portrait" : "square".
-// Everything below this array renders the feed unchanged — grid, hover state,
-// keyboard activation and the lightbox all read from this one list.
+// Real SWB photos only, captioned with what is actually in each frame.
+// The design doc asks to reuse the client's photos, and the grid presents
+// every frame as one of their events, so stock imagery does not belong here.
+// gallery1-4.jpg are client-supplied too, but show a motorcycle club (riders
+// at a gas station, a "Carolina Dymes" jacket), not skating, so they are left
+// out until Carmen says where they belong.
+//
+// IG: the design doc also wants an Instagram feed here. Meta retired the
+// Instagram Basic Display API (Dec 2024), and the Wix static export has no
+// server to hold a Graph API token, so the feed has to come from a third-party
+// embed widget placed on the gallery page. Grid, hover state, keyboard
+// activation and the lightbox all read from this one list.
 const items: GalleryItem[] = [
   {
     src: "/img/hero.jpg",
-    alt: "Aerial drone view of the full SWB mobile roller rink set up outdoors with skaters on the floor",
+    alt: "Aerial drone view of the SWB mobile roller rink set up on a lot, with skaters on the yellow floor and fencing around it",
     width: 960,
     height: 1200,
     caption: "The full setup, seen from above.",
@@ -30,147 +34,39 @@ const items: GalleryItem[] = [
   },
   {
     src: "/img/event1.jpg",
-    alt: "SWB rink on site with the floor laid and crowd-control fencing in place",
+    alt: "A crew member in a Pop Up and Roll shirt racking rental skates at the SWB booth",
     width: 800,
     height: 500,
-    caption: "Floor down, fencing up, doors about to open.",
-    tag: "On site",
+    caption: "Racking the rental skates at the booth.",
+    tag: "The booth",
     crop: "landscape",
-  },
-  {
-    src: "/img/gallery1.jpg",
-    alt: "Skaters taking their first lap around the mobile rink",
-    width: 500,
-    height: 500,
-    caption: "First lap of the session.",
-    tag: "On site",
-    crop: "square",
-  },
-  {
-    src: "/img/skate-detail-01.jpg",
-    alt: "Close-up of a roller skate in low warm light",
-    width: 1800,
-    height: 1200,
-    caption: "Every pair gets checked before it goes out.",
-    tag: "Detail",
-    crop: "portrait",
-  },
-  {
-    src: "/img/crowd-01.jpg",
-    alt: "People laughing together at a warm-lit evening social event",
-    width: 1800,
-    height: 1202,
-    caption: "Nobody checks their phone on skates.",
-    tag: "The room",
-    crop: "landscape",
-  },
-  {
-    src: "/img/wheels.jpg",
-    alt: "Roller skate wheels lit up on the rink surface",
-    width: 600,
-    height: 600,
-    caption: "Wheels under the lights.",
-    tag: "Detail",
-    crop: "square",
-  },
-  {
-    src: "/img/gallery2.jpg",
-    alt: "Youth and adult skaters sharing the same rink floor",
-    width: 500,
-    height: 500,
-    caption: "Youth and adults on the same floor.",
-    tag: "On site",
-    crop: "square",
-  },
-  {
-    src: "/img/motion-01.jpg",
-    alt: "Skater at speed, captured with motion blur",
-    width: 1600,
-    height: 2000,
-    caption: "Full speed down the straight.",
-    tag: "Motion",
-    crop: "portrait",
   },
   {
     src: "/img/event2.jpg",
-    alt: "The staffed skate rental booth with a line of guests waiting",
+    alt: "A second aerial view of the SWB rink: the yellow floor inside its fencing, with tents and vendors around the lot",
     width: 600,
     height: 600,
-    caption: "Booth open and the line already moving.",
-    tag: "On site",
+    caption: "Floor down, fencing up.",
+    tag: "The rink",
     crop: "square",
   },
   {
-    src: "/img/lights-01.jpg",
-    alt: "Event lighting and DJ setup glowing warm against a dark venue",
-    width: 1800,
-    height: 1200,
-    caption: "Add The Works and a parking lot turns into a room.",
-    tag: "The Works",
-    crop: "landscape",
-  },
-  {
-    src: "/img/gallery3.jpg",
-    alt: "A guest finding their balance on skates for the first time",
-    width: 500,
-    height: 500,
-    caption: "Somebody's first time on eight wheels.",
-    tag: "On site",
-    crop: "square",
-  },
-  {
-    src: "/img/skate-detail-02.jpg",
-    alt: "Rows of rental skates racked and sized, ready for an event",
-    width: 1600,
-    height: 1066,
-    caption: "Sized youth through adult, racked and ready.",
+    src: "/img/wheels.jpg",
+    alt: "A row of blue SWB rental skates with orange wheels, lined up on the rack",
+    width: 600,
+    height: 600,
+    caption: "Rental skates, racked by size.",
     tag: "Detail",
-    crop: "portrait",
-  },
-  {
-    src: "/img/crowd-02.jpg",
-    alt: "A group celebrating together at an outdoor evening gathering",
-    width: 1800,
-    height: 1200,
-    caption: "The part of the night people talk about after.",
-    tag: "The room",
-    crop: "landscape",
-  },
-  {
-    src: "/img/gallery4.jpg",
-    alt: "Charlotte guests out skating together on a weekend afternoon",
-    width: 500,
-    height: 500,
-    caption: "Charlotte, out on a Saturday.",
-    tag: "On site",
     crop: "square",
-  },
-  {
-    src: "/img/corporate-01.jpg",
-    alt: "Colleagues talking and relaxing at a company gathering outdoors",
-    width: 1800,
-    height: 1220,
-    caption: "Teams that actually talk to each other.",
-    tag: "Corporate",
-    crop: "landscape",
   },
   {
     src: "/img/gallery5.jpg",
-    alt: "The last group of skaters on the floor before the rink comes down",
+    alt: "A skater in an SWB Pop Up and Roll t-shirt, wearing roller skates at an indoor venue",
     width: 500,
     height: 500,
-    caption: "Last skate before breakdown.",
-    tag: "On site",
+    caption: "Pop Up and Roll, indoors.",
+    tag: "Pop-Up",
     crop: "square",
-  },
-  {
-    src: "/img/venue-01.jpg",
-    alt: "A wide, flat, open outdoor lot of the kind that can host the rink",
-    width: 1800,
-    height: 1200,
-    caption: "Give us a flat, open surface. We bring the rest.",
-    tag: "Venue",
-    crop: "landscape",
   },
 ];
 

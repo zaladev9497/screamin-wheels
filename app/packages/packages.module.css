@@ -550,6 +550,11 @@
   text-wrap: pretty;
 }
 
+.rainTerm {
+  font-weight: 600;
+  color: var(--ink);
+}
+
 /* ---------------------------------------------------------------- CTA -- */
 
 .cta {
@@ -579,9 +584,7 @@
 }
 
 .ctaActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-3);
+  min-width: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -55,9 +55,9 @@ Bad: "Elevating experiences through innovative mobile entertainment solutions."
 --ink-2:         #9A948C   /* secondary text */
 --ink-3:         #615C56   /* tertiary / meta */
 
---flame:         #E2613A   /* primary accent (orange) */
---flame-hi:      #F47A4E
---flame-dim:     rgba(226,97,58,0.14)
+--flame:         #D96236   /* primary accent (orange) */
+--flame-hi:      #EB7B4A
+--flame-dim:     rgba(217,98,54,0.14)
 --signal:        #FDF15F   /* yellow, used sparingly for price/emphasis */
 --signal-dim:    rgba(253,241,95,0.12)
 

@@ -92,17 +92,26 @@ export default function PopupPage() {
       <section className={styles.hero} aria-label="Pop-Up Skate Experience">
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroType}>
+            {/* Title, tagline, callout and intro are Carmen's 2027 one-pager,
+                verbatim. */}
             <SplitText
               as="h1"
               className={styles.title}
-              text="Bring the roll to your event."
+              text="Pop-Up Skate Experience"
             />
 
-            <Reveal delay={0.16}>
+            <Reveal delay={0.12}>
+              <p className={styles.tagline}>
+                Mobile skate rental booth · No rink flooring
+              </p>
+              <p className={styles.callout}>Bring the Roll to Your Event!</p>
+            </Reveal>
+
+            <Reveal delay={0.18}>
               <p className={styles.lede}>
-                The booth, the attendants and the skates — without the rink
-                build. You already have a surface people can skate on. We bring
-                everything that rolls across it.
+                Transform your existing skate-ready venue into an exciting
+                roller-skating experience with our fully staffed mobile skate
+                rental booth.
               </p>
             </Reveal>
 

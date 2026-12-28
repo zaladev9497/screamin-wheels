@@ -14,7 +14,8 @@
 
 .hero {
   position: relative;
-  padding-block: clamp(44px, 6.5vw, 96px) clamp(52px, 6vw, 92px);
+  /* Top clears the fixed header (~76px on phones), as the home hero does. */
+  padding-block: 96px clamp(52px, 6vw, 92px);
   overflow: clip;
 }
 
@@ -29,7 +30,7 @@
   transform: translateX(-50%);
   background: radial-gradient(
     ellipse at 50% 0%,
-    rgba(226, 97, 58, 0.16),
+    rgba(217, 98, 54, 0.16),
     transparent 62%
   );
   pointer-events: none;
@@ -76,8 +77,24 @@
   text-wrap: balance;
 }
 
+.tagline {
+  margin-top: clamp(16px, 1.8vw, 22px);
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  line-height: var(--lh-sub);
+  color: var(--ink);
+}
+
+.callout {
+  margin-top: 6px;
+  font-size: var(--fs-h5);
+  font-weight: 700;
+  line-height: var(--lh-sub);
+  color: var(--signal);
+}
+
 .lede {
-  margin-top: clamp(20px, 2.4vw, 30px);
+  margin-top: clamp(18px, 2.2vw, 26px);
   max-width: 46ch;
   color: var(--ink-2);
   font-size: var(--fs-lead);
@@ -247,7 +264,7 @@
       rgba(18, 11, 9, 0.93) 55%,
       rgba(10, 10, 11, 0.97) 100%
     ),
-    linear-gradient(100deg, rgba(226, 97, 58, 0.3), transparent 70%);
+    linear-gradient(100deg, rgba(217, 98, 54, 0.3), transparent 70%);
 }
 
 .surfaceWashImg {
@@ -324,7 +341,7 @@
 }
 
 .surfaceColYes {
-  border-color: rgba(226, 97, 58, 0.5);
+  border-color: rgba(217, 98, 54, 0.5);
   background-color: rgba(26, 14, 10, 0.68);
 }
 
@@ -764,7 +781,7 @@
   background:
     radial-gradient(
       90% 70% at 100% 0%,
-      rgba(226, 97, 58, 0.09),
+      rgba(217, 98, 54, 0.09),
       transparent 60%
     ),
     var(--bg-raise);

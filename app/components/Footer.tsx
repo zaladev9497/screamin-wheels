@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Marquee, Reveal } from "@/app/components/motion";
+import ProposalChoice from "./ProposalChoice";
 import styles from "./Footer.module.css";
 
 const EXPERIENCES = [
@@ -103,14 +104,10 @@ export default function Footer() {
               </p>
             </Reveal>
             <Reveal delay={0.18}>
-              <div className={styles.bandActions}>
-                <Link href="/corporate" className="btn btn--primary">
-                  Request an Event Proposal
-                </Link>
-                <Link href="/packages" className="btn btn--ghost">
-                  Compare the two packages
-                </Link>
-              </div>
+              <ProposalChoice
+                id="footer-proposal"
+                className={styles.bandActions}
+              />
             </Reveal>
           </div>
 
@@ -226,9 +223,19 @@ export default function Footer() {
             <h2 className={styles.colTitle}>Contact</h2>
             <ul className={styles.colList}>
               <li>
-                <Link href="/corporate" className={styles.colLink}>
-                  Request a Proposal
-                </Link>
+                <a
+                  href="mailto:swb7@screaminwheelsblades.com"
+                  className={`${styles.colLink} ${styles.colLinkBreak}`}
+                >
+                  swb7@
+                  <wbr />
+                  screaminwheelsblades.com
+                </a>
+              </li>
+              <li>
+                <a href="tel:+17049075359" className={styles.colLink}>
+                  704-907-5359
+                </a>
               </li>
               <li>
                 <address className={styles.colMeta}>Charlotte, NC</address>

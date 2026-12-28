@@ -18,7 +18,7 @@
   left: 0;
   width: min(420px, 48%);
   height: 2px;
-  background: linear-gradient(90deg, var(--flame), rgba(226, 97, 58, 0));
+  background: linear-gradient(90deg, var(--flame), rgba(217, 98, 54, 0));
 }
 
 .bandInner {
@@ -55,9 +55,6 @@
 }
 
 .bandActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
   margin-top: clamp(28px, 3vw, 40px);
 }
 
@@ -261,6 +258,12 @@
 .colMeta {
   font-size: var(--fs-sm);
   color: var(--ink-3);
+}
+
+/* The email address is one long word: let it wrap in a narrow column. */
+.colLinkBreak {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .colMetaMono {

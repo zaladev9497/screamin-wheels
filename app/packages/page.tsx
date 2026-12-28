@@ -11,6 +11,7 @@ import {
   Marquee,
 } from "@/app/components/motion";
 import SpecSheet from "@/app/components/packages/SpecSheet";
+import ProposalChoice from "@/app/components/ProposalChoice";
 import s from "./packages.module.css";
 
 export const metadata: Metadata = {
@@ -19,14 +20,34 @@ export const metadata: Metadata = {
     "Two mobile roller rink packages for Charlotte events: the Pop-Up Skate Experience from $2,500 and the Corporate & Community Skating Experience from $6,900.",
 };
 
-/* The client's existing Rain Clause copy, moved to this page verbatim.
-   Do not reword — it is contractual language. */
+/* The client's existing Rain Clause & Weather Liability, copied word for word
+   from screaminwheelsblades.com/packagespricing (checked 2026-12-28).
+   Do not reword or "fix" it, including the intro's missing "the": it is
+   contractual language. */
+const RAIN_CLAUSE_INTRO =
+  "In consideration of the potential for inclement weather, following terms shall apply:";
+
 const RAIN_CLAUSE = [
-  "If rain comes after setup is finished, no refunds are issued.",
-  "If the client reschedules after setup, the client pays setup and crew labor for both the original and new dates.",
-  "If the client postpones before setup starts due to forecast rain, a rain date may be set at no extra cost.",
-  "The company may delay, pause, or cancel for unsafe weather (rain, lightning, high winds, extreme temperatures), with no refund or fee reduction.",
-  "The company is not liable for losses or extra costs from weather-related delays, cancellations, or rescheduling.",
+  {
+    title: "Rain Occurring After Setup",
+    text: "If event setup has been completed and rain occurs, no refunds shall be issued.",
+  },
+  {
+    title: "Rescheduling Due to Rain After Setup",
+    text: "If the Client requests a rescheduled date after setup has been completed, the Client shall be responsible for payment of all setup and crew labor costs associated with both the original and the rescheduled event dates.",
+  },
+  {
+    title: "Rescheduling Due to Anticipated Rain Prior to Setup",
+    text: "If the Client elects to postpone the event prior to the commencement of setup due to anticipated rain, a mutually agreed upon rain date may be scheduled at no additional cost to the Client.",
+  },
+  {
+    title: "Weather-Related Safety",
+    text: "Screamin' Wheels and Blades reserves the right to delay, pause, or suspend activities at any time if weather conditions are deemed unsafe, including but not limited to: rain, lightning, high winds, or extreme temperatures. Such delays or suspensions shall not entitle the Client to a refund or reduction in fees.",
+  },
+  {
+    title: "Liability Disclaimer",
+    text: "Screamin' Wheels and Blades shall not be held liable for any loss, damage, or additional costs incurred by the Client or event attendees due to weather-related delays, cancellations, or rescheduling.",
+  },
 ];
 
 const REQUIREMENTS = [
@@ -176,7 +197,10 @@ export default function PackagesPage() {
 
                   <div className={s.pkgActions}>
                     <Magnetic strength={0.25}>
-                      <Link className="btn btn--primary" href="/corporate">
+                      <Link
+                        className="btn btn--primary"
+                        href="/corporate#proposal"
+                      >
                         Request an Event Proposal
                       </Link>
                     </Magnetic>
@@ -296,19 +320,19 @@ export default function PackagesPage() {
               <h2 id="rain-title" className={s.rainTitle}>
                 Rain Clause &amp; Weather Liability
               </h2>
-              <p className={s.rainNote}>
-                Outdoor events carry weather risk. These are the terms, stated
-                plainly, so there is nothing to argue about on the day.
-              </p>
+              <p className={s.rainNote}>{RAIN_CLAUSE_INTRO}</p>
             </div>
 
             <ol className={s.rainList}>
-              {RAIN_CLAUSE.map((line, i) => (
-                <li className={s.rainItem} key={line}>
+              {RAIN_CLAUSE.map((term, i) => (
+                <li className={s.rainItem} key={term.title}>
                   <span className={s.rainNum} aria-hidden="true">
                     {`0${i + 1}`}
                   </span>
-                  <span className={s.rainText}>{line}</span>
+                  <span className={s.rainText}>
+                    <strong className={s.rainTerm}>{term.title}:</strong>{" "}
+                    {term.text}
+                  </span>
                 </li>
               ))}
             </ol>
@@ -324,16 +348,11 @@ export default function PackagesPage() {
               Tell us the date and the surface. We&apos;ll tell you what it
               takes.
             </h2>
-            <div className={s.ctaActions}>
-              <Magnetic strength={0.25}>
-                <Link className="btn btn--primary" href="/corporate">
-                  Request an Event Proposal
-                </Link>
-              </Magnetic>
-              <Link className="btn btn--ghost" href="/gallery">
-                See past events
-              </Link>
-            </div>
+            <ProposalChoice
+              id="packages-proposal"
+              className={s.ctaActions}
+              magnetic
+            />
           </div>
         </div>
       </section>

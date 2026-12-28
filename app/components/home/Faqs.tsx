@@ -31,7 +31,8 @@ const FAQS = [
   },
   {
     q: "What happens if it rains?",
-    a: "If you postpone before setup begins because of forecast rain, we'll set a rain date at no extra cost. Once setup is finished, no refunds are issued. We may delay, pause or cancel for unsafe conditions — lightning, high winds or extreme temperatures. The full Rain Clause is on the Packages page.",
+    // A summary only. It must agree with the verbatim Rain Clause on /packages.
+    a: "If you postpone before setup begins because of anticipated rain, a mutually agreed rain date may be scheduled at no additional cost. Once setup is complete, no refunds are issued if it rains, and rescheduling after setup means covering setup and crew labor for both dates. We may delay, pause or suspend activities if the weather turns unsafe — rain, lightning, high winds or extreme temperatures. The full Rain Clause & Weather Liability terms are on the Packages page.",
   },
   {
     q: "How far ahead should we book?",

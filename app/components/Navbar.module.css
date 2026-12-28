@@ -155,6 +155,7 @@
   line-height: 1;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--ink-2);
   transition: color 260ms var(--ease-out);
 }
@@ -231,6 +232,10 @@
   transition: transform 500ms var(--ease-expo);
 }
 
+.cta[aria-expanded="true"] .ctaIcon {
+  transform: rotate(180deg);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .cta:hover {
     background-color: var(--flame-hi);
@@ -238,14 +243,97 @@
     box-shadow: var(--shadow-flame);
     transform: translateY(-1px);
   }
-
-  .cta:hover .ctaIcon {
-    transform: translateX(4px);
-  }
 }
 
 .cta:active {
   transform: translateY(0);
+}
+
+/* ------------------------------------------------- proposal dropdown ----- */
+.proposal {
+  position: relative;
+}
+
+.proposalMenu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: max-content;
+  min-width: 100%;
+  padding: 6px;
+  border: 1px solid var(--line-hi);
+  border-radius: var(--r-md);
+  background-color: var(--bg-raise);
+  box-shadow: var(--shadow-2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 360ms var(--ease-expo),
+    visibility 0s linear 360ms;
+}
+
+.proposalMenu[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 360ms var(--ease-expo),
+    visibility 0s linear 0s;
+}
+
+.proposalLabel {
+  padding: 9px 12px 7px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.proposalList {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+}
+
+.proposalOption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 13px 12px;
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  transition: background-color 200ms var(--ease-out);
+}
+
+.proposalOption:focus-visible {
+  background-color: var(--flame-dim);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proposalOption:hover {
+    background-color: var(--flame-dim);
+  }
+}
+
+.proposalName {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.proposalPrice {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  white-space: nowrap;
 }
 
 .ctaShort {
@@ -355,8 +443,8 @@
   pointer-events: none;
   background: radial-gradient(
     circle at center,
-    rgba(226, 97, 58, 0.16),
-    rgba(226, 97, 58, 0) 68%
+    rgba(217, 98, 54, 0.16),
+    rgba(217, 98, 54, 0) 68%
   );
 }
 
@@ -458,6 +546,21 @@
   transition-delay: 460ms;
 }
 
+.mCtaLabel {
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.mCtas {
+  display: grid;
+  gap: 10px;
+}
+
 .mCta {
   display: flex;
   width: 100%;
@@ -549,6 +652,11 @@
   .mFoot,
   .overlayEyebrow {
     opacity: 1;
+    transform: none;
+  }
+
+  .proposalMenu,
+  .proposalMenu[data-open="true"] {
     transform: none;
   }
 }

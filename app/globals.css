@@ -34,9 +34,9 @@
   --ink-3: #615c56;
 
   /* --- canonical: accent --- */
-  --flame: #e2613a;
-  --flame-hi: #f47a4e;
-  --flame-dim: rgba(226, 97, 58, 0.14);
+  --flame: #d96236;
+  --flame-hi: #eb7b4a;
+  --flame-dim: rgba(217, 98, 54, 0.14);
   --signal: #fdf15f;
   --signal-dim: rgba(253, 241, 95, 0.12);
 
@@ -122,7 +122,7 @@
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
   --shadow-2: 0 12px 28px -14px rgba(0, 0, 0, 0.8);
   --shadow-3: 0 32px 64px -24px rgba(0, 0, 0, 0.86);
-  --shadow-flame: 0 14px 34px -16px rgba(226, 97, 58, 0.6);
+  --shadow-flame: 0 14px 34px -16px rgba(217, 98, 54, 0.6);
   --ring-inset: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 
   /* --- timing --- */

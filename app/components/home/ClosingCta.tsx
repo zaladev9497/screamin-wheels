@@ -25,11 +25,11 @@ export default function ClosingCta() {
         <Reveal delay={0.14}>
           <div className={s.actions}>
             <Magnetic strength={0.4}>
-              <Link href="/corporate" className="btn btn--primary">
+              <Link href="/corporate#proposal" className="btn btn--primary">
                 Request an Event Proposal
               </Link>
             </Magnetic>
-            <Link href="/popup" className={s.alt}>
+            <Link href="/popup#proposal" className={s.alt}>
               Or request the pop-up <span aria-hidden="true">→</span>
             </Link>
           </div>

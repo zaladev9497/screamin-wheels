@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Magnetic, Marquee, Parallax, Reveal } from "@/app/components/motion";
+import { Marquee, Parallax, Reveal } from "@/app/components/motion";
+import ProposalChoice from "@/app/components/ProposalChoice";
 import s from "./Hero.module.css";
 
 const TICKER = [
@@ -58,14 +59,7 @@ export default function Hero() {
           </Reveal>
 
           <Reveal delay={0.4}>
-            <div className={s.actions}>
-              <Magnetic strength={0.4}>
-                <Link href="/corporate" className="btn btn--primary">
-                  Request an Event Proposal
-                </Link>
-              </Magnetic>
-              <span className={s.note}>Two formats. Pick yours below.</span>
-            </div>
+            <ProposalChoice id="hero-proposal" className={s.choice} magnetic />
           </Reveal>
         </div>
 

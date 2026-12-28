@@ -87,15 +87,23 @@ export default function CorporatePage() {
       >
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroType}>
+            {/* Title and tagline are Carmen's 2027 one-pager, verbatim. */}
             <SplitText
               as="h1"
               className={styles.title}
-              text="We build the rink where your people already are."
+              text="Corporate & Community Skating Experience"
             />
+
+            <Reveal delay={0.12}>
+              <p className={styles.tagline}>
+                Premium mobile roller skating events
+              </p>
+            </Reveal>
 
             <Reveal delay={0.18}>
               <p className={styles.lede}>
-                A professionally staffed mobile roller rink, delivered to your
+                <b>We build the rink where your people already are.</b> A
+                professionally staffed mobile roller rink, delivered to your
                 parking lot, quad, park or plaza. We bring the floor, the
                 fencing, the booth and the skates. You bring the people.
               </p>
@@ -164,15 +172,16 @@ export default function CorporatePage() {
         <div className={`container ${styles.statementInner}`}>
           <Reveal>
             <h2 id="corp-statement" className={styles.statementQuote}>
-              It&apos;s a <em>VIBE</em>. We bring the excitement to you.
+              It&apos;s a <em>VIBE</em>! We bring the excitement to YOU!
             </h2>
           </Reveal>
           <Reveal delay={0.1} className={styles.statementSide}>
             <p>
               Bring people together with a professionally staffed mobile roller
-              rink. Not a rental, not a drop-off — a crewed experience that runs
-              from the moment doors open until the last pair of skates comes
-              back to the booth.
+              rink. Designed for memorable corporate and community events. Not
+              a rental, not a drop-off — a crewed experience that runs from the
+              moment doors open until the last pair of skates comes back to the
+              booth.
             </p>
             <p className={styles.statementSig}>
               Carmen Scott — Founder, Screamin&apos; Wheels &amp; Blades

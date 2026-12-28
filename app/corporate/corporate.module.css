@@ -32,7 +32,8 @@
 
 .hero {
   position: relative;
-  padding-block: clamp(48px, 7vw, 108px) clamp(56px, 7vw, 112px);
+  /* Top floor clears the fixed header (~76px on phones), as the home hero does. */
+  padding-block: clamp(96px, 7vw, 108px) clamp(56px, 7vw, 112px);
   border-bottom: var(--rule);
   overflow: clip;
 }
@@ -94,12 +95,25 @@
   text-wrap: balance;
 }
 
+.tagline {
+  margin-top: clamp(16px, 1.8vw, 22px);
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  line-height: var(--lh-sub);
+  color: var(--ink);
+}
+
 .lede {
-  margin-top: clamp(22px, 2.6vw, 32px);
+  margin-top: clamp(18px, 2.2vw, 26px);
   max-width: 48ch;
   color: var(--ink-2);
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
+}
+
+.lede b {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .heroCtas {

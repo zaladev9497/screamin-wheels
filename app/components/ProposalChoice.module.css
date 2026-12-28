@@ -1,0 +1,44 @@
+/* "Request an Event Proposal" + one button per event type. */
+
+.root {
+  min-width: 0;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* A short flame rule ties the label to the two options below it. */
+.label::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 18px;
+  height: 1px;
+  background-color: var(--flame);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 479px) {
+  .options > * {
+    flex: 1 1 100%;
+  }
+
+  .options :global(.btn) {
+    width: 100%;
+  }
+}

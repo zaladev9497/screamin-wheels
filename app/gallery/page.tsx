@@ -32,9 +32,9 @@ export default function GalleryPage() {
               />
               <Reveal delay={0.15}>
                 <p className={s.lede}>
-                  We bring the rink. You bring the people. Everything below
-                  happened on a parking lot, a park lawn or a closed street
-                  somewhere in the Carolinas.
+                  We bring the rink. You bring the people. Real photos from
+                  Screamin&apos; Wheels &amp; Blades: the rink, the booth and
+                  the skates.
                 </p>
               </Reveal>
             </div>

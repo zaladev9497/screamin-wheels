@@ -2,12 +2,26 @@ import Image from "next/image";
 import ProposalChoice from "@/app/components/ProposalChoice";
 import s from "./Hero.module.css";
 
-/* Home hero: one centered message, one line under it, the proposal buttons,
-   then Carmen's aerial photo of the rink. The heading is plain text on
-   purpose. No split-line animation, so the letters can never overlap. */
+/* Home hero: Carmen's aerial photo of the rink fills the section behind a
+   dark overlay, with one centered message, one line under it and the two
+   proposal buttons on top. The heading is plain text on purpose (no
+   split-line animation), so the letters can never overlap. */
 export default function Hero() {
   return (
     <section className={s.section} aria-labelledby="hero-title">
+      <div className={s.bg}>
+        <Image
+          src="/img/hero-aerial.jpg"
+          alt="The Screamin' Wheels & Blades roller rink seen from above, set up at an outdoor event with skaters on the yellow floor."
+          fill
+          loading="eager"
+          fetchPriority="high"
+          sizes="100vw"
+          className={s.img}
+        />
+        <div className={s.overlay} aria-hidden="true" />
+      </div>
+
       <div className={s.inner}>
         <h1 id="hero-title" className={s.title}>
           <span className={s.line}>We bring the rink,</span>{" "}
@@ -22,19 +36,6 @@ export default function Hero() {
 
         <div className={s.cta}>
           <ProposalChoice id="hero-proposal" />
-        </div>
-
-        <div className={s.photo}>
-          <Image
-            src="/img/hero.jpg"
-            alt="The Screamin' Wheels & Blades roller rink seen from above, set up at an outdoor event with skaters on the yellow floor."
-            width={600}
-            height={600}
-            loading="eager"
-            fetchPriority="high"
-            sizes="(max-width: 767px) 92vw, 680px"
-            className={s.img}
-          />
         </div>
       </div>
     </section>

@@ -1,122 +1,110 @@
-/* The two experiences: two equal cards, side by side from tablet up.
-   The whole card is clickable (the button's ::after covers it); hover is a
-   small lift and a softer, deeper shadow. Nothing else moves. */
+/* Two tall photo panels, side by side from tablet up. The whole panel is
+   the link; the name, one line and the button sit on a soft dark fade at
+   the bottom of the photo. */
 
 .section {
-  padding-block: clamp(64px, 8vw, 120px);
+  padding-block: var(--section-y);
   background: var(--bg);
 }
 
 .inner {
   width: 100%;
-  max-width: var(--maxw);
+  max-width: 1360px;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
 .title {
-  margin: 0 auto clamp(36px, 4.4vw, 60px);
+  margin: 0 auto clamp(32px, 4vw, 56px);
+  max-width: 20ch;
   text-align: center;
   font-size: var(--fs-d3);
   line-height: var(--lh-head);
-  letter-spacing: var(--ls-d3);
 }
 
 .grid {
-  margin: 0;
-  padding: 0;
-  list-style: none;
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(24px, 3vw, 40px);
-}
-
-.item {
-  display: flex;
-}
-
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  overflow: hidden;
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-1);
-  transition:
-    transform var(--t-base) var(--ease-out),
-    box-shadow var(--t-base) var(--ease-out);
-}
-
-.media {
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  background: var(--bg-raise);
-}
-
-.img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  padding: clamp(24px, 3vw, 40px);
-}
-
-.name {
-  margin: 0;
-  text-wrap: pretty;
-  font-size: var(--fs-h3);
-  line-height: 1.15;
-}
-
-.text {
-  margin: 0;
-  max-width: 44ch;
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  color: var(--ink-2);
-  margin-bottom: 10px;
-}
-
-.link {
-  margin-top: auto;
-}
-
-/* Stretch the button's hit area over the whole card. */
-.link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-3);
-  }
-  /* the card lifts; the button itself stays put */
-  .card:hover .link {
-    transform: none;
-    box-shadow: none;
-  }
-}
-
-.card:has(.link:focus-visible) {
-  box-shadow: var(--shadow-3);
+  gap: clamp(16px, 2vw, 24px);
 }
 
 @media (min-width: 768px) {
   .grid {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+.item {
+  min-width: 0;
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(460px, 52vw, 640px);
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: var(--bg-ink);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.img {
+  z-index: -2;
+  object-fit: cover;
+  transition: transform 900ms var(--ease-out);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgba(15, 15, 15, 0.86) 0%,
+    rgba(15, 15, 15, 0.6) 38%,
+    rgba(15, 15, 15, 0.08) 70%,
+    rgba(15, 15, 15, 0) 100%
+  );
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: clamp(24px, 3.2vw, 44px);
+}
+
+.name {
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.text {
+  max-width: 44ch;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.btn {
+  margin-top: 8px;
+}
+
+/* Calm hover: the photo eases in a touch. No tilt, no glow. */
+@media (hover: hover) and (pointer: fine) {
+  .panel:hover .img {
+    transform: scale(1.04);
+  }
+}
+
+.panel:focus-visible {
+  outline: 3px solid var(--flame);
+  outline-offset: 4px;
 }

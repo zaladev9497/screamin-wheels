@@ -14,50 +14,53 @@ type Item = {
   zoom?: { scale: number; origin: string };
 };
 
-/* What comes with the Corporate & Community Skating Experience.
+/* What comes with the Corporate & Community Skating Experience, as six
+   photo tiles in a 3 x 2 grid (Justin: "three on top of three").
    Sizes and prices live on the Packages page, not here. */
 const ITEMS: Item[] = [
   {
     title: "Mobile roller rink flooring",
     text: "A real skating floor, laid down by our crew on your flat, open space.",
-    img: "/img/hero.jpg",
-    width: 600,
-    height: 600,
+    img: "/img/hero-aerial.jpg",
+    width: 2400,
+    height: 1798,
     alt: "The yellow Screamin' Wheels & Blades rink floor seen from above, with skaters on it.",
-    zoom: { scale: 2.3, origin: "46% 56%" },
+    zoom: { scale: 2.2, origin: "46% 52%" },
   },
   {
     title: "Crowd-control fencing",
     text: "Fencing all the way around the rink, so skaters stay in and everyone watching stays safe.",
-    img: "/img/event2.jpg",
-    width: 600,
-    height: 600,
-    alt: "A close look from above at the fencing that runs around the edge of the rink.",
-    zoom: { scale: 2.2, origin: "22% 88%" },
+    img: "/img/hero-aerial.jpg",
+    width: 2400,
+    height: 1798,
+    alt: "A close look from above at the white fencing that runs around the edge of the rink.",
+    zoom: { scale: 3.2, origin: "31% 73%" },
   },
   {
     title: "Equipment transportation",
     text: "We haul everything in and take it all back out when the party's over.",
-    img: "/img/venue-01.jpg",
-    width: 1400,
-    height: 935,
-    alt: "A wide, empty paved lot, the kind of space the rink is built on.",
+    img: "/img/hero-aerial.jpg",
+    width: 2400,
+    height: 1798,
+    alt: "A pickup truck and equipment trailer parked beside the rink, seen from above.",
+    zoom: { scale: 3, origin: "66% 22%" },
   },
   {
     title: "Rink setup and breakdown",
     text: "We arrive early to build it and pack it all up afterward. You never lift a thing.",
-    img: "/img/event1.jpg",
-    width: 800,
-    height: 500,
-    alt: "A Screamin' Wheels & Blades team member setting up rental skates before an event.",
+    img: "/img/venue-01.jpg",
+    width: 1400,
+    height: 935,
+    alt: "An empty, flat paved lot, the kind of open space we turn into a rink.",
   },
   {
     title: "Staffed skate rental booth",
     text: "Our team runs the booth all event long, fitting skates and keeping the line moving.",
-    img: "/img/skate-detail-02.jpg",
-    width: 1600,
-    height: 1066,
-    alt: "Rows of colorful rental roller skates stacked at a skate booth.",
+    img: "/img/booth-hires.jpg",
+    width: 1800,
+    height: 1013,
+    alt: "A Screamin' Wheels & Blades attendant in a Pop Up and Roll shirt lining up rental skates at the booth.",
+    zoom: { scale: 1.35, origin: "20% 70%" },
   },
   {
     title: "Youth and adult rental skates",
@@ -83,16 +86,16 @@ export default function WhatWeBring() {
           </p>
         </Reveal>
 
-        <ul className={s.grid}>
+        <ul className={s.grid} aria-label="What comes with the Corporate &amp; Community Skating Experience">
           {ITEMS.map((item, i) => (
-            <Reveal as="li" key={item.title} delay={(i % 3) * 0.06} className={s.card}>
+            <Reveal as="li" key={item.title} delay={(i % 3) * 0.06} className={s.tile}>
               <div className={s.media}>
                 <Image
                   src={item.img}
                   alt={item.alt}
                   width={item.width}
                   height={item.height}
-                  sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 380px"
+                  sizes="(max-width: 639px) 80vw, (max-width: 1023px) 46vw, 400px"
                   className={s.img}
                   style={
                     item.zoom
@@ -101,38 +104,35 @@ export default function WhatWeBring() {
                   }
                 />
               </div>
-              <div className={s.body}>
-                <h3 className={s.cardTitle}>{item.title}</h3>
-                <p className={s.cardText}>{item.text}</p>
-              </div>
+              <h3 className={s.tileTitle}>{item.title}</h3>
+              <p className={s.tileText}>{item.text}</p>
             </Reveal>
           ))}
         </ul>
-
-        {/* The Works, shown as an optional extra rather than a priced upsell. */}
-        <Reveal className={s.addon}>
-          <div className={s.addonMedia}>
-            <Image
-              src="/img/lights-01.jpg"
-              alt="Warm orange event lighting washing over a stage."
-              width={1800}
-              height={1200}
-              sizes="(max-width: 767px) 92vw, 440px"
-              className={s.img}
-            />
-          </div>
-          <div className={s.addonBody}>
-            <h3 className={s.addonTitle}>Add a DJ and event lighting</h3>
-            <p className={s.addonText}>
-              Want music and lights? Add The Works to either experience and we&apos;ll bring a DJ
-              and event lighting to turn your skate session into a party.
-            </p>
-            <Link href="/packages" className={`btn btn--ghost ${s.addonLink}`}>
-              See our packages
-            </Link>
-          </div>
-        </Reveal>
       </div>
+
+      {/* The Works: an optional extra, shown as a wide photo band rather than
+          a priced upsell. */}
+      <Reveal className={s.band} y={0}>
+        <Image
+          src="/img/lights-01.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className={s.bandImg}
+        />
+        <div className={s.bandShade} aria-hidden="true" />
+        <div className={s.bandBody}>
+          <h3 className={s.bandTitle}>Add a DJ and event lighting</h3>
+          <p className={s.bandText}>
+            Want music and lights? Add The Works to either experience and we&apos;ll bring a DJ and
+            event lighting to turn your skate session into a party.
+          </p>
+          <Link href="/packages" className="btn btn--light">
+            See our packages
+          </Link>
+        </div>
+      </Reveal>
     </section>
   );
 }

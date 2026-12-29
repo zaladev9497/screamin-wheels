@@ -1,19 +1,51 @@
-/* Hero: a single centered column on a warm cream band.
-   The cream stops partway down the photo, so the picture sits half on the
-   band and half on the white page below it. */
+/* Hero: full-bleed aerial photo of the rink behind a dark overlay, with a
+   single centered column of white text on top. */
 
 .section {
-  --photo-overhang: clamp(120px, 14vw, 210px);
   position: relative;
-  padding-top: clamp(56px, 7vw, 104px);
-  background: linear-gradient(
-    to bottom,
-    var(--bg-raise) 0,
-    var(--bg-raise) calc(100% - var(--photo-overhang)),
-    var(--bg) calc(100% - var(--photo-overhang))
-  );
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(560px, calc(100svh - var(--nav-h)), 860px);
+  padding-block: clamp(72px, 9vw, 128px);
+  overflow: hidden;
+  background-color: var(--bg-ink);
+  color: #ffffff;
 }
 
+/* ---- background photo + overlay ---- */
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.img {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* Dark enough for white text to read anywhere on the photo, heavier at the
+   top and bottom edges so the nav and the next section frame it cleanly. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 50% 50%,
+      rgba(15, 15, 15, 0.58) 0%,
+      rgba(15, 15, 15, 0.66) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(15, 15, 15, 0.35) 0%,
+      rgba(15, 15, 15, 0) 30%,
+      rgba(15, 15, 15, 0) 70%,
+      rgba(15, 15, 15, 0.4) 100%
+    );
+}
+
+/* ---- content ---- */
 .inner {
   width: 100%;
   max-width: var(--maxw);
@@ -32,8 +64,9 @@
   line-height: 1.04;
   letter-spacing: -0.01em;
   font-weight: 800;
-  color: var(--ink);
+  color: #ffffff;
   text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
 }
 
 /* One clause per line from tablet up; phones wrap naturally. */
@@ -43,15 +76,9 @@
   }
 }
 
-/* Carmen's yellow, laid behind the second half like a highlighter stroke. */
+/* Carmen's yellow carries the second half. */
 .mark {
-  background-image: linear-gradient(var(--signal), var(--signal));
-  background-repeat: no-repeat;
-  background-size: 100% 0.36em;
-  background-position: 0 88%;
-  padding-inline: 0.06em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  color: var(--signal);
 }
 
 .lede {
@@ -59,46 +86,47 @@
   max-width: 36ch;
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
-  color: var(--ink-2);
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
 }
 
-/* ProposalChoice lays itself out left-aligned; center it inside the hero. */
+/* ProposalChoice: centered, white label, and a ghost button that reads on
+   the dark photo. */
 .cta {
+  --proposal-align: center;
   margin-top: clamp(28px, 3vw, 40px);
   display: flex;
   justify-content: center;
   width: 100%;
+  color: #ffffff;
 }
+
 .cta p,
 .cta div {
   justify-content: center;
   text-align: center;
 }
 
-.photo {
-  position: relative;
-  width: min(100%, 680px);
-  margin-top: clamp(44px, 5vw, 64px);
-  aspect-ratio: 16 / 11;
-  overflow: hidden;
-  border-radius: var(--r-xl);
-  background: var(--bg-raise);
-  box-shadow: var(--shadow-3);
+.cta :global(.btn--ghost) {
+  --btn-bg: rgba(255, 255, 255, 0.08);
+  --btn-fg: #ffffff;
+  --btn-line: #ffffff;
 }
 
-.img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 40% 58%;
+@media (hover: hover) and (pointer: fine) {
+  .cta :global(.btn--ghost:hover) {
+    --btn-bg: #ffffff;
+    --btn-fg: var(--ink);
+    --btn-line: #ffffff;
+  }
 }
 
 @media (max-width: 767px) {
-  .photo {
-    aspect-ratio: 1 / 1;
-    border-radius: var(--r-lg);
+  .section {
+    min-height: 0;
   }
+
   .img {
-    object-position: center;
+    object-position: 50% 45%;
   }
 }

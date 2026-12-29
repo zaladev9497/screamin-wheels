@@ -1,8 +1,8 @@
-/* What we bring: centered heading, a 3 × 2 grid of photo cards, then one
-   wide card for the optional DJ + lighting add-on. Same card style throughout. */
+/* What we bring: a centered heading, six borderless photo tiles (3 x 2),
+   then a full-width photo band for The Works. */
 
 .section {
-  padding-block: clamp(72px, 9vw, 136px);
+  padding-top: var(--section-y);
   background: var(--bg-raise);
 }
 
@@ -14,8 +14,8 @@
 }
 
 .head {
-  max-width: 58rem;
-  margin: 0 auto clamp(36px, 4.4vw, 60px);
+  max-width: 760px;
+  margin: 0 auto clamp(40px, 5vw, 64px);
   text-align: center;
 }
 
@@ -23,139 +23,148 @@
   margin: 0;
   font-size: var(--fs-d3);
   line-height: var(--lh-head);
-  letter-spacing: var(--ls-d3);
 }
 
 .sub {
-  margin: clamp(14px, 1.6vw, 20px) auto 0;
-  max-width: 38em;
+  margin: 16px auto 0;
+  max-width: 48ch;
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
   color: var(--ink-2);
 }
 
-/* ---- grid ------------------------------------------------------------ */
-
+/* ---- the six tiles: photo, then a title and one line under it ---- */
 .grid {
-  margin: 0;
-  padding: 0;
-  list-style: none;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(20px, 2.4vw, 32px);
+  gap: clamp(36px, 4vw, 56px) clamp(20px, 2.4vw, 32px);
 }
 
-.card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-1);
-}
+/* Phones: one swipeable row instead of six tiles stacked down the page.
+   The next tile peeks in from the right so it reads as a row to swipe. */
+@media (max-width: 639px) {
+  .grid {
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    gap: 16px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0 var(--gutter) 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
 
-.media {
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--bg-raise);
-}
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
 
-.img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.body {
-  display: grid;
-  gap: 8px;
-  align-content: start;
-  padding: clamp(20px, 2.2vw, 28px);
-}
-
-.cardTitle {
-  margin: 0;
-  text-wrap: pretty;
-  font-size: var(--fs-h4);
-  line-height: 1.2;
-}
-
-.cardText {
-  margin: 0;
-  font-size: var(--fs-body);
-  line-height: 1.55;
-  color: var(--ink-2);
-}
-
-/* ---- add-on ---------------------------------------------------------- */
-
-.addon {
-  margin-top: clamp(32px, 4vw, 56px);
-  display: grid;
-  grid-template-columns: 1fr;
-  overflow: hidden;
-  background: var(--bg-orange-soft);
-  border-radius: var(--r-lg);
-}
-
-.addonMedia {
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: var(--bg-raise);
-}
-
-.addonBody {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 14px;
-  padding: clamp(28px, 3.6vw, 56px);
-}
-
-.addonTitle {
-  margin: 0;
-  font-size: var(--fs-h3);
-  line-height: 1.15;
-}
-
-.addonText {
-  margin: 0;
-  max-width: 40ch;
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  color: var(--ink-2);
-}
-
-.addonLink {
-  margin-top: 10px;
+  .tile {
+    scroll-snap-align: start;
+  }
 }
 
 @media (min-width: 640px) {
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 768px) {
-  .addon {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  }
-  .addonMedia {
-    aspect-ratio: auto;
-    min-height: 320px;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
   .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
-@media (max-width: 639px) {
-  .media {
-    aspect-ratio: 16 / 10;
-  }
+.tile {
+  min-width: 0;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--bg-ink);
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tileTitle {
+  margin: 20px 0 0;
+  font-size: var(--fs-h4);
+  line-height: 1.2;
+}
+
+/* A short orange rule ties each title to Carmen's colors without a box. */
+.tileTitle::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 5px;
+  margin-bottom: 14px;
+  border-radius: 3px;
+  background: var(--flame);
+}
+
+.tileText {
+  margin: 8px 0 0;
+  max-width: 36ch;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* ---- The Works band ---- */
+.band {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(380px, 38vw, 520px);
+  margin-top: var(--section-y);
+  padding: clamp(56px, 7vw, 96px) var(--gutter);
+  overflow: hidden;
+  background: var(--bg-ink);
+  color: #ffffff;
+  text-align: center;
+}
+
+.bandImg {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.bandShade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(15, 15, 15, 0.55);
+}
+
+.bandBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 640px;
+}
+
+.bandTitle {
+  margin: 0;
+  font-size: var(--fs-d3);
+  line-height: var(--lh-head);
+  color: #ffffff;
+}
+
+.bandText {
+  margin: 16px 0 28px;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: rgba(255, 255, 255, 0.92);
 }

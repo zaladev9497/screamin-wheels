@@ -1,51 +1,121 @@
-/* Who we are: one centered column on the warm cream band.
-   Carmen's flaming wheel, the claim as the heading, two short paragraphs. */
+/* Who we are: photo collage on one side, the claim and intro on the other.
+   On phones the collage sits above the text. */
 
 .section {
-  padding-block: clamp(72px, 9vw, 136px);
+  padding-block: var(--section-y);
   background: var(--bg-raise);
+  overflow: hidden;
 }
 
 .inner {
   width: 100%;
-  max-width: 980px;
+  max-width: var(--maxw);
   margin-inline: auto;
   padding-inline: var(--gutter);
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(48px, 6vw, 88px);
   align-items: center;
-  text-align: center;
 }
 
-.wheel {
-  width: clamp(112px, 11vw, 156px);
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: 1.05fr 1fr;
+  }
+}
+
+/* ---- collage ---- */
+.collage {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  aspect-ratio: 1 / 1;
+}
+
+/* A yellow block behind the photos, offset, so the set feels pinned up
+   rather than floating. */
+.collage::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  top: 10%;
+  width: 70%;
+  height: 72%;
+  border-radius: var(--r-xl);
+  background: var(--signal);
+}
+
+.photoMain,
+.photoSmall {
+  position: absolute;
+  overflow: hidden;
+  background: var(--bg-ink);
+  box-shadow: var(--shadow-3);
+}
+
+.photoMain {
+  right: 0;
+  top: 0;
+  width: 84%;
+  height: 66%;
+  border-radius: var(--r-xl);
+}
+
+.photoSmall {
+  left: 0;
+  bottom: 0;
+  width: 48%;
+  height: 48%;
+  border-radius: var(--r-lg);
+  border: 6px solid var(--bg-raise);
+}
+
+.img {
+  object-fit: cover;
+}
+
+/* Carmen's flaming wheel, stuck on like a sticker. */
+.badge {
+  position: absolute;
+  right: 6%;
+  bottom: 8%;
+  display: grid;
+  place-items: center;
+  width: clamp(104px, 22%, 132px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: var(--shadow-2);
+  transform: rotate(-8deg);
+}
+
+.badge img {
+  width: 76%;
   height: auto;
-  margin-bottom: clamp(20px, 2.4vw, 32px);
+}
+
+/* ---- copy ---- */
+.copy {
+  max-width: 560px;
+  margin-inline: auto;
 }
 
 .title {
   margin: 0;
-  max-width: 18ch;
-  font-size: var(--fs-d2);
-  line-height: 1.08;
-  letter-spacing: var(--ls-d2);
+  font-size: var(--fs-d3);
+  line-height: var(--lh-head);
   text-wrap: balance;
 }
 
-.copy {
-  margin-top: clamp(24px, 3vw, 40px);
-  max-width: 40em;
-}
-
 .lede {
-  margin: 0;
+  margin: clamp(20px, 2.4vw, 28px) 0 0;
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
   color: var(--ink);
 }
 
 .lede strong {
-  font-weight: 700;
   background-image: linear-gradient(var(--signal), var(--signal));
   background-repeat: no-repeat;
   background-size: 100% 0.4em;
@@ -53,9 +123,14 @@
 }
 
 .text {
-  margin: 1em auto 0;
-  max-width: 36em;
+  margin: 18px 0 0;
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--ink-2);
+}
+
+@media (max-width: 899px) {
+  .copy {
+    text-align: center;
+  }
 }

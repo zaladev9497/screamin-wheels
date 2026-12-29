@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Reveal } from "@/app/components/motion";
 import s from "./Experiences.module.css";
 
-/* The two experiences, straight under the hero.
+/* The two experiences, straight under the hero, as two tall photo panels:
+   the picture carries each one, the name and a line sit on it.
    Corporate & Community always comes first, on the left. No prices here:
    the home page is features and benefits, the Packages page has the numbers. */
 const EXPERIENCES = [
@@ -14,16 +15,18 @@ const EXPERIENCES = [
     img: "/img/crowd-02.jpg",
     width: 1800,
     height: 1200,
+    focus: "50% 60%",
     alt: "A big outdoor community event at sunset, with people gathered around lit-up booths.",
   },
   {
     href: "/popup",
     name: "Pop-Up Skate Experience",
     text: "Our skate rental booth and friendly attendants, set up on your own smooth surface. Great for schools, churches, birthdays and smaller events.",
-    img: "/img/event1.jpg",
-    width: 800,
-    height: 500,
-    alt: "A Screamin' Wheels & Blades team member stocking rental skates at the pop-up skate booth.",
+    img: "/img/booth-hires.jpg",
+    width: 1800,
+    height: 1013,
+    focus: "30% 50%",
+    alt: "A Screamin' Wheels & Blades team member in a Pop Up and Roll shirt stocking rental skates at the booth.",
   },
 ] as const;
 
@@ -40,28 +43,24 @@ export default function Experiences() {
         <ul className={s.grid}>
           {EXPERIENCES.map((x, i) => (
             <Reveal as="li" key={x.href} delay={i * 0.08} className={s.item}>
-              <article className={s.card}>
-                <div className={s.media}>
-                  <Image
-                    src={x.img}
-                    alt={x.alt}
-                    width={x.width}
-                    height={x.height}
-                    sizes="(max-width: 767px) 92vw, 600px"
-                    className={s.img}
-                  />
-                </div>
-                <div className={s.body}>
-                  <h3 className={s.name}>{x.name}</h3>
-                  <p className={s.text}>{x.text}</p>
-                  <Link
-                    href={x.href}
-                    className={`btn ${i === 0 ? "btn--primary" : "btn--ghost"} ${s.link}`}
-                  >
-                    Learn more<span className="sr-only"> about the {x.name}</span>
-                  </Link>
-                </div>
-              </article>
+              <Link href={x.href} className={s.panel}>
+                <Image
+                  src={x.img}
+                  alt={x.alt}
+                  fill
+                  sizes="(max-width: 767px) 100vw, 50vw"
+                  className={s.img}
+                  style={{ objectPosition: x.focus }}
+                />
+                <span className={s.shade} aria-hidden="true" />
+                <span className={s.body}>
+                  <span className={s.name}>{x.name}</span>
+                  <span className={s.text}>{x.text}</span>
+                  <span className={`btn ${i === 0 ? "btn--primary" : "btn--light"} ${s.btn}`}>
+                    Learn more
+                  </span>
+                </span>
+              </Link>
             </Reveal>
           ))}
         </ul>

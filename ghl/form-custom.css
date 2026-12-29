@@ -47,7 +47,7 @@ body {
 #_builder-form#_builder-form input[type=number],
 #_builder-form#_builder-form input[type=date],
 #_builder-form#_builder-form .form-control,
-#_builder-form#_builder-form .date-picker-custom-style,
+#_builder-form#_builder-form input.date-picker-custom-style,
 #_builder-form#_builder-form .vdpInput,
 #_builder-form#_builder-form .iti--allow-dropdown input,
 #_builder-form#_builder-form textarea {
@@ -70,7 +70,19 @@ body {
 #_builder-form#_builder-form textarea::placeholder,
 #_builder-form#_builder-form .multiselect__placeholder {
   color: #767676 !important;
+  font-family: "Figtree", system-ui, sans-serif !important;
+  font-size: 16px !important;
   opacity: 1 !important;
+}
+
+/* The date picker is a bordered box with a bordered input inside it: keep
+   the border on the input only, so it matches the other fields. */
+#_builder-form#_builder-form div.date-picker-custom-style {
+  border: 0 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+  padding: 0 !important;
 }
 
 #_builder-form#_builder-form input:focus,
@@ -92,7 +104,13 @@ body {
 }
 
 /* --- budget dropdown --- */
-#_builder-form#_builder-form .multiselect,
+/* The border goes on the inner box only; bordering both doubled the edge. */
+#_builder-form#_builder-form .multiselect {
+  border: 0 !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
 #_builder-form#_builder-form .multiselect__tags {
   background-color: #ffffff !important;
   color: #1f1f1f !important;
@@ -107,6 +125,29 @@ body {
   background-color: transparent !important;
   color: #1f1f1f !important;
   font-size: 16px !important;
+}
+
+/* The dropdown's hidden search box is also input[type=text]: undo the field
+   styling above, or it shows as a thin bordered line inside the dropdown. */
+#_builder-form#_builder-form .multiselect__input,
+#_builder-form#_builder-form .multiselect input[type=text] {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+
+#_builder-form#_builder-form .multiselect__tags {
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 44px 0 16px !important;
+}
+
+#_builder-form#_builder-form .multiselect__single,
+#_builder-form#_builder-form .multiselect__placeholder {
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 #_builder-form#_builder-form .multiselect__content-wrapper,
@@ -169,6 +210,7 @@ body {
   border: 0 !important;
   border-radius: 999px !important;
   min-height: 58px !important;
+  padding: 14px 28px !important;
   box-shadow: none !important;
   cursor: pointer !important;
 }
@@ -192,8 +234,18 @@ body {
   font-family: "Figtree", system-ui, sans-serif !important;
   font-size: 19px !important;
   font-weight: 700 !important;
+  line-height: 1.25 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
+}
+
+/* Phones: one line of button text. */
+@media (max-width: 480px) {
+  #_builder-form#_builder-form .button-text,
+  #_builder-form#_builder-form .button-content,
+  #_builder-form#_builder-form .button-element * {
+    font-size: 17px !important;
+  }
 }
 
 /* --- footer links (Privacy Policy | Terms of Service) --- */

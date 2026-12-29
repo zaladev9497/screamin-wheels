@@ -39,28 +39,12 @@
   gap: clamp(36px, 4vw, 56px) clamp(20px, 2.4vw, 32px);
 }
 
-/* Phones: one swipeable row instead of six tiles stacked down the page.
-   The next tile peeks in from the right so it reads as a row to swipe. */
+/* Phones: a 2-column grid (3 rows of 2), never a sideways scroll. Justin's
+   Loom: "no full-width horizontal scroll", use a grid. */
 @media (max-width: 639px) {
   .grid {
-    grid-auto-flow: column;
-    grid-auto-columns: 80%;
-    gap: 16px;
-    margin-inline: calc(var(--gutter) * -1);
-    padding: 0 var(--gutter) 8px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
-  }
-
-  .grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .tile {
-    scroll-snap-align: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
   }
 }
 

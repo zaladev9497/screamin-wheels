@@ -1,169 +1,138 @@
-# SWB — Shared Build Contract
+# SWB — Shared Build Contract (Round 2: Justin's feedback)
 
-Every agent builds against this. Do not deviate. Do not edit files you do not own.
+Every agent builds against this. Do not edit files you do not own.
+This replaces the Round 1 "dark editorial" brief entirely. If any old comment
+in the code contradicts this file, this file wins.
 
 ## Brand truth (from client design doc — do not invent)
 
 - Screamin' Wheels & Blades (SWB), Charlotte NC. Owner: **Carmen Scott**.
 - Charlotte's **first female, Black-owned mobile roller rink**.
-- 2027 repositioning: **premium event experience provider**, NOT an hourly rental company.
-- Must justify a **$6,900+** budget to corporate/municipal/university buyers.
-- Two packages ONLY:
-  - **Corporate & Community Skating Experience** — starting at **$6,900**. Includes: mobile roller rink flooring, crowd-control fencing, equipment transportation, rink setup and breakdown, staffed skate rental booth, youth and adult rental skates.
-  - **Pop-Up Skate Experience** — starting at **$2,500**. Booth only, NO rink flooring. Includes: mobile skate rental booth, youth and adult skate rentals, two skate rental attendants, equipment transportation, booth setup and breakdown. Client provides skate-ready surface.
-  - **The Works** add-on — DJ + event lighting, starting at **$400**.
-- Show "starting at" pricing ONLY. Never show the hourly tiers ($7,900 / $8,900 / $3,500 / $5,000).
-- Primary CTA wording: **"Request an Event Proposal"**.
-- Markets: Charlotte first, then Matthews, Greensboro, Cary; 3-hour-drive radius (Raleigh, Winston-Salem, Columbia, Greenville).
-- Socials: instagram.com/popupandroll/ , facebook.com/screaminwheels.and.blades/
-- Site: screaminwheelsblades.com
+- Two experiences ONLY, always named exactly:
+  1. **Corporate & Community Skating Experience** — the one we want people to look at first. Always #1, always on the LEFT. Starting at $6,900. Includes: mobile roller rink flooring, crowd-control fencing, equipment transportation, rink setup and breakdown, staffed skate rental booth, youth and adult rental skates. Floor sizes: 30 ft × 50 ft (about 30 skaters at a time) or 40 ft × 60 ft (about 60 skaters at a time).
+  2. **Pop-Up Skate Experience** — #2, on the RIGHT. Starting at $2,500. Includes: mobile skate rental booth, youth and adult skate rentals, two skate rental attendants, equipment transportation, booth setup and breakdown. Runs on the host's own smooth, skate-ready surface.
+  - **The Works** add-on — DJ + event lighting, starting at $400. Available with both.
+- Prices appear ONLY on the Packages page (and the two request pages may say "starting at" once). Never on the home page. Never the hourly tiers ($7,900 / $8,900 / $3,500 / $5,000).
+- Main CTA: **"Request an Event Proposal"**. Simple secondary CTA: **"Tell us about your event"**.
+- Lines Justin wants used: **"We bring the rink, you bring the people."** and, from Carmen's own site, **"Ready to rent the rink? We'll bring the fun to you."**
+- Carmen's own story (her words, from her About page) is in
+  `/private/tmp/claude-501/s/117130485489/scratchpad/carmen-live-copy.txt`. Use her voice; don't invent facts.
+- Socials: instagram.com/popupandroll/ , facebook.com/screaminwheels.and.blades/ — site: screaminwheelsblades.com
 
-## Anti-brief — what this must NOT look like
+## Justin's rules — these apply to EVERY section on EVERY page
 
-This is the single most important rule. Reject anything that reads as template/AI output:
+1. **Bright, not black.** White background, lots of Carmen's orange and yellow. Must feel like a friendly local event-rental business, not a SaaS / coding-tool site.
+2. **Big, easy-to-read text.** Body text 18–20px. Nothing on the site under 16px. Section headings big.
+3. **No pre-text, no post-text.** No eyebrows, kickers, "01 / 02" section numbers, tiny uppercase mono labels, little tags, captions-for-the-sake-of-it, "Starting at" stickers, stat footnotes. He says these "look very AI" and clutter the page. If a section has a heading, it is ONE big, relevant heading — optionally one plain sentence under it — then the content.
+4. **Simplicity.** "We're not adding stuff to add stuff." No stats for the sake of stats. When in doubt, cut it.
+5. **Centered and aligned.** Section headings centered over their content. No headings floating in a side column, no heading + subheading side by side on one line, nothing that looks accidentally off-center.
+6. **Every section clear at a glance.** A visitor must know what a section is about immediately.
+7. **Home page = features and benefits only.** No prices, no floor dimensions, no package fine print.
+8. **Only say what we ARE.** Never cross anything out. Never list "not included". No ✕ icons.
+9. **Conversions.** Proposal buttons and forms easy to find; forms big, centered, near the top of request pages.
+10. **Tone:** down-to-earth, local, friendly, bright, warm. Carmen's voice: warm, direct, proud, unfussy.
+11. **Don't be afraid to take up space.** Give important things their own section instead of cramming them into a strip.
 
-- NO centered hero with a centered sub-paragraph and two centered buttons.
-- NO three-up "feature cards" with a circle icon, bold title, two lines of grey text.
-- NO purple/indigo/violet. NO blue-to-purple gradients. NO glassmorphism everywhere.
-- NO emoji as icons. NO generic rounded-corner-everything.
-- NO "Elevate your…", "Unleash…", "Transform your…", "Seamless", "Cutting-edge", "Take it to the next level".
-- NO evenly-spaced symmetrical grids as the default rhythm.
-- NO decorative blurred blobs floating behind content as the main visual interest.
+## What "not AI-generated" means here (anti-patterns — reject on sight)
 
-Instead: **editorial, asymmetric, typographic, confident.** Think a magazine spread or a premium
-event-production company deck. Big type that crops and overlaps. Deliberate off-grid placement.
-Generous negative space earned by density elsewhere. Real photography doing the heavy lifting.
-Numbers and prices treated as display typography.
+- Eyebrow + giant heading + grey sub-paragraph + two buttons, repeated on every section.
+- Tiny letter-spaced uppercase labels, mono fonts, "/ 03", "→" decorations everywhere.
+- Gradient blobs, glassmorphism, glow shadows, purple/indigo anything.
+- Three identical icon-circle feature cards. Emoji as icons.
+- Buzzwords: "Elevate", "Unleash", "Seamless", "Curated", "Next level", "Experience the difference".
+- Over-animation: everything sliding in, counters counting up, marquees ticking.
+- Fake precision stats and filler numbers.
 
-## Voice
+Instead: real photos of Carmen's rink doing the work, Carmen's actual logo and hand-lettering,
+plain words a parks-and-rec coordinator or HR manager would use, generous whitespace,
+consistent card styles, one clear action per section. Motion: subtle fade-in at most.
 
-Carmen's voice is warm, direct, proud, unfussy. Specific over grand.
-Good: "We bring the rink. You bring the people." / "Charlotte's first. Still the only one that does it like this."
-Bad: "Elevating experiences through innovative mobile entertainment solutions."
+## Brand assets (already in `public/img/`)
 
-## Design tokens — CANONICAL (owned by design-system agent, consumed by everyone)
+| File | What | Notes |
+|---|---|---|
+| `wheel.png` | Carmen's flaming-wheel icon (orange flame, black wheel) | 568×369, transparent. The wheel is "a big part of the brand". |
+| `wordmark.png` | "SCREAMIN' WHEELS AND BLADES" hand-lettered, black | 707×201, transparent. Use on light backgrounds. |
+| `wordmark-white.png` | Same wordmark, white | 707×201. Use on dark/orange backgrounds. |
+| `ready-to-rent-white.png` | "READY TO RENT THE RINK?" hand-lettered, white | 1528×105. Carmen uses it on her site. Great on an orange band. |
+| `meet-the-owner.png` | "MEET THE OWNER" hand-lettered, orange | 1704×776, transparent. From Carmen's site. |
+| `hero.jpg` | Aerial drone shot of the rink — signature photo | |
+| `carmen.jpg` | Carmen's portrait | |
+| `event1.jpg`, `event2.jpg`, `gallery1-5.jpg`, `wheels.jpg`, `video-thumb.jpg` | Real SWB event photos | Prefer these over stock. |
+| `crowd-01/02.jpg`, `corporate-01.jpg`, `motion-01.jpg`, `skate-detail-01/02.jpg`, `venue-01.jpg`, `lights-01.jpg` | Stock fill-ins | Some are dark/moody from Round 1 — avoid dark ones on the light site where possible. |
+| `logo-dark.png`, `logo.png`, `texture-01.jpg` | Round 1 | Don't use `logo-dark.png` (white, made for the dark theme) or `texture-01.jpg`. |
 
-```css
---bg:            #0A0A0B   /* page */
---bg-raise:      #121214   /* section alt */
---bg-card:       #171719   /* card */
---bg-card-hi:    #1F1F22   /* card hover */
---line:          rgba(255,255,255,0.07)
---line-hi:       rgba(255,255,255,0.14)
+## Design tokens (`app/globals.css`, owned by the lead — do NOT edit)
 
---ink:           #F4F1EC   /* primary text */
---ink-2:         #9A948C   /* secondary text */
---ink-3:         #615C56   /* tertiary / meta */
+Colors are color-picked from Carmen's live site theme and logo.
 
---flame:         #D96236   /* primary accent (orange) */
---flame-hi:      #EB7B4A
---flame-dim:     rgba(217,98,54,0.14)
---signal:        #FDF15F   /* yellow, used sparingly for price/emphasis */
---signal-dim:    rgba(253,241,95,0.12)
-
---font-display:  'Hanken Grotesk', system-ui, sans-serif
---font-mono:     'Space Mono', monospace
-
---ease-out:      cubic-bezier(0.16, 1, 0.3, 1)
---ease-in-out:   cubic-bezier(0.65, 0, 0.35, 1)
---gutter:        clamp(20px, 4vw, 56px)
---maxw:          1320px
+```
+--bg #FFFFFF          --bg-raise #FFF8E6 (warm cream band)   --bg-card #FFFFFF
+--bg-yellow #FFF136   --bg-yellow-soft #FFFABC               --bg-orange-soft #FDEADF
+--bg-ink #1F1F1F (footer only)    --line rgba(31,31,31,.12)  --line-hi rgba(31,31,31,.24)
+--ink #1F1F1F   --ink-2 #3D3D3D   --ink-3 #595959 (lightest text allowed)
+--flame #EA5823 (Carmen's orange: buttons, fills, accents)
+--flame-hi #D24A17 (hover)   --flame-text #C4410F (orange TEXT on white/cream — use this for any orange words)
+--logo-orange #F26925        --signal #FFF136 (Carmen's yellow)   --signal-dim #FFFABC
+--on-flame #FFFFFF (only at ≥19px bold)   --on-signal #1F1F1F
+--font-display "Barlow" (headings, 700–900)   --font-body "Figtree" (everything else)
+--font-mono  → aliased to Figtree. Do not use it in new code; remove existing uses.
+Type: --fs-d1 44→96, --fs-d2 38→72, --fs-d3 34→56 (section titles), --fs-h3 24→34, --fs-h4 21→26,
+      --fs-lead 20→26, --fs-body 18→20, --fs-sm 17, --fs-meta 16 (floor), --fs-micro 16 (legacy = floor)
+Radii: --r-sm 8, --r-md 14, --r-lg 22, --r-xl 32, --r-pill.   Shadows: --shadow-1/2/3 (soft, warm)
+--nav-h: 84px desktop / 68px mobile (nav is fixed; html has scroll-padding-top for anchors)
 ```
 
-Accent discipline: orange is the ONLY chromatic accent for interactive/brand moments.
-Yellow appears only on prices and one-off emphasis. Never both in the same component.
+Accent use: orange for actions and accents; yellow generously for bands, highlights, underlines,
+badges behind headings, review stars, hover fills. Black text on yellow. Never orange text on yellow.
 
-## Motion API — CANONICAL (owned by motion-lib agent, consumed by page agents)
+Global utilities: `.container`, `.btn` + `.btn--primary` (orange) / `.btn--ghost` (ink outline) /
+`.btn--light` (white, for orange or yellow bands), `.sr-only`, `.u-noscrollbar`.
+`.eyebrow` is retired (renders `display:none`) — remove it from markup, don't restyle it.
 
-All exported from `@/app/components/motion`. Import like:
-`import { Reveal, Stagger, Parallax, Magnetic, SplitText, Counter, Marquee } from "@/app/components/motion";`
+Everything else is component-scoped `*.module.css` next to the component. No new global classes.
 
-| Component | Props | Behaviour |
-|---|---|---|
-| `<Reveal>` | `children, delay?=0, y?=24, once?=true, className?` | fade+rise in on scroll enter |
-| `<Stagger>` | `children, gap?=0.08, className?` | staggers direct `<Reveal>`/`<Stagger.Item>` children |
-| `<Stagger.Item>` | `children, className?` | child unit of Stagger |
-| `<Parallax>` | `children, speed?=0.2, className?` | translateY on scroll progress |
-| `<Magnetic>` | `children, strength?=0.3, className?` | cursor-attract on hover (pointer-fine only) |
-| `<SplitText>` | `text, as?="h1"|"h2"|..., delay?=0, className?` | per-word/char mask reveal |
-| `<Counter>` | `to, suffix?, prefix?, duration?=1.6, className?` | count-up when in view |
-| `<Marquee>` | `children, speed?=40, reverse?=false, className?` | infinite horizontal ticker |
+## Motion
 
-Hard rules for motion lib:
-- Every component must be a client component and must no-op gracefully under
-  `prefers-reduced-motion: reduce` (render final state instantly, no transform).
-- Must never cause layout shift or horizontal overflow.
-- Must be SSR-safe (no `window` access during render).
-- Animations trigger once by default; no re-fire on scroll-up.
-- Durations 0.4–0.9s. Nothing slower. Nothing bouncy/springy-cartoonish.
+`@/app/components/motion` (Reveal, Stagger, Parallax, Magnetic, SplitText, Counter, Marquee, SmoothScroll)
+is shared and **read-only** this round. Use at most `Reveal` for gentle fade-ins.
+Remove `Counter`, `Marquee` and `SplitText` from anything you own unless you have a strong reason —
+`SplitText` on the hero heading is suspected of causing the overlapping letters Justin flagged.
 
-## File ownership — DO NOT TOUCH FILES YOU DO NOT OWN
+## File ownership (Round 2)
 
-| Agent | Owns (exclusive write access) |
+| Agent | Owns (exclusive write) |
 |---|---|
-| design-system | `app/globals.css` |
-| motion-lib | `app/components/motion/**` (all new) |
-| assets | `public/img/**`, `public/video/**` |
-| chrome | `app/layout.tsx`, `app/components/Navbar.tsx`, `app/components/Footer.tsx` |
-| home | `app/page.tsx`, `app/components/home/**` |
-| experience | `app/corporate/page.tsx`, `app/popup/page.tsx`, `app/components/ProposalForm.tsx` |
-| packages-gallery | `app/packages/page.tsx`, `app/gallery/page.tsx`, `app/components/Lightbox.tsx` |
+| lead | `app/globals.css`, `DESIGN_CONTRACT.md`, `public/img/**`, `app/layout.tsx` (fonts/meta) |
+| chrome | `app/layout.module.css`, `app/components/Navbar.*`, `app/components/Footer.*`, `app/components/ProposalChoice.*` |
+| home-top | `app/page.tsx`, `app/components/home/Hero.*`, `WhoWeAre.*`, `WhoWeServe.*`, `WhatWeBring.*`, and any NEW files under `app/components/home/` it creates |
+| home-bottom | `app/components/home/Owner.*`, `Reviews.*`, `Faqs.*`, `ClosingCta.*`, `BrandActivations.*`, `app/components/FaqItem.tsx` |
+| packages-gallery | `app/packages/**`, `app/components/packages/**`, `app/gallery/**`, `app/components/gallery/**`, `app/components/Lightbox.*` |
+| experience | `app/corporate/**`, `app/popup/**`, `app/components/GhlForm.*` |
 
-### Styling rule that makes this parallelism safe
-
-`globals.css` (design-system agent) provides ONLY: the `:root` token block, the reset, base
-typography, focus-visible styles, and these few named utilities — nothing else:
-
-`.container` (max-width `--maxw`, padding-inline `--gutter`, margin auto)
-`.eyebrow` (mono, uppercase, letterspaced, `--flame`)
-`.btn`, `.btn--primary`, `.btn--ghost` (pill buttons)
-`.sr-only`
-`.u-noscrollbar`
-
-**Every other style is component-scoped.** Page/chrome agents create a sibling
-`*.module.css` next to their component and import it. Inside a module you may use the
-`--token` variables freely. You may NOT add a global class and you may NOT edit `globals.css`.
-This guarantees no two agents can produce conflicting CSS.
-
-## Image inventory
-
-Real client photos already in `public/img/` — these are the ONLY authentic SWB imagery, prefer them
-for anything that claims to show a real SWB event:
-`hero.jpg` (aerial drone of the rink — the signature shot), `carmen.jpg` (owner portrait),
-`event1.jpg`, `event2.jpg`, `wheels.jpg`, `gallery1-5.jpg`, `video-thumb.jpg`, `logo.png`.
-
-Dark-theme logo already generated: `public/img/logo-dark.png` (white, transparent).
-Use `logo-dark.png` everywhere on dark surfaces.
-
-The `stock-*.jpg` files currently present are mostly WRONG (generic concert/confetti, one is a
-downhill skier). The assets agent DELETES every `stock-*.jpg` and publishes exactly the filenames
-below. Page agents may reference these names immediately — they are guaranteed to exist:
-
-| Filename | Must depict |
-|---|---|
-| `skate-detail-01.jpg` | roller skate close-up, moody, dark, shallow depth of field |
-| `skate-detail-02.jpg` | rows of rental skates / wheels, editorial |
-| `motion-01.jpg` | skater in motion, motion blur, energy |
-| `crowd-01.jpg` | people genuinely enjoying a social event, warm tones |
-| `crowd-02.jpg` | group celebrating together, candid not stock-posed |
-| `corporate-01.jpg` | adults at a company/community gathering, not a boardroom |
-| `venue-01.jpg` | open flat outdoor space / lot that could host a rink |
-| `lights-01.jpg` | event lighting / DJ ambience, dark with warm highlights |
-| `texture-01.jpg` | abstract dark texture, usable as a low-opacity section wash |
-
-Rules for these: dark or dark-compatible, warm palette (no cold blue/teal casts), no visible
-watermarks, no obviously-white-background studio stock, nothing that reads as a different sport
-(no ice skating, no skiing, no skateboarding). Min 1600px wide. Each under ~400KB after encoding.
-The assets agent writes `public/img/MANIFEST.md` documenting source + license + what each depicts.
+Shared API contract: `ProposalChoice` keeps its default export and props (`id`, `className?`, `magnetic?`)
+and `PROPOSAL_OPTIONS` stays exported with `href` + `label` (the `price` field is removed — prices
+don't belong on it). Labels become the full experience names.
 
 ## Tech / quality bar
 
-- Next.js 16 App Router, TypeScript, `next/image` everywhere with real width/height.
-- Build must pass `npm run build` with zero type errors and zero ESLint errors.
-- Escape apostrophes in JSX text (`&apos;`) — the lint config enforces `react/no-unescaped-entities`.
-- Responsive at 390 / 768 / 1024 / 1440. No horizontal scroll at any width.
-- Semantic landmarks, real heading order, focus-visible styles, alt text on meaningful images,
-  `alt=""` on decorative ones. Keyboard-operable accordions/lightbox (Esc to close, focus trap).
-- Forms: build the full UI and client-side validation, but **do NOT integrate GHL**. On submit,
-  show an inline success state and leave a clearly-marked `// GHL: wire endpoint here` comment.
-- No `any`. No unused imports.
+- Next.js 16 App Router (read `node_modules/next/dist/docs/` before using any unfamiliar API), TypeScript, `next/image` with real width/height.
+- Must pass `npx tsc --noEmit` and `npx eslint <your files>` with zero errors. Escape apostrophes in JSX (`&apos;`). No `any`, no unused imports.
+- Do NOT run `next build` (a shared dev server is running; parallel builds collide). The lead runs the final build.
+- Responsive at 390 / 768 / 1024 / 1440. No horizontal scroll. Text never under 16px.
+- Semantic landmarks, real heading order (one h1 per page), focus-visible, alt text, keyboard-operable.
+- Contrast: body text ≥ 4.5:1. Orange text must use `--flame-text`. White on orange only at ≥19px bold.
+
+## Checking your work visually
+
+The dev server is already running at `http://localhost:3123` (hot reload). Screenshot with headless Chrome:
+
+```
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
+  --hide-scrollbars --virtual-time-budget=6000 --window-size=1440,5200 \
+  --screenshot=/private/tmp/claude-501/s/117130485489/scratchpad/<agent>-<page>-desktop.png \
+  http://localhost:3123/<route>
+```
+
+Use `--window-size=390,7000` for mobile. Then Read the PNG and actually look at it. Iterate until
+it looks like a real designer made it. Save screenshots only under the scratchpad path above.

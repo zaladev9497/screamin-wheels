@@ -1,25 +1,53 @@
 /* -----------------------------------------------------------------------------
-   The container around the embedded GHL form.
+   The card around the embedded GHL form.
 
    This is the ONLY part of the form we can style. Everything inside the iframe
-   is on GHL's origin and is styled in GHL's form builder. Keep this box quiet
-   so the seam between the page and the embed is as soft as possible: give the
-   form the section's surface color and let it sit flush, rather than drawing
-   a card around a card.
+   is on GHL's origin and is styled in GHL's form builder.
+
+   --ghl-surface MUST equal the form's background color in the GHL builder.
+   Both forms are currently built on #171719 (from the old dark site), so the
+   card matches that and the heading sits on it in white.
+
+   When the forms are switched to a light theme in GHL (recommended: background
+   #FFFFFF, labels #1F1F1F, field borders #CCCCCC, button #EA5823 with white
+   text, font Figtree, form width ~760px), change the three values marked
+   LIGHT below and nothing else.
    -------------------------------------------------------------------------- */
 
 .wrap {
+  --ghl-surface: #171719; /* LIGHT: #ffffff */
+  --ghl-ink: #ffffff; /* LIGHT: var(--ink) */
+  --ghl-ink-2: rgba(255, 255, 255, 0.82); /* LIGHT: var(--ink-2) */
+
   width: 100%;
-  max-width: 900px;
+  /* 860 wide leaves the frame ~656px inside at 1.2 zoom: enough for GHL's
+     two-column layout, which drops to one column below ~600px. */
+  max-width: 860px;
   margin-inline: auto;
+  padding: clamp(32px, 4.5vw, 56px) clamp(18px, 2.6vw, 36px)
+    clamp(20px, 3vw, 36px);
+  border-radius: var(--r-lg);
+  background: var(--ghl-surface);
+  box-shadow: var(--shadow-3);
+}
 
-  /* Matching the GHL form's own background to this value in the form builder
-     is what makes the embed stop looking like an embed. */
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: 3px;
+.head {
+  max-width: 34rem;
+  margin: 0 auto clamp(24px, 3vw, 36px);
+  text-align: center;
+}
 
-  padding: clamp(14px, 2.4vw, 26px);
+.heading {
+  color: var(--ghl-ink);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-head);
+}
+
+.intro {
+  margin-top: 12px;
+  color: var(--ghl-ink-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-lead);
 }
 
 .frame {
@@ -33,11 +61,31 @@
   background: transparent;
 }
 
+/* Make the form bigger. GHL draws its fields at a fixed size (14px labels,
+   ~550px wide) that we can't restyle from here, so on screens with room we
+   scale the whole frame up. Percent width is resolved before zoom, so the
+   frame still fills the card; the form inside just renders larger. The
+   resizer reports height in the frame's own pixels, which zoom scales too,
+   so nothing is clipped. Remove this once the builder's sizes are raised. */
+@media (min-width: 768px) {
+  .frame {
+    zoom: 1.2;
+  }
+}
+
 .fallback {
   margin: 0;
   padding: 24px 4px;
-  color: var(--ink-2);
-  font-size: 15px;
-  line-height: 1.6;
+  color: var(--ghl-ink-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   text-align: center;
+}
+
+.fallback a {
+  color: var(--ghl-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
 }

@@ -1,187 +1,97 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { Reveal, SplitText, Parallax, Magnetic } from "@/app/components/motion";
 import GalleryGrid from "@/app/components/gallery/GalleryGrid";
 import s from "./gallery.module.css";
 
 export const metadata: Metadata = {
-  title: "Event Gallery",
+  title: "Gallery",
   description:
-    "Photos from Screamin' Wheels & Blades mobile roller rink events across Charlotte and the Carolinas, plus the Charlotte commercial spot.",
+    "Photos from Screamin' Wheels & Blades, Charlotte's mobile roller rink, plus our Charlotte commercial.",
 };
 
-const INDEX = [
-  { k: "Where", v: "Charlotte & the Carolinas" },
-  { k: "Who books it", v: "Corporate, parks & rec, universities, festivals" },
-  { k: "What you see", v: "The rink, the crowd, the details" },
-];
+const VIDEO_URL = "https://www.youtube.com/watch?v=hrklwu5Kx9I";
+const INSTAGRAM_URL = "https://www.instagram.com/popupandroll/";
 
 export default function GalleryPage() {
   return (
-    <main>
-      {/* ---------------------------------------------------- masthead -- */}
-      <section className={s.masthead}>
+    <>
+      {/* Photos */}
+      <section className={s.photos} aria-labelledby="gallery-title">
         <div className="container">
-          <div className={s.mastheadGrid}>
-            <div className={s.mastheadMain}>
-              <SplitText
-                as="h1"
-                text="What it looks like when the rink lands."
-                className={s.title}
-              />
-              <Reveal delay={0.15}>
-                <p className={s.lede}>
-                  We bring the rink. You bring the people. Real photos from
-                  Screamin&apos; Wheels &amp; Blades: the rink, the booth and
-                  the skates.
-                </p>
-              </Reveal>
-            </div>
-
-            <Reveal delay={0.25} className={s.indexWrap}>
-              <dl className={s.index}>
-                {INDEX.map((row) => (
-                  <div className={s.indexRow} key={row.k}>
-                    <dt>{row.k}</dt>
-                    <dd>{row.v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------- video moment -- */}
-      <section className={s.film} aria-labelledby="film-title">
-        <div className="container">
-          <div className={s.filmGrid}>
-            <Reveal className={s.filmMedia}>
-              <a
-                className={s.poster}
-                href="https://www.youtube.com/watch?v=hrklwu5Kx9I"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  src="/img/video-thumb.jpg"
-                  alt="Still frame from the Screamin' Wheels & Blades Charlotte commercial"
-                  width={1280}
-                  height={720}
-                  sizes="(max-width: 899px) 92vw, 54vw"
-                  className={s.posterImg}
-                  priority
-                />
-                <span className={s.posterScrim} aria-hidden="true" />
-                <span className={s.play} aria-hidden="true">
-                  <svg
-                    width="16"
-                    height="18"
-                    viewBox="0 0 16 18"
-                    fill="currentColor"
-                    focusable="false"
-                  >
-                    <path d="M0 0l16 9-16 9z" />
-                  </svg>
-                </span>
-                <span className={s.posterLabel}>
-                  Watch the spot on YouTube
-                </span>
-              </a>
-            </Reveal>
-
-            <div className={s.filmText}>
-              <Reveal>
-                <h2 id="film-title" className={s.filmTitle}>
-                  The Charlotte spot
-                </h2>
-                <p className={s.filmBody}>
-                  What an event actually looks and sounds like — the floor
-                  going down, the booth filling up, and a crowd that forgets it
-                  came for a work thing.
-                </p>
-                <p className={s.filmMeta}>
-                  <span>Commercial</span>
-                  <span aria-hidden="true">/</span>
-                  <span>Charlotte, NC</span>
-                </p>
-              </Reveal>
-
-              <Parallax speed={0.14} className={s.filmDetail}>
-                <Image
-                  src="/img/skate-detail-01.jpg"
-                  alt=""
-                  width={1800}
-                  height={1200}
-                  sizes="(max-width: 899px) 44vw, 22vw"
-                  className={s.filmDetailImg}
-                />
-              </Parallax>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* -------------------------------------------------------- grid -- */}
-      <section className={s.gridSection} aria-labelledby="frames-title">
-        <div className="container">
-          <div className={s.gridHead}>
-            <h2 id="frames-title" className={s.gridTitle}>
-              The archive
-            </h2>
-            <p className={s.gridNote}>
-              Select any frame to open it full size. Arrow keys move through the
-              set, Escape closes it.
+          <header className={s.head}>
+            <h1 id="gallery-title" className={s.title}>
+              See the rink in action
+            </h1>
+            <p className={s.lede}>
+              Real photos from our events, from the rink floor to the skate booth.
             </p>
-          </div>
+          </header>
+
           <GalleryGrid />
         </div>
       </section>
 
-      {/* ---------------------------------------------------- instagram -- */}
+      {/* The commercial */}
+      <section className={s.film} aria-labelledby="film-title">
+        <div className="container">
+          <h2 id="film-title" className={s.sectionTitle}>
+            Watch our Charlotte commercial
+          </h2>
+
+          <a
+            className={s.poster}
+            href={VIDEO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image
+              src="/img/video-thumb.jpg"
+              alt=""
+              width={1280}
+              height={720}
+              sizes="(max-width: 1040px) 92vw, 960px"
+              className={s.posterImg}
+            />
+            <span className={s.play} aria-hidden="true">
+              <svg
+                width="26"
+                height="30"
+                viewBox="0 0 16 18"
+                fill="currentColor"
+                focusable="false"
+              >
+                <path d="M1 1.2v15.6c0 .8.9 1.3 1.6.9l12.6-7.8c.6-.4.6-1.4 0-1.8L2.6.3C1.9-.1 1 .4 1 1.2z" />
+              </svg>
+            </span>
+            <span className="sr-only">
+              Play the Screamin&apos; Wheels &amp; Blades Charlotte commercial
+              on YouTube (opens in a new tab)
+            </span>
+          </a>
+        </div>
+      </section>
+
+      {/* Instagram */}
       <section className={s.social} aria-labelledby="social-title">
         <div className="container">
-          <div className={s.socialGrid}>
-            <Reveal className={s.socialText}>
-              <h2 id="social-title" className={s.handle}>
-                @popupandroll
-              </h2>
-              <p className={s.socialBody}>
-                New photos land on Instagram first — the booth going up early in
-                the morning, the floor going down, the last lap before
-                breakdown.
-              </p>
-              <div className={s.socialActions}>
-                <Magnetic strength={0.25}>
-                  <a
-                    className="btn btn--primary"
-                    href="https://www.instagram.com/popupandroll/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Follow @popupandroll
-                  </a>
-                </Magnetic>
-                <Link className="btn btn--ghost" href="/packages">
-                  See the packages
-                </Link>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.12} className={s.socialMedia}>
-              <Image
-                src="/img/crowd-02.jpg"
-                alt=""
-                width={1800}
-                height={1200}
-                sizes="(max-width: 899px) 92vw, 40vw"
-                className={s.socialImg}
-              />
-            </Reveal>
+          <div className={s.socialInner}>
+            <h2 id="social-title" className={s.sectionTitle}>
+              See more on Instagram
+            </h2>
+            <p className={s.socialBody}>
+              New photos from every event go up on our Instagram first.
+            </p>
+            <a
+              className="btn btn--primary"
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Follow @popupandroll
+            </a>
           </div>
         </div>
       </section>
-    </main>
+    </>
   );
 }

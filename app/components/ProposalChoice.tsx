@@ -4,23 +4,24 @@ import { Magnetic } from "@/app/components/motion";
 import s from "./ProposalChoice.module.css";
 
 /* -----------------------------------------------------------------------------
-   "Request an Event Proposal", with one option per event type.
+   "Request an Event Proposal", with one button per experience.
 
-   The design doc asks for the main CTA to read "Request an Event Proposal"
-   with two options, one for each package. Each option lands on the GHL form
-   of its own request page (#proposal), so the lead arrives on the form that
-   tags it with the right package.
+   Each option lands on the GHL form of its own request page (#proposal), so
+   the lead arrives on the form that tags it with the right experience.
+   Corporate & Community always comes first.
 
    The header dropdown and the mobile menu (Navbar.tsx) read the same list.
+
+   Layout hook for callers: set `--proposal-align: center` on the className
+   to center the line and the buttons.
    -------------------------------------------------------------------------- */
 
 export const PROPOSAL_OPTIONS = [
   {
     href: "/corporate#proposal",
-    label: "Corporate & Community",
-    price: "$6,900",
+    label: "Corporate & Community Skating Experience",
   },
-  { href: "/popup#proposal", label: "Pop-Up Skate", price: "$2,500" },
+  { href: "/popup#proposal", label: "Pop-Up Skate Experience" },
 ] as const;
 
 type ProposalChoiceProps = {

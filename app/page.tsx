@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Hero from "./components/home/Hero";
+import Experiences from "./components/home/Experiences";
 import WhoWeAre from "./components/home/WhoWeAre";
 import WhoWeServe from "./components/home/WhoWeServe";
+import PopUpCallout from "./components/home/PopUpCallout";
 import WhatWeBring from "./components/home/WhatWeBring";
 import Owner from "./components/home/Owner";
 import Reviews from "./components/home/Reviews";
@@ -12,22 +14,24 @@ import BrandActivations from "./components/home/BrandActivations";
 export const metadata: Metadata = {
   // The root layout's title template skips a page in its own segment, so the
   // home page names the brand itself.
-  title: "Premium Mobile Skating Experience — Screamin' Wheels & Blades",
+  title: "Mobile Roller Rink Rentals in Charlotte, NC — Screamin' Wheels & Blades",
   description:
-    "Charlotte's first female, Black-owned mobile roller rink. We bring the floor, the fencing, the skates and the crew to corporate, parks & rec, university, HOA and festival events. Corporate & Community from $6,900; Pop-Up Skate from $2,500.",
+    "We bring the rink, you bring the people. Charlotte's first female, Black-owned mobile roller rink brings the floor, the fencing, the skates and a friendly crew to company events, parks & rec, campuses, schools and community celebrations.",
   alternates: { canonical: "/" },
 };
 
 export default function Home() {
-  // Section order is fixed by the client brief: hero, who we are, who we
-  // serve, what we bring, the owner, reviews, FAQs, then the brand-activations
-  // slot (which renders nothing until Carmen's photos and film arrive).
+  // Order follows the client's Round 2 feedback: hero, the two experiences
+  // (Corporate & Community first), who we are, who we serve, the Pop-Up
+  // callout, what's included, then the owner, reviews, FAQs and closing CTA.
   // <main id="main"> comes from app/layout.tsx, so this page is a fragment.
   return (
     <>
       <Hero />
+      <Experiences />
       <WhoWeAre />
       <WhoWeServe />
+      <PopUpCallout />
       <WhatWeBring />
       <Owner />
       <Reviews />

@@ -1,46 +1,36 @@
-/* Brand activations / commercial spot — styles are finished and waiting.
-   The component renders null until Carmen's photos and film arrive; see
-   BrandActivations.tsx for how to switch it on. */
+/* Brand activations / commercial spot — light-theme styles, finished and
+   waiting. The component renders null until Carmen's photos and film arrive;
+   see BrandActivations.tsx for how to switch it on. */
 
 .section {
-  --edge: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)));
   padding-block: var(--section-y);
-  padding-inline: var(--edge);
-  border-bottom: 1px solid var(--line);
+  background: var(--bg);
 }
 
-.head {
-  display: grid;
-  gap: clamp(14px, 1.8vw, 22px);
-  margin-bottom: clamp(28px, 3.4vw, 44px);
+.inner {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
-.eyebrowRow {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.eyebrowRow span {
-  color: var(--flame);
-}
+
 .title {
-  margin: 0;
+  margin: 0 0 clamp(36px, 4.4vw, 56px);
+  text-align: center;
   font-size: var(--fs-d3);
-  line-height: 1.02;
+  line-height: var(--lh-head);
   letter-spacing: var(--ls-d3);
   font-weight: 800;
-  text-transform: uppercase;
 }
 
 .player {
-  margin: 0;
-  position: relative;
+  margin: 0 auto;
+  max-width: 1000px;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: var(--bg-card);
-  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--bg-raise);
+  box-shadow: var(--shadow-2);
 }
 .player video {
   width: 100%;
@@ -51,37 +41,21 @@
 
 .grid {
   list-style: none;
-  margin: clamp(16px, 2vw, 24px) 0 0;
+  margin: clamp(20px, 2.4vw, 32px) 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(12px, 1.4vw, 18px);
+  gap: clamp(16px, 2vw, 24px);
 }
 .card {
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: var(--bg-card);
+  border-radius: var(--r-lg);
+  background: var(--bg-raise);
 }
 .card img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
-}
-.caption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-  margin: 0;
-  padding: 44px 16px 14px;
-  background: linear-gradient(0deg, rgba(10, 10, 11, 0.9) 0%, rgba(10, 10, 11, 0) 100%);
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(244, 241, 236, 0.8);
 }
 
 @media (min-width: 900px) {

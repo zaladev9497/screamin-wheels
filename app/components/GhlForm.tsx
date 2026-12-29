@@ -20,9 +20,10 @@ import styles from "./GhlForm.module.css";
 
    1. STYLING. The form renders inside an iframe on GHL's own origin, so none
       of this site's CSS reaches it. Fonts, colors, field and button styling
-      are set in GHL's form builder. We control only the box around it - width,
-      spacing, and the surface it sits on. The form's own background is set to
-      --bg-card (#171719) in the builder so the seam disappears.
+      are set in GHL's form builder. We control only the card around it -
+      width, spacing, the heading above it, and the surface it sits on. That
+      surface is --ghl-surface in GhlForm.module.css and must equal the form's
+      own background in the builder, or a seam shows. See the note there.
 
    2. HEIGHT. form_embed.js measures the form and resizes the iframe over
       postMessage. `height` below is GHL's own measurement, used as a
@@ -51,13 +52,35 @@ type GhlFormProps = {
   formName: string;
   /** Height GHL measured for this form, in px. Reserved before the resize. */
   height: number;
+  /** Visible heading at the top of the card. Rendered as an h2. */
+  heading?: string;
+  /** id for the heading, so the section can point aria-labelledby at it. */
+  headingId?: string;
+  /** One plain sentence under the heading. */
+  intro?: string;
 };
 
-export default function GhlForm({ formId, formName, height }: GhlFormProps) {
+export default function GhlForm({
+  formId,
+  formName,
+  height,
+  heading,
+  headingId,
+  intro,
+}: GhlFormProps) {
   const frameId = `inline-${formId}`;
 
   return (
     <div className={styles.wrap}>
+      {heading ? (
+        <div className={styles.head}>
+          <h2 id={headingId} className={styles.heading}>
+            {heading}
+          </h2>
+          {intro ? <p className={styles.intro}>{intro}</p> : null}
+        </div>
+      ) : null}
+
       <iframe
         src={`${GHL_FORM_ORIGIN}/${formId}`}
         id={frameId}
@@ -84,8 +107,12 @@ export default function GhlForm({ formId, formName, height }: GhlFormProps) {
 
       <noscript>
         <p className={styles.fallback}>
-          This request form needs JavaScript. Please email us instead, or call,
-          and we&apos;ll take your details that way.
+          This request form needs JavaScript to load. Email us at{" "}
+          <a href="mailto:swb7@screaminwheelsblades.com">
+            swb7@screaminwheelsblades.com
+          </a>{" "}
+          or call <a href="tel:+17049075359">(704) 907-5359</a> and we&apos;ll
+          take your details that way.
         </p>
       </noscript>
     </div>

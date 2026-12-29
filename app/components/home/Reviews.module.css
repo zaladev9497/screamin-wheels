@@ -1,188 +1,103 @@
-/* Reviews — one testimonial given the whole stage.
-   No carousel, no three equal cards. The quote runs at display size with an
-   oversized quotation mark cropping off the top-left, and the two slots Carmen
-   is still collecting are shown honestly as empty hairline frames. */
+/* Client reviews — one plain heading, then identical cards side by side
+   (stacked on mobile). Every card: stars, the review, who said it, their
+   business. The grid centers whatever number of real reviews exists. */
 
 .section {
-  --edge: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)));
-  position: relative;
   padding-block: var(--section-y);
-  padding-inline: var(--edge);
-  border-bottom: 1px solid var(--line);
-  overflow-x: clip;
+  background: var(--bg-yellow-soft);
 }
 
-.head {
+.inner {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.title {
+  margin: 0 0 clamp(36px, 4.4vw, 56px);
+  text-align: center;
+  font-size: var(--fs-d3);
+  line-height: var(--lh-head);
+  letter-spacing: var(--ls-d3);
+  font-weight: 800;
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 14px 24px;
-  padding-bottom: clamp(26px, 3vw, 40px);
-  border-bottom: 1px solid var(--line);
+  justify-content: center;
+  gap: clamp(20px, 2.4vw, 32px);
 }
-.eyebrowRow {
+.item {
+  display: flex;
+  flex: 1 1 300px;
+  max-width: 400px;
+}
+/* while only one real review exists, give it a comfortable reading width */
+.grid[data-count="1"] .item {
+  max-width: 760px;
+}
+
+.card {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--fs-meta);
-  font-weight: 600;
-  color: var(--ink-2);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 3vw, 40px);
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-2);
 }
-.headMeta {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--fs-meta);
-  color: var(--ink-3);
-}
-
-.main {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(28px, 4vw, 56px);
-  padding-top: clamp(34px, 4vw, 58px);
-}
-
-.mark {
-  position: absolute;
-  top: calc(-0.1em - 6px);
-  left: -0.07em;
-  z-index: 0;
-  font-size: clamp(10rem, 20vw, 20rem);
-  line-height: 0.7;
-  font-weight: 800;
-  color: var(--flame);
-  opacity: 0.12;
-  pointer-events: none;
-  user-select: none;
-}
-
-.quoteCol {
-  position: relative;
-  z-index: 1;
+.grid[data-count="1"] .card {
+  text-align: center;
+  align-items: center;
 }
 
 .stars {
   display: flex;
-  gap: 5px;
-  margin-bottom: clamp(18px, 2.2vw, 26px);
+  gap: 4px;
 }
 .star {
-  width: 15px;
-  height: 15px;
-  display: block;
-  fill: var(--signal);
+  width: 26px;
+  height: 26px;
+  fill: var(--logo-orange);
 }
 
 .quote {
-  margin: 0;
+  margin: clamp(18px, 2vw, 24px) 0 0;
+  max-width: none;
+  flex: 1;
 }
 .quote p {
   margin: 0;
-  font-size: clamp(1.2rem, 0.98rem + 0.95vw, 1.6rem);
-  line-height: 1.52;
-  letter-spacing: -0.013em;
-  color: var(--ink);
-  max-width: 40ch;
-  text-wrap: pretty;
-}
-.quote p + p {
-  margin-top: 0.9em;
-  color: var(--ink-2);
   font-size: var(--fs-body);
-  line-height: var(--lh-loose);
+  line-height: var(--lh-body);
+  color: var(--ink);
 }
-.lastLine {
-  display: block;
-  margin-top: 0.9em;
-  font-weight: 700;
-  color: var(--flame-hi);
+.grid[data-count="1"] .quote p {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
 }
 
-.attribution {
-  margin: clamp(26px, 3vw, 38px) 0 0;
-  padding-top: clamp(16px, 2vw, 22px);
+.by {
+  margin-top: clamp(22px, 2.4vw, 28px);
+  padding-top: clamp(18px, 2vw, 22px);
   border-top: 1px solid var(--line);
   display: grid;
-  gap: 6px;
-  font-style: normal;
+  gap: 2px;
+  width: 100%;
 }
-.attrName {
+.name {
   font-size: var(--fs-h5);
   font-weight: 700;
-  letter-spacing: var(--ls-head);
   color: var(--ink);
 }
-.attrRole {
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  letter-spacing: 0.08em;
-  color: var(--ink-2);
-}
-.attrTenure {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--flame);
-}
-
-/* ---- side column ----------------------------------------------------- */
-
-.side {
-  display: grid;
-  gap: clamp(14px, 1.8vw, 20px);
-  align-content: start;
-}
-.sideMedia {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--bg-card);
-}
-.sideMedia img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.slot {
-  border: 1px dashed var(--line-hi);
-  padding: clamp(18px, 2vw, 24px);
-  display: grid;
-  gap: 8px;
-}
-.slotIndex {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.slotText {
-  margin: 0;
+.business {
   font-size: var(--fs-sm);
-  line-height: 1.5;
   color: var(--ink-3);
-}
-.slotStars {
-  display: flex;
-  gap: 5px;
-  opacity: 0.3;
-}
-.slotStars .star {
-  fill: var(--ink-3);
-}
-
-@media (min-width: 960px) {
-  .main {
-    grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
-    gap: clamp(40px, 5vw, 88px);
-  }
-  .quote p {
-    max-width: 34ch;
-  }
-  .side {
-    padding-top: clamp(30px, 4vw, 54px);
-  }
 }

@@ -8,7 +8,7 @@ import { SmoothScroll } from "@/app/components/motion";
 const SITE_URL = "https://screaminwheelsblades.com";
 const SITE_NAME = "Screamin' Wheels & Blades";
 const DESCRIPTION =
-  "Charlotte's first female, Black-owned mobile roller rink. We bring the floor, the fencing, the skates and the crew to corporate, campus and community events across the Carolinas. Corporate & Community experiences start at $6,900; Pop-Up Skate at $2,500.";
+  "Charlotte's first female, Black-owned mobile roller rink. We bring the floor, the fencing, the skates and the crew to corporate, campus and community events across the Carolinas. Corporate & Community Skating Experiences and Pop-Up Skate Experiences for Charlotte and beyond.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -71,8 +71,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0B",
-  colorScheme: "dark",
+  themeColor: "#EA5823",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -83,7 +83,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" style={{ backgroundColor: "#0A0A0B", colorScheme: "dark" }}>
+    <html lang="en" style={{ backgroundColor: "#FFFFFF", colorScheme: "light" }}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -92,7 +92,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800;900&family=Figtree:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>

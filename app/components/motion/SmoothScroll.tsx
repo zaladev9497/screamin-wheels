@@ -37,7 +37,7 @@ export type SmoothScrollProps = {
 export function SmoothScroll({
   children,
   lerp = 0.1,
-  anchorOffset = 88,
+  anchorOffset = 100, // matches html scroll-padding-top: --nav-h (84) + 16
   disabled = false,
 }: SmoothScrollProps) {
   const reduced = useReducedMotion();

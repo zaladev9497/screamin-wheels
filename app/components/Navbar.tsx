@@ -7,15 +7,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { PROPOSAL_OPTIONS } from "./ProposalChoice";
 import styles from "./Navbar.module.css";
 
-type NavItem = { href: string; label: string; index: string };
+type NavItem = { href: string; label: string };
 
-// Exactly the four tabs the design doc lists, in its order. There is no Home
-// tab: the logo links home.
+// The four pages, in the design doc's order. There is no Home tab: the logo
+// links home.
 const LINKS: NavItem[] = [
-  { href: "/packages", label: "Packages", index: "01" },
-  { href: "/corporate", label: "Corporate & Community", index: "02" },
-  { href: "/popup", label: "Pop-Up", index: "03" },
-  { href: "/gallery", label: "Gallery", index: "04" },
+  { href: "/packages", label: "Packages" },
+  { href: "/corporate", label: "Corporate & Community" },
+  { href: "/popup", label: "Pop-Up" },
+  { href: "/gallery", label: "Gallery" },
 ];
 
 const MENU_ID = "swb-primary-menu";
@@ -23,8 +23,7 @@ const PROPOSAL_MENU_ID = "swb-proposal-menu";
 
 function isCurrent(pathname: string, href: string) {
   // The Wix static export serves flat files (/corporate.html), so normalise
-  // the extension away before comparing against the canonical route. No-op
-  // on Next.js hosting, where the pathname never carries one.
+  // the extension away before comparing against the canonical route.
   const path = pathname.replace(/(?:\/index)?\.html$/, "") || "/";
   if (href === "/") return path === "/";
   return path === href || path.startsWith(`${href}/`);
@@ -33,18 +32,18 @@ function isCurrent(pathname: string, href: string) {
 function ChevronIcon() {
   return (
     <svg
-      className={styles.ctaIcon}
-      width="11"
-      height="7"
-      viewBox="0 0 11 7"
+      className={styles.chevron}
+      width="14"
+      height="9"
+      viewBox="0 0 14 9"
       fill="none"
       aria-hidden="true"
       focusable="false"
     >
       <path
-        d="M1 1.25 5.5 5.75 10 1.25"
+        d="M1.5 1.5 7 7l5.5-5.5"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -55,12 +54,12 @@ function ChevronIcon() {
 function InstagramIcon() {
   return (
     <svg
-      width="17"
-      height="17"
+      width="22"
+      height="22"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="1.8"
       aria-hidden="true"
       focusable="false"
     >
@@ -74,12 +73,12 @@ function InstagramIcon() {
 function FacebookIcon() {
   return (
     <svg
-      width="17"
-      height="17"
+      width="22"
+      height="22"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -94,14 +93,12 @@ export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [proposalOpen, setProposalOpen] = useState(false);
 
-  const headerRef = useRef<HTMLElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const toggleRef = useRef<HTMLButtonElement | null>(null);
   const firstLinkRef = useRef<HTMLAnchorElement | null>(null);
-  const proposalRef = useRef<HTMLLIElement | null>(null);
+  const proposalRef = useRef<HTMLDivElement | null>(null);
   const proposalButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const closeMenu = useCallback((restoreFocus = false) => {
@@ -109,50 +106,17 @@ export default function Navbar() {
     if (restoreFocus) toggleRef.current?.focus();
   }, []);
 
-  /* --- scroll: condense, hide-on-down / show-on-up, reading progress ------
-     One rAF-throttled listener. Progress is written straight to a custom
-     property so it never triggers a React render. */
+  /* --- the bar is always there; once the page moves it just gains a soft
+     shadow so it separates from the content scrolling underneath. -------- */
   useEffect(() => {
-    let last = window.scrollY;
-    let frame = 0;
-
-    const update = () => {
-      frame = 0;
-      const y = window.scrollY;
-      const max =
-        document.documentElement.scrollHeight - window.innerHeight;
-      headerRef.current?.style.setProperty(
-        "--nav-progress",
-        max > 0 ? String(Math.min(1, Math.max(0, y / max))) : "0",
-      );
-
-      setScrolled(y > 24);
-
-      const delta = y - last;
-      if (Math.abs(delta) > 8) {
-        setHidden(delta > 0 && y > 300);
-        last = y;
-      }
-      if (y <= 300) setHidden(false);
-    };
-
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
+    const update = () => setScrolled(window.scrollY > 8);
     update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
-  /* --- close the overlay and the proposal menu whenever the route changes -
-     Adjusted during render rather than in an effect, so the closed state
-     lands in the same render as the new route (no extra cascading render). */
+  /* --- close the menu and the proposal dropdown whenever the route changes.
+     Adjusted during render so the closed state lands with the new route. */
   const [lastPathname, setLastPathname] = useState(pathname);
   if (pathname !== lastPathname) {
     setLastPathname(pathname);
@@ -160,12 +124,11 @@ export default function Navbar() {
     setProposalOpen(false);
   }
 
-  /* --- close when the viewport crosses the mobile breakpoint ------------- */
+  /* --- close the mobile menu if the window grows past the breakpoint ----- */
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 900px)");
+    const mq = window.matchMedia("(min-width: 1200px)");
     const onChange = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
-      else setProposalOpen(false);
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -195,24 +158,30 @@ export default function Navbar() {
     };
   }, [proposalOpen]);
 
-  /* --- body scroll lock while the overlay is open ------------------------ */
+  /* --- lock the page behind the open mobile menu ------------------------- */
   useEffect(() => {
     if (!open) return;
+    // Locking <html> as well as <body> also pauses the smooth-scroll
+    // library, which watches the root's overflow.
+    const root = document.documentElement;
     const { body } = document;
+    const prevRootOverflow = root.style.overflow;
     const prevOverflow = body.style.overflow;
     const prevPadding = body.style.paddingRight;
-    const barWidth = window.innerWidth - document.documentElement.clientWidth;
+    const barWidth = window.innerWidth - root.clientWidth;
 
+    root.style.overflow = "hidden";
     body.style.overflow = "hidden";
     if (barWidth > 0) body.style.paddingRight = `${barWidth}px`;
 
     return () => {
+      root.style.overflow = prevRootOverflow;
       body.style.overflow = prevOverflow;
       body.style.paddingRight = prevPadding;
     };
   }, [open]);
 
-  /* --- Escape to close + focus trap -------------------------------------- */
+  /* --- mobile menu: Escape closes, Tab stays inside ---------------------- */
   useEffect(() => {
     if (!open) return;
 
@@ -255,107 +224,108 @@ export default function Navbar() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open, closeMenu]);
 
-  /* --- move focus into the overlay once it has opened -------------------- */
+  /* --- move focus to the first link once the menu has opened ------------- */
   useEffect(() => {
     if (!open) return;
-    const id = window.setTimeout(() => firstLinkRef.current?.focus(), 140);
+    const id = window.setTimeout(() => firstLinkRef.current?.focus(), 120);
     return () => window.clearTimeout(id);
   }, [open]);
 
   return (
     <>
       <header
-        ref={headerRef}
         className={styles.header}
         data-scrolled={scrolled}
-        data-hidden={hidden && !open && !proposalOpen}
         data-open={open}
       >
-        <nav aria-label="Primary" className={`container ${styles.inner}`}>
-          <Link href="/" className={styles.brand} aria-label="Screamin' Wheels and Blades — home">
+        <div className={`container ${styles.inner}`}>
+          <Link
+            href="/"
+            className={styles.brand}
+            aria-label="Screamin' Wheels and Blades, home"
+          >
             <Image
-              src="/img/logo-dark.png"
-              alt="Screamin' Wheels and Blades"
-              width={400}
-              height={140}
+              src="/img/wheel.png"
+              alt=""
+              width={568}
+              height={369}
               priority
-              className={styles.brandMark}
+              className={styles.wheel}
             />
-            <span className={styles.brandTag} aria-hidden="true">
-              <span>Mobile Roller Rink</span>
-              <span>Charlotte, NC</span>
-            </span>
+            <Image
+              src="/img/wordmark.png"
+              alt="Screamin' Wheels and Blades"
+              width={707}
+              height={201}
+              priority
+              className={styles.wordmark}
+            />
           </Link>
 
-          <ul className={styles.nav}>
-            {LINKS.map((link) => {
-              const current = isCurrent(pathname, link.href);
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className={styles.link}
-                    data-active={current}
-                    aria-current={current ? "page" : undefined}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-            {/* "Request an Event Proposal" with one option per event type,
-                as the design doc asks. A disclosure, not an ARIA menu: two
-                plain links that Tab reaches in order. */}
-            <li
-              ref={proposalRef}
-              className={styles.proposal}
-              onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget as Node)) {
-                  setProposalOpen(false);
-                }
-              }}
-            >
-              <button
-                ref={proposalButtonRef}
-                type="button"
-                className={styles.cta}
-                aria-expanded={proposalOpen}
-                aria-controls={PROPOSAL_MENU_ID}
-                onClick={() => setProposalOpen((value) => !value)}
-              >
-                <span className={styles.ctaLong}>Request an Event Proposal</span>
-                <span className={styles.ctaShort}>Request a Proposal</span>
-                <ChevronIcon />
-              </button>
+          <nav aria-label="Main" className={styles.nav}>
+            <ul className={styles.links}>
+              {LINKS.map((link) => {
+                const current = isCurrent(pathname, link.href);
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className={styles.link}
+                      aria-current={current ? "page" : undefined}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-              <div
-                id={PROPOSAL_MENU_ID}
-                className={styles.proposalMenu}
-                data-open={proposalOpen}
-                inert={!proposalOpen}
-              >
-                <p className={styles.proposalLabel}>Choose your event</p>
-                <ul className={styles.proposalList}>
-                  {PROPOSAL_OPTIONS.map((option) => (
-                    <li key={option.href}>
-                      <Link
-                        href={option.href}
-                        className={styles.proposalOption}
-                        onClick={() => setProposalOpen(false)}
-                      >
-                        <span className={styles.proposalName}>
-                          {option.label}
-                        </span>
-                        <span className={styles.proposalPrice}>
-                          From {option.price}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          </ul>
+          {/* One button, two plain links underneath. A disclosure rather
+              than an ARIA menu, so Tab simply walks through the options. */}
+          <div
+            ref={proposalRef}
+            className={styles.proposal}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+                setProposalOpen(false);
+              }
+            }}
+          >
+            <button
+              ref={proposalButtonRef}
+              type="button"
+              className={`btn btn--primary ${styles.cta}`}
+              aria-expanded={proposalOpen}
+              aria-controls={PROPOSAL_MENU_ID}
+              onClick={() => setProposalOpen((value) => !value)}
+            >
+              Request an Event Proposal
+              <ChevronIcon />
+            </button>
+
+            <div
+              id={PROPOSAL_MENU_ID}
+              className={styles.dropdown}
+              data-open={proposalOpen}
+              inert={!proposalOpen}
+            >
+              <ul className={styles.dropdownList}>
+                {PROPOSAL_OPTIONS.map((option, i) => (
+                  <li key={option.href}>
+                    <Link
+                      href={option.href}
+                      className={styles.dropdownLink}
+                      data-primary={i === 0}
+                      onClick={() => setProposalOpen(false)}
+                    >
+                      {option.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
 
           <button
             ref={toggleRef}
@@ -365,56 +335,62 @@ export default function Navbar() {
             aria-controls={MENU_ID}
             onClick={() => (open ? closeMenu(false) : setOpen(true))}
           >
-            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-            <span className={`${styles.bar} ${styles.bar1}`} aria-hidden="true" />
-            <span className={`${styles.bar} ${styles.bar2}`} aria-hidden="true" />
+            <span className={styles.toggleBars} aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span className={styles.toggleText}>{open ? "Close" : "Menu"}</span>
           </button>
-
-          <span className={styles.progress} aria-hidden="true" />
-        </nav>
+        </div>
       </header>
 
       <div
         id={MENU_ID}
         ref={panelRef}
-        className={styles.overlay}
+        className={styles.panel}
         data-open={open}
         data-lenis-prevent
         inert={!open}
       >
-        <p className={styles.overlayEyebrow}>Menu</p>
+        <nav aria-label="Main" className={styles.panelInner}>
+          <ul className={styles.mList}>
+            <li>
+              <Link
+                ref={firstLinkRef}
+                href="/"
+                className={styles.mLink}
+                aria-current={pathname === "/" ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                Home
+              </Link>
+            </li>
+            {LINKS.map((link) => {
+              const current = isCurrent(pathname, link.href);
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className={styles.mLink}
+                    aria-current={current ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
 
-        <ul className={styles.mList}>
-          {LINKS.map((link, i) => {
-            const current = isCurrent(pathname, link.href);
-            return (
-              <li key={link.href} className={styles.mItem}>
-                <Link
-                  ref={i === 0 ? firstLinkRef : undefined}
-                  href={link.href}
-                  className={styles.mLink}
-                  data-active={current}
-                  aria-current={current ? "page" : undefined}
-                  style={{ "--i": i } as React.CSSProperties}
-                  onClick={() => setOpen(false)}
-                >
-                  <span className={styles.mIndex}>{link.index}</span>
-                  <span className={styles.mLabel}>{link.label}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className={styles.mFoot}>
-          <p id="swb-mobile-proposal" className={styles.mCtaLabel}>
-            Request an Event Proposal
-          </p>
           <div
-            className={styles.mCtas}
+            className={styles.mProposal}
             role="group"
             aria-labelledby="swb-mobile-proposal"
           >
+            <p id="swb-mobile-proposal" className={styles.mProposalTitle}>
+              Request an Event Proposal
+            </p>
             {PROPOSAL_OPTIONS.map((option, i) => (
               <Link
                 key={option.href}
@@ -427,17 +403,17 @@ export default function Navbar() {
             ))}
           </div>
 
-          <div className={styles.mMeta}>
-            <span className={styles.mMetaText}>
-              Charlotte, NC — Serving the Carolinas
-            </span>
+          <div className={styles.mContact}>
+            <a href="tel:+17049075359" className={styles.mPhone}>
+              Call 704-907-5359
+            </a>
             <div className={styles.mSocials}>
               <a
                 href="https://www.instagram.com/popupandroll/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.mSocial}
-                aria-label="Screamin' Wheels and Blades on Instagram (opens in a new tab)"
+                aria-label="Instagram (opens in a new tab)"
               >
                 <InstagramIcon />
               </a>
@@ -446,13 +422,13 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.mSocial}
-                aria-label="Screamin' Wheels and Blades on Facebook (opens in a new tab)"
+                aria-label="Facebook (opens in a new tab)"
               >
                 <FacebookIcon />
               </a>
             </div>
           </div>
-        </div>
+        </nav>
       </div>
     </>
   );

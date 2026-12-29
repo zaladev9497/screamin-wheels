@@ -1,174 +1,61 @@
-/* Who We Are — a typographic statement, not a card grid.
-   A sticky mono label column on the left, a highlighted display paragraph on
-   the right, then a figure row set as display numerals and a full-bleed band. */
+/* Who we are: one centered column on the warm cream band.
+   Carmen's flaming wheel, the claim as the heading, two short paragraphs. */
 
 .section {
-  --edge: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)));
-  position: relative;
-  padding-block: var(--section-y);
-  padding-inline: var(--edge);
-  border-bottom: 1px solid var(--line);
+  padding-block: clamp(72px, 9vw, 136px);
+  background: var(--bg-raise);
 }
 
 .inner {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(28px, 4vw, 48px);
-}
-
-.label {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-size: var(--fs-meta);
-  font-weight: 500;
-  color: var(--ink-3);
-}
-
-.statement {
-  margin: 0;
-  font-size: clamp(1.65rem, 1.05rem + 2.5vw, 3.1rem);
-  line-height: 1.16;
-  letter-spacing: -0.028em;
-  font-weight: 500;
-  color: var(--ink-3);
-  text-wrap: pretty;
-}
-.statement em {
-  font-style: normal;
-  color: var(--ink);
-}
-.statement s {
-  text-decoration-color: var(--flame);
-  text-decoration-thickness: 2px;
-  color: var(--ink-3);
-}
-
-.claim {
-  margin-top: clamp(28px, 3.2vw, 44px);
-  padding-top: clamp(18px, 2vw, 26px);
-  border-top: 1px solid var(--line);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 20px;
-  align-items: baseline;
-}
-.claimText {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--flame);
-}
-.claimMeta {
-  margin: 0;
-  font-size: var(--fs-sm);
-  color: var(--ink-2);
-  max-width: 48ch;
-  line-height: 1.6;
-}
-
-/* ---- figures --------------------------------------------------------- */
-
-.figures {
-  margin-top: clamp(48px, 6vw, 86px);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--line-hi);
-}
-/* The motion library wraps each item, so borders live on the grid children
-   rather than on .figure itself. */
-.figures > * {
-  border-bottom: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-}
-.figures > *:nth-child(2n + 1) {
-  border-left: 0;
-}
-.figure {
-  padding: clamp(22px, 2.6vw, 34px) clamp(16px, 2vw, 32px) clamp(26px, 3vw, 38px);
-}
-.figures > *:nth-child(2n + 1) .figure {
-  padding-left: 0;
-}
-.figureNum {
-  display: block;
-  font-size: clamp(2.6rem, 1.4rem + 4.4vw, 4.6rem);
-  line-height: 0.9;
-  letter-spacing: -0.05em;
-  font-weight: 800;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-.figureLabel {
-  display: block;
-  margin-top: clamp(12px, 1.4vw, 18px);
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-  color: var(--ink-2);
-  max-width: 24ch;
-}
-
-/* ---- band ------------------------------------------------------------ */
-
-.band {
-  position: relative;
-  margin-top: clamp(56px, 7vw, 104px);
-  margin-inline: calc(-1 * var(--edge));
-  height: clamp(260px, 40vw, 520px);
-  overflow: hidden;
-  background: var(--bg-raise);
-}
-.bandInner {
-  position: absolute;
-  inset: -12% 0;
-}
-.bandImg {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.bandScrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(10, 10, 11, 0.82) 0%, rgba(10, 10, 11, 0.1) 55%);
-}
-.bandCaption {
-  position: absolute;
-  left: var(--edge);
-  right: var(--edge);
-  bottom: clamp(20px, 2.6vw, 34px);
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--fs-meta);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(244, 241, 236, 0.76);
+  max-width: 980px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
-@media (min-width: 900px) {
-  .inner {
-    grid-template-columns: minmax(170px, 0.22fr) minmax(0, 1fr);
-    gap: clamp(32px, 5vw, 80px);
-  }
-  .labelCol {
-    position: sticky;
-    top: 120px;
-    align-self: start;
-  }
-  .figures {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .figures > *:nth-child(2n + 1) {
-    border-left: 1px solid var(--line);
-  }
-  .figures > *:nth-child(4n + 1) {
-    border-left: 0;
-  }
-  .figures > *:nth-child(2n + 1) .figure {
-    padding-left: clamp(16px, 2vw, 32px);
-  }
-  .figures > *:nth-child(4n + 1) .figure {
-    padding-left: 0;
-  }
+.wheel {
+  width: clamp(112px, 11vw, 156px);
+  height: auto;
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+}
+
+.title {
+  margin: 0;
+  max-width: 18ch;
+  font-size: var(--fs-d2);
+  line-height: 1.08;
+  letter-spacing: var(--ls-d2);
+  text-wrap: balance;
+}
+
+.copy {
+  margin-top: clamp(24px, 3vw, 40px);
+  max-width: 40em;
+}
+
+.lede {
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--ink);
+}
+
+.lede strong {
+  font-weight: 700;
+  background-image: linear-gradient(var(--signal), var(--signal));
+  background-repeat: no-repeat;
+  background-size: 100% 0.4em;
+  background-position: 0 90%;
+}
+
+.text {
+  margin: 1em auto 0;
+  max-width: 36em;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-2);
 }

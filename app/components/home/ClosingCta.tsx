@@ -1,51 +1,31 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Magnetic, Reveal } from "@/app/components/motion";
+import { Reveal } from "@/app/components/motion";
 import s from "./ClosingCta.module.css";
 
+/* The last ask on the home page: Carmen's own "Ready to rent the rink?"
+   lettering, her line from her current site, and one button. The button goes
+   straight to the proposal form on the Corporate page (the experience we lead
+   with), so the visitor lands on a form, not another page to read. */
 export default function ClosingCta() {
   return (
     <section className={s.section} aria-labelledby="closing-title">
-      <div className={s.wash} aria-hidden="true">
-        <Image src="/img/texture-01.jpg" alt="" fill sizes="100vw" />
-      </div>
-
-      <div className={s.inner}>
-        <Reveal>
-          <h2 id="closing-title" className={s.title}>
-            Tell us about your event
-          </h2>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <p className={s.text}>
-            Send us the date, the headcount and the surface you have. Carmen will get on a call with
-            you and build the proposal around it — no template quotes.
-          </p>
-        </Reveal>
-        <Reveal delay={0.14}>
-          <div className={s.actions}>
-            <Magnetic strength={0.4}>
-              <Link href="/corporate#proposal" className="btn btn--primary">
-                Request an Event Proposal
-              </Link>
-            </Magnetic>
-            <Link href="/popup#proposal" className={s.alt}>
-              Or request the pop-up <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </Reveal>
-        <Reveal delay={0.2}>
-          <p className={s.meta}>
-            <span>
-              Corporate &amp; Community <b>from $6,900</b>
-            </span>
-            <span>
-              Pop-Up <b>from $2,500</b>
-            </span>
-            <span>Charlotte + 3-hour radius</span>
-          </p>
-        </Reveal>
-      </div>
+      <Reveal className={s.inner} y={16}>
+        <h2 id="closing-title" className={s.title}>
+          <Image
+            src="/img/ready-to-rent-white.png"
+            alt="Ready to rent the rink?"
+            width={1528}
+            height={105}
+            sizes="(max-width: 767px) 90vw, 820px"
+            className={s.titleArt}
+          />
+        </h2>
+        <p className={s.text}>We&rsquo;ll bring the fun to you.</p>
+        <Link href="/corporate#proposal" className={`btn btn--light ${s.btn}`}>
+          Tell us about your event
+        </Link>
+      </Reveal>
     </section>
   );
 }

@@ -1,64 +1,58 @@
 import Image from "next/image";
-import { Parallax, Reveal } from "@/app/components/motion";
+import { Reveal } from "@/app/components/motion";
 import s from "./Owner.module.css";
 
+/* Carmen's story, told in her own words from the About page on her current
+   site — trimmed for length, nothing added. */
 export default function Owner() {
   return (
     <section className={s.section} aria-labelledby="owner-title">
-      <div className={s.grid}>
-        <div className={s.portraitCol}>
-          <Reveal y={28}>
+      <div className={s.inner}>
+        <Reveal>
+          <h2 id="owner-title" className={s.title}>
+            <Image
+              src="/img/meet-the-owner.png"
+              alt="Meet the owner"
+              width={1704}
+              height={776}
+              sizes="(max-width: 767px) 260px, 340px"
+              className={s.titleArt}
+            />
+          </h2>
+        </Reveal>
+
+        <div className={s.body}>
+          <Reveal className={s.portraitWrap} y={20}>
             <div className={s.portrait}>
-              <Parallax speed={0.08} className={s.portraitInner}>
-                <Image
-                  src="/img/carmen.jpg"
-                  alt="Carmen Scott, founder and owner of Screamin' Wheels & Blades."
-                  width={500}
-                  height={670}
-                  sizes="(max-width: 899px) 100vw, 44vw"
-                />
-              </Parallax>
-              <div className={s.portraitScrim} aria-hidden="true" />
-              <p className={s.credit}>Carmen Scott · Charlotte, NC</p>
+              <Image
+                src="/img/carmen.jpg"
+                alt="Carmen Scott, smiling, in a red top."
+                width={500}
+                height={670}
+                sizes="(max-width: 767px) 260px, 340px"
+              />
             </div>
           </Reveal>
-          <p className={s.rail} aria-hidden="true">
-            Charlotte&apos;s first
-          </p>
-        </div>
 
-        <div className={s.copy}>
-          <Reveal>
-            <h2 id="owner-title" className={s.name}>
-              Carmen
-              <br />
-              Scott
-            </h2>
-          </Reveal>
-          <Reveal delay={0.08}>
+          <Reveal className={s.copy} delay={0.08}>
+            <h3 className={s.name}>Carmen Scott</h3>
             <p className={s.role}>Founder &amp; Owner</p>
-          </Reveal>
-          <Reveal delay={0.14}>
             <div className={s.story}>
               <p>
-                Carmen started skating as a teenager, spending every weekend at the local rink with
-                her friends. It was where you went. It was the whole plan.
+                I started skating as a teenager. I&rsquo;d go to the roller rink every weekend to
+                meet my friends. I wasn&rsquo;t a dancer skater and I could barely skate backwards,
+                but I loved it.
               </p>
               <p>
-                Years later the rinks had closed, and she kept noticing the same thing: Charlotte
-                teenagers with nowhere to go. So she went looking for a rink to take them to. There
-                wasn&apos;t one. She started planning a brick-and-mortar.
+                Years later, I&rsquo;d see teenagers hanging around the mall and the movie theater
+                getting into trouble, and I thought about how much fun we had skating. I went
+                looking for a rink in Charlotte and there wasn&rsquo;t one.
               </p>
               <p>
-                Then the pandemic hit, and the plan flipped. If people couldn&apos;t come to a rink,
-                the rink would come to them. Screamin&apos; Wheels &amp; Blades has been rolling
-                into parking lots, parks and campuses ever since — Charlotte&apos;s first female,
-                Black-owned mobile roller rink.
+                My first thought was a brick-and-mortar rink. Then the pandemic hit, and
+                that&rsquo;s when the idea for a pop-up skating rink was born.
               </p>
-              <p className={s.pull}>
-                &ldquo;I couldn&apos;t find a rink for them. So I built one that travels.&rdquo;
-              </p>
-              <p className={s.sign}>— Carmen</p>
+              <p className={s.close}>And here we are!</p>
             </div>
           </Reveal>
         </div>

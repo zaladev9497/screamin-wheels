@@ -1,0 +1,127 @@
+/* Accordion question — a white rounded row with a big readable question and
+   a round +/− button that turns orange when the answer is open. */
+
+.item {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  transition:
+    border-color var(--t-base) var(--ease-out),
+    box-shadow var(--t-base) var(--ease-out);
+}
+.open {
+  border-color: var(--line-hi);
+  box-shadow: var(--shadow-2);
+}
+
+.heading {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(20px, 2.2vw, 26px) clamp(20px, 2.6vw, 30px);
+  border-radius: var(--r-md);
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: clamp(1.25rem, 1.15rem + 0.35vw, 1.4375rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  text-wrap: pretty;
+  cursor: pointer;
+}
+
+/* + that becomes − ; drawn with two bars inside a round badge */
+.icon {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--signal);
+  transition: background-color var(--t-base) var(--ease-out);
+}
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 2.5px;
+  margin: -1.25px 0 0 -8px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition:
+    transform var(--t-base) var(--ease-out),
+    background-color var(--t-base) var(--ease-out);
+}
+.icon::after {
+  transform: rotate(90deg);
+}
+.open .icon {
+  background: var(--flame);
+}
+.open .icon::before,
+.open .icon::after {
+  background: #ffffff;
+}
+.open .icon::after {
+  transform: rotate(0deg);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--t-base) var(--ease-out);
+}
+.open .panel {
+  grid-template-rows: 1fr;
+}
+.panelInner {
+  overflow: hidden;
+}
+.answer {
+  padding: 0 clamp(20px, 2.6vw, 30px) clamp(22px, 2.4vw, 28px);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-2);
+}
+.answer p {
+  margin: 0;
+}
+.answer a {
+  color: var(--flame-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .question:hover .icon {
+    background: var(--flame);
+  }
+  .question:hover .icon::before,
+  .question:hover .icon::after {
+    background: #ffffff;
+  }
+  .answer a:hover {
+    color: var(--flame-hi);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .icon,
+  .icon::before,
+  .icon::after {
+    transition: none;
+  }
+}

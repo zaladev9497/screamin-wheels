@@ -24,10 +24,6 @@ export type LightboxItem = {
   alt: string;
   width: number;
   height: number;
-  /** Short editorial line shown under the photo. */
-  caption: string;
-  /** Mono category label, e.g. "Detail", "On site". */
-  tag: string;
 };
 
 /** Index-based open/close state for a list of items. */
@@ -43,10 +39,6 @@ export function useLightbox() {
 const FOCUSABLE =
   'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
 
-function pad(n: number) {
-  return n < 10 ? `0${n}` : String(n);
-}
-
 type LightboxProps = {
   items: LightboxItem[];
   index: number | null;
@@ -56,21 +48,44 @@ type LightboxProps = {
   label?: string;
 };
 
+function Arrow({ dir }: { dir: "prev" | "next" }) {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {dir === "prev" ? (
+        <path d="M12.5 4l-6 6 6 6" />
+      ) : (
+        <path d="M7.5 4l6 6-6 6" />
+      )}
+    </svg>
+  );
+}
+
 export default function Lightbox({
   items,
   index,
   onClose,
   onNavigate,
-  label = "Event gallery",
+  label = "Photo gallery",
 }: LightboxProps) {
   const isOpen = index !== null && index >= 0 && index < items.length;
+  const many = items.length > 1;
 
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
 
   const nameId = useId();
-  const capId = useId();
 
   const go = useCallback(
     (step: number) => {
@@ -179,19 +194,14 @@ export default function Lightbox({
         role="dialog"
         aria-modal="true"
         aria-labelledby={nameId}
-        aria-describedby={capId}
       >
         <h2 id={nameId} className="sr-only">
-          {label} — photo {index + 1} of {items.length}
+          {label}
         </h2>
 
         <div className={s.bar}>
           <p className={s.counter} aria-live="polite">
-            <span className={s.counterNow}>{pad(index + 1)}</span>
-            <span className={s.counterSlash} aria-hidden="true">
-              /
-            </span>
-            <span className={s.counterAll}>{pad(items.length)}</span>
+            Photo {index + 1} of {items.length}
           </p>
 
           <button
@@ -199,25 +209,36 @@ export default function Lightbox({
             type="button"
             className={s.close}
             onClick={onClose}
-            aria-label="Close the gallery viewer"
           >
-            <span>Close</span>
+            Close
             <svg
               width="14"
               height="14"
               viewBox="0 0 14 14"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.6"
+              strokeWidth="2"
+              strokeLinecap="round"
               aria-hidden="true"
               focusable="false"
             >
-              <path d="M1 1l12 12M13 1L1 13" />
+              <path d="M1.5 1.5l11 11M12.5 1.5l-11 11" />
             </svg>
           </button>
         </div>
 
-        <figure className={s.figure}>
+        <div className={s.stage}>
+          {many ? (
+            <button
+              type="button"
+              className={`${s.nav} ${s.navPrev}`}
+              onClick={() => go(-1)}
+              aria-label="Previous photo"
+            >
+              <Arrow dir="prev" />
+            </button>
+          ) : null}
+
           <div className={s.frame}>
             <Image
               key={item.src}
@@ -226,59 +247,21 @@ export default function Lightbox({
               width={item.width}
               height={item.height}
               className={s.img}
-              sizes="(max-width: 900px) 92vw, 1040px"
-              priority
+              sizes="(max-width: 900px) 92vw, 960px"
+              preload
             />
           </div>
 
-          <figcaption className={s.caption} id={capId}>
-            <span className={s.tag}>{item.tag}</span>
-            <span className={s.capText}>{item.caption}</span>
-          </figcaption>
-        </figure>
-
-        <div className={s.rail}>
-          <button
-            type="button"
-            className={s.nav}
-            onClick={() => go(-1)}
-            aria-label="Previous photo"
-          >
-            <svg
-              width="18"
-              height="12"
-              viewBox="0 0 18 12"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              aria-hidden="true"
-              focusable="false"
+          {many ? (
+            <button
+              type="button"
+              className={`${s.nav} ${s.navNext}`}
+              onClick={() => go(1)}
+              aria-label="Next photo"
             >
-              <path d="M17 6H1m0 0l5-5M1 6l5 5" />
-            </svg>
-            <span>Prev</span>
-          </button>
-
-          <button
-            type="button"
-            className={s.nav}
-            onClick={() => go(1)}
-            aria-label="Next photo"
-          >
-            <span>Next</span>
-            <svg
-              width="18"
-              height="12"
-              viewBox="0 0 18 12"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path d="M1 6h16m0 0l-5-5m5 5l-5 5" />
-            </svg>
-          </button>
+              <Arrow dir="next" />
+            </button>
+          ) : null}
         </div>
       </div>
     </div>,

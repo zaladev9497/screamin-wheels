@@ -2,99 +2,103 @@
    SWB — Screamin' Wheels & Blades
    globals.css — design-system foundation ONLY.
 
-   Contains: tokens, reset, base typography, focus states, and exactly five
-   utilities (.container, .eyebrow, .btn*, .sr-only, .u-noscrollbar).
-   Everything else is component-scoped in *.module.css. Do not add global
-   classes here.
+   Light, bright, friendly. Colors are taken from Carmen's live site
+   (screaminwheelsblades.com theme + logo), not approximated.
 
-   Fonts (Hanken Grotesk 300–900 + Space Mono 400/700) are loaded via <link>
-   in app/layout.tsx. No @import here — it would duplicate the request and
-   block the critical path.
+   Contains: tokens, reset, base typography, focus states, and the shared
+   utilities (.container, .btn*, .sr-only, .u-noscrollbar).
+   Everything else is component-scoped in *.module.css.
+
+   Fonts (Barlow 600–900 for headings, Figtree 400–800 for text) are loaded
+   via <link> in app/layout.tsx.
    ========================================================================== */
 
 /* -----------------------------------------------------------------------------
    1. TOKENS
-   Canonical values are fixed by DESIGN_CONTRACT.md. Everything under
-   "extensions" is additive and safe to consume from any module.
    -------------------------------------------------------------------------- */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* --- canonical: surfaces --- */
-  --bg: #0a0a0b;
-  --bg-raise: #121214;
-  --bg-card: #171719;
-  --bg-card-hi: #1f1f22;
-  --line: rgba(255, 255, 255, 0.07);
-  --line-hi: rgba(255, 255, 255, 0.14);
+  /* --- surfaces --- */
+  --bg: #ffffff; /* page */
+  --bg-raise: #fff8e6; /* warm cream band, alternate sections */
+  --bg-card: #ffffff; /* card */
+  --bg-card-hi: #fff3ea; /* card hover */
+  --bg-yellow: #fff136; /* bold brand-yellow band */
+  --bg-yellow-soft: #fffabc; /* Carmen's light-yellow tint */
+  --bg-orange-soft: #fdeadf; /* light orange tint */
+  --bg-ink: #1f1f1f; /* the one dark surface (footer) */
+  --line: rgba(31, 31, 31, 0.12);
+  --line-hi: rgba(31, 31, 31, 0.24);
 
-  /* --- canonical: ink --- */
-  --ink: #f4f1ec;
-  --ink-2: #9a948c;
-  --ink-3: #615c56;
+  /* --- ink --- */
+  --ink: #1f1f1f; /* primary text (Carmen's text color) */
+  --ink-2: #3d3d3d; /* secondary text — still high contrast */
+  --ink-3: #595959; /* tertiary — the lightest text allowed (7:1 on white) */
 
-  /* --- canonical: accent --- */
-  --flame: #d96236;
-  --flame-hi: #eb7b4a;
-  --flame-dim: rgba(217, 98, 54, 0.14);
-  --signal: #fdf15f;
-  --signal-dim: rgba(253, 241, 95, 0.12);
+  /* --- brand accents (exact) --- */
+  --flame: #ea5823; /* Carmen's site orange — buttons, accents, fills */
+  --flame-hi: #d24a17; /* hover / pressed */
+  --flame-text: #c4410f; /* orange used as TEXT on white (AA at body size) */
+  --flame-dim: rgba(234, 88, 35, 0.1);
+  --logo-orange: #f26925; /* the wheel's flame, from the logo file */
+  --signal: #fff136; /* Carmen's site yellow */
+  --signal-dim: #fffabc;
 
-  /* --- canonical: type families --- */
-  --font-display: "Hanken Grotesk", system-ui, sans-serif;
-  --font-mono: "Space Mono", monospace;
+  /* --- type families --- */
+  --font-display: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  /* Legacy alias: mono labels are gone. Anything still pointing here
+     renders in the normal text face. Do not use in new code. */
+  --font-mono: var(--font-body);
 
-  /* --- canonical: motion + layout --- */
+  /* --- motion + layout --- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --gutter: clamp(20px, 4vw, 56px);
-  --maxw: 1320px;
+  --maxw: 1240px;
 
-  /* ======================= EXTENSIONS (additive) ======================= */
+  /* --- text on fills --- */
+  --on-flame: #ffffff; /* use at >= 18px bold only (buttons, big headings) */
+  --on-signal: #1f1f1f;
 
-  /* --- ink on a flame fill: never pure white, always the page black --- */
-  --on-flame: #0a0a0b;
-  --on-signal: #0a0a0b;
-
-  /* --- fluid type scale ---
-     Display sizes crop large on desktop and stay honest at 390px.
-     Tracking tightens and line-height compresses as size grows. */
-  --fs-d1: clamp(2.75rem, 1.9rem + 3.6vw, 5.5rem); /* 44 → 88 */
-  --fs-d2: clamp(2.25rem, 1.55rem + 2.95vw, 4.25rem); /* 36 → 68 */
-  --fs-d3: clamp(1.875rem, 1.4rem + 2vw, 3.125rem); /* 30 → 50 */
-  --fs-h3: clamp(1.375rem, 1.15rem + 0.95vw, 1.9375rem); /* 22 → 31 */
-  --fs-h4: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem); /* 18 → 22 */
-  --fs-h5: clamp(1rem, 0.96rem + 0.2vw, 1.125rem); /* 16 → 18 */
-  --fs-lead: clamp(1.125rem, 1.04rem + 0.36vw, 1.375rem); /* 18 → 22 */
-  --fs-body: clamp(1rem, 0.97rem + 0.14vw, 1.0625rem); /* 16 → 17 */
-  --fs-sm: 0.9375rem; /* 15 */
-  --fs-meta: 0.8125rem; /* 13 */
-  --fs-micro: 0.6875rem; /* 11 */
+  /* --- type scale: big and easy to read. Nothing below 16px, ever. --- */
+  --fs-d1: clamp(2.75rem, 1.55rem + 4.8vw, 6rem); /* 44 → 96  hero */
+  --fs-d2: clamp(2.375rem, 1.6rem + 3.3vw, 4.5rem); /* 38 → 72 */
+  --fs-d3: clamp(2.125rem, 1.55rem + 2.4vw, 3.5rem); /* 34 → 56  section titles */
+  --fs-h3: clamp(1.5rem, 1.25rem + 1vw, 2.125rem); /* 24 → 34 */
+  --fs-h4: clamp(1.3125rem, 1.15rem + 0.6vw, 1.625rem); /* 21 → 26 */
+  --fs-h5: 1.25rem; /* 20 */
+  --fs-lead: clamp(1.25rem, 1.12rem + 0.55vw, 1.625rem); /* 20 → 26 */
+  --fs-body: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem); /* 18 → 20 */
+  --fs-sm: 1.0625rem; /* 17 */
+  --fs-meta: 1rem; /* 16 — floor */
+  --fs-micro: 1rem; /* 16 — legacy alias, same floor */
 
   /* --- line-heights --- */
-  --lh-d1: 0.92;
-  --lh-d2: 0.95;
-  --lh-head: 1.06;
-  --lh-sub: 1.22;
-  --lh-lead: 1.45;
+  --lh-d1: 1;
+  --lh-d2: 1.04;
+  --lh-head: 1.1;
+  --lh-sub: 1.25;
+  --lh-lead: 1.5;
   --lh-body: 1.65;
-  --lh-loose: 1.72;
+  --lh-loose: 1.75;
 
-  /* --- tracking --- */
-  --ls-d1: -0.04em;
-  --ls-d2: -0.034em;
-  --ls-d3: -0.026em;
-  --ls-head: -0.018em;
-  --ls-body: -0.004em;
-  --ls-mono: 0.06em;
-  --ls-eyebrow: 0.2em;
-  --ls-btn: 0.14em;
+  /* --- tracking: neutral. No spaced-out caps labels. --- */
+  --ls-d1: -0.02em;
+  --ls-d2: -0.018em;
+  --ls-d3: -0.012em;
+  --ls-head: -0.005em;
+  --ls-body: 0;
+  --ls-mono: 0;
+  --ls-eyebrow: 0;
+  --ls-btn: 0.01em;
 
   /* --- measure --- */
-  --measure: 64ch;
-  --measure-tight: 46ch;
+  --measure: 62ch;
+  --measure-tight: 44ch;
 
-  /* --- spacing (4px base, non-linear at the top end) --- */
+  /* --- spacing --- */
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;
@@ -105,25 +109,24 @@
   --sp-8: 64px;
   --sp-9: 96px;
   --sp-10: 128px;
-  --section-y: clamp(72px, 9vw, 152px);
-  --section-y-tight: clamp(48px, 6vw, 96px);
+  --section-y: clamp(72px, 9vw, 136px);
+  --section-y-tight: clamp(48px, 6vw, 88px);
 
-  /* --- radii: deliberately NOT uniform. Sharp for editorial panels,
-         pill only for controls, soft-large only for media. --- */
+  /* --- radii: soft and friendly, but not one radius for everything --- */
   --r-0: 0px;
-  --r-xs: 2px;
-  --r-sm: 4px;
-  --r-md: 10px;
-  --r-lg: 18px;
-  --r-xl: 28px;
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-xl: 32px;
   --r-pill: 999px;
 
-  /* --- elevation: dark-theme shadows are deep and tight, never grey haze --- */
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --shadow-2: 0 12px 28px -14px rgba(0, 0, 0, 0.8);
-  --shadow-3: 0 32px 64px -24px rgba(0, 0, 0, 0.86);
-  --shadow-flame: 0 14px 34px -16px rgba(217, 98, 54, 0.6);
-  --ring-inset: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  /* --- elevation: soft, warm, light-theme shadows --- */
+  --shadow-1: 0 1px 2px rgba(31, 31, 31, 0.08);
+  --shadow-2: 0 12px 30px -14px rgba(31, 31, 31, 0.22);
+  --shadow-3: 0 26px 60px -24px rgba(31, 31, 31, 0.3);
+  --shadow-flame: 0 14px 30px -14px rgba(234, 88, 35, 0.55);
+  --ring-inset: inset 0 0 0 1px rgba(31, 31, 31, 0.06);
 
   /* --- timing --- */
   --t-fast: 160ms;
@@ -141,6 +144,15 @@
   --z-overlay: 800;
   --z-modal: 900;
   --z-top: 1000;
+
+  /* --- fixed nav height, for scroll offsets --- */
+  --nav-h: 84px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --nav-h: 68px;
+  }
 }
 
 /* -----------------------------------------------------------------------------
@@ -158,11 +170,11 @@
 }
 
 html {
-  /* no white flash on first paint or on overscroll */
   background-color: var(--bg);
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   overflow-x: clip;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
 }
 
 body {
@@ -202,7 +214,6 @@ button {
   color: inherit;
 }
 
-/* Author-classed lists are layout, not prose — strip the marker. */
 ul[class],
 ol[class] {
   list-style: none;
@@ -227,11 +238,9 @@ address {
 
 /* -----------------------------------------------------------------------------
    3. BASE TYPOGRAPHY
-   Editorial by default: confident display sizes, a real optical hierarchy,
-   mono reserved for meta/numbers.
    -------------------------------------------------------------------------- */
 body {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--fs-body);
   font-weight: 400;
   line-height: var(--lh-body);
@@ -239,7 +248,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  font-synthesis-weight: none;
 }
 
 h1,
@@ -248,17 +256,17 @@ h3,
 h4,
 h5,
 h6 {
+  font-family: var(--font-display);
   font-weight: 800;
   color: var(--ink);
   text-wrap: balance;
-  font-synthesis-weight: none;
 }
 
 h1 {
   font-size: var(--fs-d1);
   line-height: var(--lh-d1);
   letter-spacing: var(--ls-d1);
-  font-weight: 900;
+  font-weight: 800;
 }
 
 h2 {
@@ -281,21 +289,11 @@ h4 {
   font-weight: 700;
 }
 
-h5 {
+h5,
+h6 {
   font-size: var(--fs-h5);
   line-height: 1.35;
-  letter-spacing: -0.01em;
   font-weight: 700;
-}
-
-h6 {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  line-height: 1.4;
-  letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--ink-2);
 }
 
 p {
@@ -332,30 +330,24 @@ code,
 kbd,
 samp,
 pre {
-  font-family: var(--font-mono);
+  font-family: ui-monospace, Menlo, monospace;
   font-size: 0.9em;
-  letter-spacing: 0;
 }
 
 blockquote {
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
-  letter-spacing: -0.012em;
   color: var(--ink);
-  border-left: 2px solid var(--flame);
-  padding-left: clamp(16px, 2.4vw, 28px);
   max-width: var(--measure);
 }
 
 blockquote cite {
   display: block;
   margin-top: 0.9em;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  font-size: var(--fs-body);
   font-style: normal;
-  color: var(--ink-3);
+  font-weight: 700;
+  color: var(--ink);
 }
 
 hr {
@@ -368,7 +360,6 @@ hr {
   opacity: 1;
 }
 
-/* Prices and stats read as display type, not UI text. */
 time,
 [data-numeric] {
   font-variant-numeric: tabular-nums;
@@ -378,23 +369,17 @@ time,
    4. FOCUS — visible, never removed
    -------------------------------------------------------------------------- */
 :focus-visible {
-  outline: 2px solid var(--flame);
-  outline-offset: 2px;
+  outline: 3px solid var(--flame);
+  outline-offset: 3px;
   border-radius: var(--r-xs);
 }
 
-/* Mouse users don't get the ring, keyboard users always do. */
 :focus:not(:focus-visible) {
   outline: none;
 }
 
-.btn:focus-visible,
-a:focus-visible {
-  outline-offset: 3px;
-}
-
 /* -----------------------------------------------------------------------------
-   5. UTILITIES — these five and nothing more
+   5. UTILITIES
    -------------------------------------------------------------------------- */
 .container {
   width: 100%;
@@ -403,46 +388,36 @@ a:focus-visible {
   padding-inline: var(--gutter);
 }
 
+/* Retired. Eyebrows / kickers / pre-headings are banned by the client.
+   Kept only so a stray class can't break the build — it renders nothing. */
 .eyebrow {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-size: var(--fs-meta);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.005em;
-  text-transform: none;
-  color: var(--flame);
-  padding-left: 10px;
-  border-left: 2px solid var(--flame);
+  display: none !important;
 }
 
-/* Buttons: a credential, not a bubble. Mono uppercase label, generous
-   horizontal padding, pill only because the brand is motion. No gradient,
-   no 8px radius, no drop-shadow glow at rest. */
+/* Buttons: big, plainly worded, easy to hit. Sentence case, no mono. */
 .btn {
   --btn-bg: transparent;
   --btn-fg: var(--ink);
-  --btn-line: var(--line-hi);
+  --btn-line: var(--ink);
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.7em;
-  min-height: 54px;
-  padding: 0 clamp(26px, 2.6vw, 38px);
-  border: 1px solid var(--btn-line);
-  border-radius: var(--r-sm);
+  gap: 0.6em;
+  min-height: 58px;
+  padding: 0 clamp(28px, 2.6vw, 40px);
+  border: 2px solid var(--btn-line);
+  border-radius: var(--r-pill);
   background-color: var(--btn-bg);
   color: var(--btn-fg);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 1.1875rem; /* 19px: white-on-orange needs large text for AA */
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.1;
   letter-spacing: var(--ls-btn);
-  text-transform: uppercase;
+  text-transform: none;
   text-align: center;
   text-decoration: none;
-  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color var(--t-base) var(--ease-out),
@@ -454,21 +429,29 @@ a:focus-visible {
 
 .btn:disabled,
 .btn[aria-disabled="true"] {
-  opacity: 0.45;
+  opacity: 0.5;
   pointer-events: none;
 }
 
+/* Orange, white label. The main action. */
 .btn--primary {
   --btn-bg: var(--flame);
   --btn-fg: var(--on-flame);
   --btn-line: var(--flame);
-  font-weight: 700;
 }
 
+/* Outlined in ink. The second action. */
 .btn--ghost {
   --btn-bg: transparent;
   --btn-fg: var(--ink);
-  --btn-line: var(--line-hi);
+  --btn-line: var(--ink);
+}
+
+/* White fill — for use on orange or yellow bands. */
+.btn--light {
+  --btn-bg: #ffffff;
+  --btn-fg: var(--ink);
+  --btn-line: #ffffff;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -480,9 +463,15 @@ a:focus-visible {
   }
 
   .btn--ghost:hover {
-    --btn-bg: var(--flame-dim);
-    --btn-fg: var(--flame-hi);
-    --btn-line: var(--flame);
+    --btn-bg: var(--ink);
+    --btn-fg: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .btn--light:hover {
+    --btn-bg: var(--ink);
+    --btn-fg: #ffffff;
+    --btn-line: var(--ink);
     transform: translateY(-2px);
   }
 }
@@ -516,46 +505,12 @@ a:focus-visible {
 }
 
 /* -----------------------------------------------------------------------------
-   6. SELECTION + SCROLLBAR (dark)
+   6. SELECTION
    -------------------------------------------------------------------------- */
 ::selection {
-  background-color: var(--flame);
-  color: var(--on-flame);
+  background-color: var(--signal);
+  color: var(--ink);
   text-shadow: none;
-}
-
-::-moz-selection {
-  background-color: var(--flame);
-  color: var(--on-flame);
-  text-shadow: none;
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #2e2e33 var(--bg);
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background-color: var(--bg);
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: #2e2e33;
-  border: 2px solid var(--bg);
-  border-radius: var(--r-pill);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: #3f3f46;
-}
-
-::-webkit-scrollbar-corner {
-  background-color: var(--bg);
 }
 
 /* -----------------------------------------------------------------------------

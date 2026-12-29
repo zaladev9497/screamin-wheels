@@ -1,5 +1,5 @@
 /* /gallery — a centered title over the photo grid, the commercial, and a
-   pointer to Instagram. */
+   Instagram section (InstagramFeed). */
 
 /* -------------------------------------------------------------- photos -- */
 
@@ -101,26 +101,4 @@
     background: var(--flame-hi);
     transform: translate(-50%, -50%) scale(1.06);
   }
-}
-
-/* ----------------------------------------------------------- instagram -- */
-
-.social {
-  padding-block: var(--section-y);
-}
-
-.socialInner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.socialBody {
-  max-width: 40ch;
-  margin: 16px auto clamp(26px, 3vw, 34px);
-  font-size: var(--fs-lead);
-  line-height: var(--lh-lead);
-  color: var(--ink-2);
-  text-wrap: balance;
 }

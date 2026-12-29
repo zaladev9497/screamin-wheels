@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import GalleryGrid from "@/app/components/gallery/GalleryGrid";
+import InstagramFeed from "@/app/components/gallery/InstagramFeed";
 import s from "./gallery.module.css";
 
 export const metadata: Metadata = {
@@ -10,7 +11,6 @@ export const metadata: Metadata = {
 };
 
 const VIDEO_URL = "https://www.youtube.com/watch?v=hrklwu5Kx9I";
-const INSTAGRAM_URL = "https://www.instagram.com/popupandroll/";
 
 export default function GalleryPage() {
   return (
@@ -71,27 +71,8 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      {/* Instagram */}
-      <section className={s.social} aria-labelledby="social-title">
-        <div className="container">
-          <div className={s.socialInner}>
-            <h2 id="social-title" className={s.sectionTitle}>
-              See more on Instagram
-            </h2>
-            <p className={s.socialBody}>
-              New photos from every event go up on our Instagram first.
-            </p>
-            <a
-              className="btn btn--primary"
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Follow @popupandroll
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* Instagram: latest posts once the Behold feed is connected */}
+      <InstagramFeed />
     </>
   );
 }

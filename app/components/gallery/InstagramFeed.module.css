@@ -1,0 +1,126 @@
+/* Instagram on the Gallery page: a centered heading, a mosaic of the latest
+   posts (one large, four small), then the Follow button. With no feed it is
+   just the heading and the button. */
+
+.section {
+  padding-block: var(--section-y);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  max-width: 22ch;
+  margin-inline: auto;
+  font-size: var(--fs-d3);
+  font-weight: 800;
+  line-height: var(--lh-head);
+  letter-spacing: var(--ls-d3);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.body {
+  max-width: 40ch;
+  margin: 16px auto 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+.cta {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(26px, 3vw, 34px);
+}
+
+/* ---- the mosaic ---- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 16px);
+  max-width: 1160px;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Fewer posts than the mosaic needs: plain squares, centered, no gaps. */
+.gridShort {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.gridShort .cell {
+  width: min(280px, calc(50% - 8px));
+}
+
+.gridShort .feature {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+.cell {
+  min-width: 0;
+  aspect-ratio: 1;
+}
+
+.feature {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: clamp(var(--r-md), 1.6vw, var(--r-lg));
+  background: var(--bg-raise);
+}
+
+.tile:focus-visible {
+  outline-offset: 4px;
+}
+
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .img {
+    transform: scale(1.04);
+  }
+}
+
+/* Small white mark for videos and photo sets, like Instagram's own. */
+.kind {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(15, 15, 15, 0.55);
+  color: #ffffff;
+}

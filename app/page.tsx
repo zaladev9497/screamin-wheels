@@ -21,18 +21,21 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  // Order follows the client's Round 2 feedback: hero, the two experiences
-  // (Corporate & Community first), who we are, who we serve, the Pop-Up
-  // callout, what's included, then the owner, reviews, FAQs and closing CTA.
+  // Order follows Justin's Loom review: hero, the two experiences
+  // (Corporate & Community first), then straight into the six features of
+  // the experience (Loom 7:12-7:35: "these six here... pull these up" in
+  // place of the off-center block that sat under the experiences), then who
+  // we are, who we serve, the Pop-Up callout, the owner, reviews, FAQs and
+  // the closing CTA.
   // <main id="main"> comes from app/layout.tsx, so this page is a fragment.
   return (
     <>
       <Hero />
       <Experiences />
+      <WhatWeBring />
       <WhoWeAre />
       <WhoWeServe />
       <PopUpCallout />
-      <WhatWeBring />
       <Owner />
       <Reviews />
       <Faqs />

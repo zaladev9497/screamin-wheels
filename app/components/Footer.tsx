@@ -71,7 +71,7 @@ export default function Footer() {
             className={styles.wheel}
           />
           <Image
-            src="/img/wordmark-white.png"
+            src="/img/wordmark.png"
             alt="Screamin' Wheels and Blades"
             width={707}
             height={201}

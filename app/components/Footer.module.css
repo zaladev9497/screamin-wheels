@@ -1,14 +1,14 @@
 /* =============================================================================
    Footer.module.css — chrome agent.
-   The site's one dark surface, in the logo's own black and orange. It sits
-   under the home page's orange "Ready to rent the rink?" band, so it stays
-   calm: the logo and the two proposal buttons on one row, then the links.
+   Carmen's bright yellow with dark text (Justin: keep the footer, just give
+   it the brighter color scheme). It sits under the home page's orange
+   "Ready to rent the rink?" band: the logo and the two proposal buttons on
+   one row, then the links.
    ========================================================================== */
 
 .footer {
-  background-color: var(--bg-ink);
-  color: #ffffff;
-  border-top: 6px solid var(--flame);
+  background-color: var(--bg-yellow);
+  color: var(--ink);
 }
 
 /* ---------------------------------------------- logo + proposal row ----- */
@@ -39,10 +39,10 @@
   height: 60px;
 }
 
-/* ProposalChoice, compact and on dark. 19px bold keeps white-on-orange AA. */
+/* ProposalChoice, compact, on yellow. 19px bold keeps white-on-orange AA. */
 .proposal {
   --proposal-align: end;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .proposal :global(.btn) {
@@ -51,16 +51,9 @@
 }
 
 .proposal :global(.btn--ghost) {
-  --btn-fg: #ffffff;
-  --btn-line: rgba(255, 255, 255, 0.7);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .proposal :global(.btn--ghost:hover) {
-    --btn-bg: #ffffff;
-    --btn-fg: var(--ink);
-    --btn-line: #ffffff;
-  }
+  --btn-bg: #ffffff;
+  --btn-fg: var(--ink);
+  --btn-line: var(--ink);
 }
 
 /* ------------------------------------------------------- link columns --- */
@@ -81,7 +74,7 @@
   left: var(--gutter);
   right: var(--gutter);
   height: 1px;
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: rgba(31, 31, 31, 0.2);
 }
 
 .slogan {
@@ -90,7 +83,7 @@
   font-size: var(--fs-h4);
   font-weight: 800;
   line-height: 1.2;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .brandLine {
@@ -98,7 +91,7 @@
   margin-top: 10px;
   font-size: var(--fs-body);
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
 }
 
 .socials {
@@ -112,9 +105,9 @@
   place-items: center;
   width: 52px;
   height: 52px;
-  border: 2px solid rgba(255, 255, 255, 0.5);
+  border: 2px solid var(--ink);
   border-radius: var(--r-pill);
-  color: #ffffff;
+  color: var(--ink);
   transition:
     background-color var(--t-fast) var(--ease-out),
     border-color var(--t-fast) var(--ease-out);
@@ -122,8 +115,9 @@
 
 @media (hover: hover) and (pointer: fine) {
   .social:hover {
-    background-color: var(--flame);
-    border-color: var(--flame);
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--signal);
   }
 }
 
@@ -134,7 +128,7 @@
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: 0;
-  color: var(--signal);
+  color: var(--ink);
 }
 
 .colList {
@@ -146,7 +140,7 @@
 .colText {
   font-size: 1.125rem; /* 18px */
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
 }
 
 .colLink {
@@ -161,13 +155,12 @@
 
 @media (hover: hover) and (pointer: fine) {
   .colLink:hover {
-    color: #ffffff;
     text-decoration-color: var(--flame);
   }
 }
 
 .footer :focus-visible {
-  outline-color: var(--signal);
+  outline-color: var(--ink);
 }
 
 /* The email address is one long word: let it wrap in a narrow column. */
@@ -177,13 +170,13 @@
 
 /* ------------------------------------------------------------ bottom ----- */
 .bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(31, 31, 31, 0.2);
 }
 
 .bottomInner {
   padding-block: 22px calc(22px + env(safe-area-inset-bottom));
   font-size: var(--fs-meta);
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--ink);
 }
 
 /* -------------------------------------------------------- responsive ----- */

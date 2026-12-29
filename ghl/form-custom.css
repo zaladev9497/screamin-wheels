@@ -1,0 +1,239 @@
+/* ===========================================================================
+   SWB: match the embedded GHL forms to the light site.
+   Paste into BOTH forms: GHL > Sites > Forms > (form) > Styles > Custom CSS,
+   replacing the old dark CSS completely. Then Save.
+     - SWB - corporate event proposal  (LupQolT9UtVgBCUIe0jC)
+     - SWB - pop-up skate request      (WrAfDCPvnXHkc9ynqazJ)
+   The site scales the form up 1.2x on tablet and desktop, so 16px here shows
+   at about 19px there.
+   The doubled ID (#_builder-form#_builder-form) is deliberate: custom CSS is
+   injected BEFORE GHL's generated rules, so ties lose on source order. Two
+   IDs outrank their one. Do not simplify it to a single ID.
+   =========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap");
+
+html,
+body {
+  background: #ffffff !important;
+  font-family: "Figtree", system-ui, sans-serif !important;
+}
+
+#_builder-form#_builder-form {
+  background-color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  color: #1f1f1f !important;
+  font-family: "Figtree", system-ui, sans-serif !important;
+}
+
+/* --- labels --- */
+#_builder-form#_builder-form .field-label,
+#_builder-form#_builder-form .label-alignment,
+#_builder-form#_builder-form label {
+  color: #1f1f1f !important;
+  font-family: "Figtree", system-ui, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  margin-bottom: 8px !important;
+}
+
+/* --- inputs, date, phone, textarea --- */
+#_builder-form#_builder-form input[type=text],
+#_builder-form#_builder-form input[type=email],
+#_builder-form#_builder-form input[type=tel],
+#_builder-form#_builder-form input[type=number],
+#_builder-form#_builder-form input[type=date],
+#_builder-form#_builder-form .form-control,
+#_builder-form#_builder-form .date-picker-custom-style,
+#_builder-form#_builder-form .vdpInput,
+#_builder-form#_builder-form .iti--allow-dropdown input,
+#_builder-form#_builder-form textarea {
+  background-color: #ffffff !important;
+  color: #1f1f1f !important;
+  border: 1px solid #cccccc !important;
+  border-radius: 12px !important;
+  min-height: 54px !important;
+  font-family: "Figtree", system-ui, sans-serif !important;
+  font-size: 16px !important;
+  box-shadow: none !important;
+}
+
+#_builder-form#_builder-form textarea {
+  min-height: 120px !important;
+  padding: 14px !important;
+}
+
+#_builder-form#_builder-form input::placeholder,
+#_builder-form#_builder-form textarea::placeholder,
+#_builder-form#_builder-form .multiselect__placeholder {
+  color: #767676 !important;
+  opacity: 1 !important;
+}
+
+#_builder-form#_builder-form input:focus,
+#_builder-form#_builder-form textarea:focus,
+#_builder-form#_builder-form .form-control:focus,
+#_builder-form#_builder-form .vdpInput:focus {
+  outline: none !important;
+  border-color: #ea5823 !important;
+  box-shadow: 0 0 0 3px rgba(234, 88, 35, 0.18) !important;
+}
+
+/* --- phone prefix and field icons --- */
+#_builder-form#_builder-form .input-icon,
+#_builder-form#_builder-form .countryphone,
+#_builder-form#_builder-form .input-group-text {
+  background-color: #ffffff !important;
+  color: #555555 !important;
+  border-color: #cccccc !important;
+}
+
+/* --- budget dropdown --- */
+#_builder-form#_builder-form .multiselect,
+#_builder-form#_builder-form .multiselect__tags {
+  background-color: #ffffff !important;
+  color: #1f1f1f !important;
+  border: 1px solid #cccccc !important;
+  border-radius: 12px !important;
+  min-height: 54px !important;
+  font-size: 16px !important;
+}
+
+#_builder-form#_builder-form .multiselect__single,
+#_builder-form#_builder-form .multiselect__input {
+  background-color: transparent !important;
+  color: #1f1f1f !important;
+  font-size: 16px !important;
+}
+
+#_builder-form#_builder-form .multiselect__content-wrapper,
+#_builder-form#_builder-form .multiselect__content,
+#_builder-form#_builder-form .multiselect__option {
+  background-color: #ffffff !important;
+  color: #1f1f1f !important;
+  border-color: #cccccc !important;
+}
+
+#_builder-form#_builder-form .multiselect__option--highlight,
+#_builder-form#_builder-form .multiselect__option:hover,
+#_builder-form#_builder-form .dropdown-option:hover {
+  background-color: #fff136 !important;
+  color: #1f1f1f !important;
+}
+
+#_builder-form#_builder-form .multiselect__select:before {
+  border-top-color: #555555 !important;
+}
+
+/* --- radios + checkboxes --- */
+#_builder-form#_builder-form input[type=checkbox],
+#_builder-form#_builder-form input[type=radio] {
+  width: 20px !important;
+  height: 20px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  flex: 0 0 20px !important;
+  background-color: #ffffff !important;
+  border: 1px solid #8a8a8a !important;
+  accent-color: #ea5823 !important;
+  cursor: pointer !important;
+}
+
+#_builder-form#_builder-form .standard-radio-container,
+#_builder-form#_builder-form .option-radio,
+#_builder-form#_builder-form .checkbox-container {
+  color: #1f1f1f !important;
+  font-size: 16px !important;
+  gap: 10px !important;
+}
+
+/* --- consent text --- */
+#_builder-form#_builder-form .terms-text-container,
+#_builder-form#_builder-form .terms-and-conditions,
+#_builder-form#_builder-form .text-element {
+  color: #555555 !important;
+  font-family: "Figtree", system-ui, sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.55 !important;
+}
+
+/* --- submit: orange pill, like the site's buttons --- */
+#_builder-form#_builder-form button[type=submit],
+#_builder-form#_builder-form .btn.btn-dark,
+#_builder-form#_builder-form .button-element {
+  background: #ea5823 !important;
+  background-color: #ea5823 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  min-height: 58px !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+
+#_builder-form#_builder-form button[type=submit]:hover,
+#_builder-form#_builder-form .button-element:hover {
+  background: #d24a17 !important;
+  background-color: #d24a17 !important;
+}
+
+#_builder-form#_builder-form button[type=submit]:focus-visible,
+#_builder-form#_builder-form .button-element:focus-visible {
+  outline: 3px solid #1f1f1f !important;
+  outline-offset: 3px !important;
+}
+
+#_builder-form#_builder-form .button-text,
+#_builder-form#_builder-form .button-content,
+#_builder-form#_builder-form .button-element * {
+  color: #ffffff !important;
+  font-family: "Figtree", system-ui, sans-serif !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* --- footer links (Privacy Policy | Terms of Service) --- */
+#_builder-form#_builder-form a {
+  color: #c4410f !important;
+  text-decoration: underline !important;
+}
+
+#_builder-form#_builder-form a:hover {
+  color: #1f1f1f !important;
+}
+
+/* --- two-column layout (unchanged from the old CSS) --- */
+#_builder-form#_builder-form .fields-container,
+#_builder-form#_builder-form .flex-col.row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0 16px !important;
+}
+
+#_builder-form#_builder-form .form-field-wrapper {
+  flex: 0 0 calc(50% - 8px) !important;
+  max-width: calc(50% - 8px) !important;
+  width: calc(50% - 8px) !important;
+}
+
+#_builder-form#_builder-form .form-field-wrapper:has(.terms-and-conditions),
+#_builder-form#_builder-form .form-field-wrapper:has(.terms-text-container),
+#_builder-form#_builder-form .form-field-wrapper:has(input[type=checkbox]),
+#_builder-form#_builder-form .form-field-wrapper:has(.standard-radio-container),
+#_builder-form#_builder-form .form-field-wrapper:has(button) {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+@media (max-width: 640px) {
+  #_builder-form#_builder-form .form-field-wrapper {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}

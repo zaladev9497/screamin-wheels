@@ -4,20 +4,16 @@
    This is the ONLY part of the form we can style. Everything inside the iframe
    is on GHL's origin and is styled in GHL's form builder.
 
-   --ghl-surface MUST equal the form's background color in the GHL builder.
-   Both forms are currently built on #171719 (from the old dark site), so the
-   card matches that and the heading sits on it in white.
-
-   When the forms are switched to a light theme in GHL (recommended: background
-   #FFFFFF, labels #1F1F1F, field borders #CCCCCC, button #EA5823 with white
-   text, font Figtree, form width ~760px), change the three values marked
-   LIGHT below and nothing else.
+   --ghl-surface MUST equal the form's background color in GHL. Both forms
+   are white, styled by the custom CSS kept in ghl/form-custom.css (paste it
+   into each form's Custom CSS in GHL). If the forms ever change color, change
+   --ghl-surface to match.
    -------------------------------------------------------------------------- */
 
 .wrap {
-  --ghl-surface: #171719; /* LIGHT: #ffffff */
-  --ghl-ink: #ffffff; /* LIGHT: var(--ink) */
-  --ghl-ink-2: rgba(255, 255, 255, 0.82); /* LIGHT: var(--ink-2) */
+  --ghl-surface: #ffffff;
+  --ghl-ink: var(--ink);
+  --ghl-ink-2: var(--ink-2);
 
   width: 100%;
   /* 860 wide leaves the frame ~656px inside at 1.2 zoom: enough for GHL's
@@ -26,6 +22,7 @@
   margin-inline: auto;
   padding: clamp(32px, 4.5vw, 56px) clamp(18px, 2.6vw, 36px)
     clamp(20px, 3vw, 36px);
+  border: 1px solid var(--line);
   border-radius: var(--r-lg);
   background: var(--ghl-surface);
   box-shadow: var(--shadow-3);

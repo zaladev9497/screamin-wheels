@@ -76,7 +76,7 @@ export default function ExperienceCard({
 
       <p className={s.forWho}>{e.forWho}</p>
 
-      <h3 className={s.listTitle}>What&apos;s included</h3>
+      <h3 className={s.listTitle}>What&apos;s Included</h3>
 
       <div className={s.details}>
         <ul className={s.list}>

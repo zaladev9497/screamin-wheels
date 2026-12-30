@@ -124,9 +124,10 @@
 
 .text {
   margin: 18px 0 0;
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  color: var(--ink-2);
+  /* Same size as the paragraph above it (Justin's round 2). */
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--ink);
 }
 
 @media (max-width: 899px) {

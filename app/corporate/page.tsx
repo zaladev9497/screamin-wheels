@@ -19,37 +19,37 @@ export const metadata: Metadata = {
 
 const INCLUDED = [
   {
-    label: "Mobile roller rink flooring",
+    label: "Mobile Roller Rink Flooring",
     note: "A real skating floor, laid out right on your site.",
   },
   {
-    label: "Crowd-control fencing",
+    label: "Crowd-Control Fencing",
     note: "Keeps skaters on the floor and onlookers safely outside it.",
   },
   {
-    label: "Equipment transportation",
+    label: "Equipment Transportation",
     note: "We haul everything in and take it all home again.",
   },
   {
-    label: "Rink setup and breakdown",
+    label: "Rink Setup and Breakdown",
     note: "Our crew builds it before guests arrive and clears it after.",
   },
   {
-    label: "Staffed skate rental booth",
+    label: "Staffed Skate Rental Booth",
     note: "Our team sizes and hands out skates for the whole event.",
   },
   {
-    label: "Youth and adult rental skates",
+    label: "Youth and Adult Rental Skates",
     note: "Sizes for kids and grown-ups, so nobody needs their own.",
   },
 ];
 
 const AUDIENCE = [
-  "Corporate and employee events",
-  "Parks & Recreation and city events",
-  "Colleges and universities",
-  "HOAs and neighborhoods",
-  "Nonprofits and festivals",
+  "Corporate and Employee Events",
+  "Parks & Recreation and City Events",
+  "Colleges and Universities",
+  "HOAs and Neighborhoods",
+  "Nonprofits and Festivals",
 ];
 
 export default function CorporatePage() {
@@ -95,7 +95,7 @@ export default function CorporatePage() {
         <div className="container">
           <Reveal>
             <h2 id="corp-included" className={styles.sectionTitle}>
-              Everything we bring
+              Everything We Bring
             </h2>
           </Reveal>
 
@@ -142,7 +142,7 @@ export default function CorporatePage() {
         <div className={`container ${styles.audienceInner}`}>
           <Reveal>
             <h2 id="corp-audience" className={styles.sectionTitle}>
-              Who books the rink
+              Who Books the Rink
             </h2>
           </Reveal>
 

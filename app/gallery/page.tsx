@@ -20,11 +20,8 @@ export default function GalleryPage() {
         <div className="container">
           <header className={s.head}>
             <h1 id="gallery-title" className={s.title}>
-              See the rink in action
+              See the Rink in Action
             </h1>
-            <p className={s.lede}>
-              Real photos from our events, from the rink floor to the skate booth.
-            </p>
           </header>
 
           <GalleryGrid />
@@ -35,7 +32,7 @@ export default function GalleryPage() {
       <section className={s.film} aria-labelledby="film-title">
         <div className="container">
           <h2 id="film-title" className={s.sectionTitle}>
-            Watch our Charlotte commercial
+            Watch Our Charlotte Commercial
           </h2>
 
           <a

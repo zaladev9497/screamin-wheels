@@ -3,8 +3,9 @@ import ProposalChoice from "@/app/components/ProposalChoice";
 import s from "./Hero.module.css";
 
 /* Home hero: Carmen's aerial photo of the rink fills the section behind a
-   dark overlay, with one centered message, one line under it and the two
-   proposal buttons on top. The heading is plain text on purpose (no
+   dark overlay. Justin's round 2: the header is "Premium Mobile Skating
+   Experience" again, "We bring the rink, you bring the people." is the line
+   under it, then "Request an Event Proposal" and the two proposal buttons. The heading is plain text on purpose (no
    split-line animation), so the letters can never overlap. */
 export default function Hero() {
   return (
@@ -24,15 +25,13 @@ export default function Hero() {
 
       <div className={s.inner}>
         <h1 id="hero-title" className={s.title}>
-          <span className={s.line}>We bring the rink,</span>{" "}
+          <span className={s.line}>Premium Mobile</span>{" "}
           <span className={s.line}>
-            <span className={s.mark}>you bring the people.</span>
+            <span className={s.mark}>Skating Experience</span>
           </span>
         </h1>
 
-        <p className={s.lede}>
-          A real roller rink, set up and staffed at your event anywhere in the Charlotte area.
-        </p>
+        <p className={s.lede}>We bring the rink, you bring the people.</p>
 
         <div className={s.cta}>
           <ProposalChoice id="hero-proposal" />

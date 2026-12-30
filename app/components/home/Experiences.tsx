@@ -36,7 +36,7 @@ export default function Experiences() {
       <div className={s.inner}>
         <Reveal>
           <h2 id="experiences-title" className={s.title}>
-            Choose your skating experience
+            Choose Your Skating Experience
           </h2>
         </Reveal>
 
@@ -57,7 +57,7 @@ export default function Experiences() {
                   <span className={s.name}>{x.name}</span>
                   <span className={s.text}>{x.text}</span>
                   <span className={`btn ${i === 0 ? "btn--primary" : "btn--light"} ${s.btn}`}>
-                    Learn more
+                    Learn More
                   </span>
                 </span>
               </Link>

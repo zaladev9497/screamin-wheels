@@ -86,7 +86,8 @@
   max-width: 36ch;
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
-  color: rgba(255, 255, 255, 0.92);
+  font-weight: 700;
+  color: #ffffff;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
 }
 

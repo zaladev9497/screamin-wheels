@@ -34,23 +34,23 @@ const SURFACES = [
 
 const INCLUDED = [
   {
-    label: "Mobile skate rental booth",
+    label: "Mobile Skate Rental Booth",
     note: "Our booth sets up at your event and becomes the skate hub.",
   },
   {
-    label: "Youth and adult skate rentals",
+    label: "Youth and Adult Skate Rentals",
     note: "A full range of sizes for kids and grown-ups.",
   },
   {
-    label: "Two skate rental attendants",
+    label: "Two Skate Rental Attendants",
     note: "They size, fit and swap skates so the line keeps moving.",
   },
   {
-    label: "Equipment transportation",
+    label: "Equipment Transportation",
     note: "Everything arrives on our truck and leaves on it.",
   },
   {
-    label: "Booth setup and breakdown",
+    label: "Booth Setup and Breakdown",
     note: "We're ready before your guests arrive and packed up after.",
   },
 ];
@@ -80,12 +80,12 @@ export default function PopupPage() {
       <section className={styles.fit} aria-labelledby="popup-fit">
         <div className="container">
           <h2 id="popup-fit" className={styles.sectionTitle}>
-            Is the Pop-Up right for your event?
+            Is the Pop-Up Right for Your Event?
           </h2>
 
           <div className={styles.fitGrid}>
             <div className={styles.fitCard}>
-              <h3 className={styles.fitTitle}>It&apos;s great for</h3>
+              <h3 className={styles.fitTitle}>It&apos;s Great For</h3>
               <ul className={styles.checklist}>
                 {GREAT_FOR.map((item) => (
                   <li key={item} className={styles.checkItem}>
@@ -96,7 +96,7 @@ export default function PopupPage() {
             </div>
 
             <div className={styles.fitCard}>
-              <h3 className={styles.fitTitle}>You provide the space</h3>
+              <h3 className={styles.fitTitle}>You Provide the Space</h3>
               <p className={styles.fitText}>
                 A smooth, flat, skate-ready surface, like:
               </p>
@@ -142,7 +142,7 @@ export default function PopupPage() {
         <div className="container">
           <Reveal>
             <h2 id="popup-included" className={styles.sectionTitle}>
-              What&apos;s included
+              What&apos;s Included
             </h2>
           </Reveal>
 

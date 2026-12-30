@@ -4,7 +4,9 @@
 
 .section {
   padding-block: var(--section-y);
-  background: var(--bg-yellow-soft);
+  /* One yellow only on the site (Justin's round 2): a light orange tint
+     here instead of the second, paler yellow. */
+  background: var(--bg-orange-soft);
 }
 
 .inner {

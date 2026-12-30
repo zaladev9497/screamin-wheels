@@ -46,7 +46,7 @@ export default function Reviews() {
     <section className={s.section} aria-labelledby="reviews-title">
       <div className={s.inner}>
         <h2 id="reviews-title" className={s.title}>
-          What our clients say
+          What Our Clients Say
         </h2>
 
         <ul className={s.grid} data-count={REVIEWS.length}>

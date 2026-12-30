@@ -142,7 +142,7 @@ export default function Footer() {
         </nav>
 
         <div>
-          <h2 className={styles.colTitle}>Get in touch</h2>
+          <h2 className={styles.colTitle}>Get in Touch</h2>
           <ul className={styles.colList}>
             <li>
               <a href="tel:+17049075359" className={styles.colLink}>

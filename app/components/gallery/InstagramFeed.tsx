@@ -137,7 +137,7 @@ export default function InstagramFeed() {
       <div className="container">
         <div className={s.head}>
           <h2 id="social-title" className={s.title}>
-            {hasPosts ? "Follow along on Instagram" : "See more on Instagram"}
+            {hasPosts ? "Follow Along on Instagram" : "See More on Instagram"}
           </h2>
           <p className={s.body}>New photos from every event go up on our Instagram first.</p>
         </div>

@@ -67,11 +67,11 @@ const EXPERIENCES: readonly Experience[] = [
 
 const GOOD_TO_KNOW = [
   {
-    title: "You pick the place",
+    title: "You Pick the Place",
     body: "You provide an approved event location for the date.",
   },
   {
-    title: "Prices are for Charlotte",
+    title: "Prices Are for Charlotte",
     body: "Starting prices are for events in the Charlotte area.",
   },
   {
@@ -118,7 +118,7 @@ export default function PackagesPage() {
         <div className="container">
           <header className={s.head}>
             <h1 id="packages-title" className={s.title}>
-              Our two skating experiences
+              Our Two Skating Experiences
             </h1>
             <p className={s.lede}>
               Pick the one that fits your event. Here&apos;s exactly what each
@@ -161,7 +161,7 @@ export default function PackagesPage() {
       <section className={s.know} aria-labelledby="know-title">
         <div className="container">
           <h2 id="know-title" className={s.sectionTitle}>
-            Good to know before you book
+            Good to Know Before You Book
           </h2>
 
           <ul className={s.knowList}>

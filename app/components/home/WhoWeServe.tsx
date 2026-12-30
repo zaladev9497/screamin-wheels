@@ -17,32 +17,32 @@ type Audience = {
 
 const AUDIENCES: Audience[] = [
   {
-    title: "Companies & employee events",
+    title: "Companies & Employee Events",
     text: "Employee appreciation days, family days and summer kickoffs.",
     img: "/img/corporate-01.jpg",
     alt: "Coworkers and families mingling outdoors under an orange tent at a company event.",
   },
   {
-    title: "Parks & Recreation and cities",
+    title: "Parks & Recreation and Cities",
     text: "City and county events, holiday celebrations and summer programs.",
     img: "/img/motion-01.jpg",
     alt: "A skater spinning on roller skates outdoors while people walk past.",
     pos: "50% 30%",
   },
   {
-    title: "Universities & colleges",
+    title: "Universities & Colleges",
     text: "Welcome week, homecoming and late-night student events.",
     img: "/img/crowd-01.jpg",
     alt: "Students gathered together under string lights at an evening event.",
   },
   {
-    title: "HOAs & neighborhood events",
+    title: "HOAs & Neighborhood Events",
     text: "Neighborhood days, block parties and community celebrations.",
     img: "/img/video-thumb.jpg",
     alt: "Neighbors laughing together at a community get-together.",
   },
   {
-    title: "Nonprofits & festivals",
+    title: "Nonprofits & Festivals",
     text: "Fundraisers, sponsored festivals and big outdoor events.",
     img: "/img/crowd-02.jpg",
     alt: "A crowd enjoying an outdoor festival at sunset.",
@@ -57,7 +57,7 @@ export default function WhoWeServe() {
       <div className={s.inner}>
         <Reveal>
           <h2 id="who-we-serve-title" className={s.title}>
-            Who we serve
+            Who We Serve
           </h2>
         </Reveal>
 

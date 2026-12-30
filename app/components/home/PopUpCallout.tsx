@@ -22,7 +22,7 @@ export default function PopUpCallout() {
       <div className={s.copyWrap}>
         <Reveal className={s.copy}>
           <h2 id="popup-callout-title" className={s.title}>
-            Smaller crowd? The Pop-Up Skate Experience covers the rest.
+            Smaller Crowd? The Pop-Up Skate Experience Covers the Rest.
           </h2>
           <p className={s.text}>
             We bring the skate rental booth, skates in every size and two friendly attendants, and

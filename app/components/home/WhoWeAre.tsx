@@ -35,7 +35,7 @@ export default function WhoWeAre() {
 
         <Reveal className={s.copy} delay={0.08}>
           <h2 id="who-we-are-title" className={s.title}>
-            Charlotte&apos;s first female, Black-owned mobile roller rink
+            Charlotte&apos;s First Female, Black-Owned Mobile Roller Rink
           </h2>
           <p className={s.lede}>
             Screamin&apos; Wheels &amp; Blades brings a real roller rink to your event: the floor,

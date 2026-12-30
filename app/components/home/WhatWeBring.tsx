@@ -19,7 +19,7 @@ type Item = {
    Sizes and prices live on the Packages page, not here. */
 const ITEMS: Item[] = [
   {
-    title: "Mobile roller rink flooring",
+    title: "Mobile Roller Rink Flooring",
     text: "A real skating floor, laid down by our crew on your flat, open space.",
     img: "/img/hero-aerial.jpg",
     width: 2400,
@@ -28,7 +28,7 @@ const ITEMS: Item[] = [
     zoom: { scale: 2.2, origin: "46% 52%" },
   },
   {
-    title: "Crowd-control fencing",
+    title: "Crowd-Control Fencing",
     text: "Fencing all the way around the rink, so skaters stay in and everyone watching stays safe.",
     img: "/img/hero-aerial.jpg",
     width: 2400,
@@ -37,7 +37,7 @@ const ITEMS: Item[] = [
     zoom: { scale: 3.2, origin: "31% 73%" },
   },
   {
-    title: "Equipment transportation",
+    title: "Equipment Transportation",
     text: "We haul everything in and take it all back out when the party's over.",
     img: "/img/hero-aerial.jpg",
     width: 2400,
@@ -46,7 +46,7 @@ const ITEMS: Item[] = [
     zoom: { scale: 3, origin: "66% 22%" },
   },
   {
-    title: "Rink setup and breakdown",
+    title: "Rink Setup and Breakdown",
     text: "We arrive early to build it and pack it all up afterward. You never lift a thing.",
     img: "/img/venue-01.jpg",
     width: 1400,
@@ -54,7 +54,7 @@ const ITEMS: Item[] = [
     alt: "An empty, flat paved lot, the kind of open space we turn into a rink.",
   },
   {
-    title: "Staffed skate rental booth",
+    title: "Staffed Skate Rental Booth",
     text: "Our team runs the booth all event long, fitting skates and keeping the line moving.",
     img: "/img/booth-hires.jpg",
     width: 1800,
@@ -63,7 +63,7 @@ const ITEMS: Item[] = [
     zoom: { scale: 1.35, origin: "20% 70%" },
   },
   {
-    title: "Youth and adult rental skates",
+    title: "Youth and Adult Rental Skates",
     text: "Skates in sizes for kids and grown-ups, so everyone can get out on the floor.",
     img: "/img/skate-detail-01.jpg",
     width: 1800,
@@ -78,7 +78,7 @@ export default function WhatWeBring() {
       <div className={s.inner}>
         <Reveal className={s.head}>
           <h2 id="what-we-bring-title" className={s.title}>
-            Everything you need, we bring
+            Everything You Need, We Bring
           </h2>
           <p className={s.sub}>
             Here&apos;s what comes with the Corporate &amp; Community Skating Experience. All we need
@@ -123,13 +123,13 @@ export default function WhatWeBring() {
         />
         <div className={s.bandShade} aria-hidden="true" />
         <div className={s.bandBody}>
-          <h3 className={s.bandTitle}>Add a DJ and event lighting</h3>
+          <h3 className={s.bandTitle}>Add a DJ and Event Lighting</h3>
           <p className={s.bandText}>
             Want music and lights? Add The Works to either experience and we&apos;ll bring a DJ and
             event lighting to turn your skate session into a party.
           </p>
           <Link href="/packages" className="btn btn--light">
-            See our packages
+            See Our Packages
           </Link>
         </div>
       </Reveal>

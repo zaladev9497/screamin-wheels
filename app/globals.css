@@ -25,7 +25,9 @@
   --bg-card: #ffffff; /* card */
   --bg-card-hi: #fff3ea; /* card hover */
   --bg-yellow: #fff136; /* bold brand-yellow band */
-  --bg-yellow-soft: #fffabc; /* Carmen's light-yellow tint */
+  /* Justin round 2: one yellow on the site. This tint used to be a second,
+     paler yellow (#fffabc); it is now the light orange tint. */
+  --bg-yellow-soft: #fdeadf;
   --bg-orange-soft: #fdeadf; /* light orange tint */
   --bg-ink: #1f1f1f; /* the one dark surface (footer) */
   --line: rgba(31, 31, 31, 0.12);

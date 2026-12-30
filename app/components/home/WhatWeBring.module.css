@@ -146,6 +146,22 @@
   color: #ffffff;
 }
 
+/* Justin's round 2: the heading on one line, all the way across. The band
+   text below keeps its 640px measure. Phones wrap as they must. */
+@media (min-width: 768px) {
+  .bandBody {
+    max-width: none;
+  }
+
+  .bandTitle {
+    white-space: nowrap;
+  }
+
+  .bandText {
+    max-width: 640px;
+  }
+}
+
 .bandText {
   margin: 16px 0 28px;
   font-size: var(--fs-lead);

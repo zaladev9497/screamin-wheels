@@ -23,7 +23,7 @@ export default function ClosingCta() {
         </h2>
         <p className={s.text}>We&rsquo;ll bring the fun to you.</p>
         <Link href="/corporate#proposal" className={`btn btn--light ${s.btn}`}>
-          Tell us about your event
+          Tell Us About Your Event
         </Link>
       </Reveal>
     </section>

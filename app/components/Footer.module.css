@@ -168,6 +168,24 @@
   overflow-wrap: anywhere;
 }
 
+/* -------------------------------------------------------- newsletter ----- */
+/* Its own centered row under the link columns, with the same hairline above.
+   The GHL form brings its own padding, so this row adds little of its own. */
+.newsletter {
+  position: relative;
+  padding-block: 8px;
+}
+
+.newsletter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  right: var(--gutter);
+  height: 1px;
+  background-color: rgba(31, 31, 31, 0.2);
+}
+
 /* ------------------------------------------------------------ bottom ----- */
 .bottom {
   border-top: 1px solid rgba(31, 31, 31, 0.2);

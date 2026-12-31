@@ -28,6 +28,14 @@
   box-shadow: var(--shadow-3);
 }
 
+/* `plain`: no card. The form's own background is transparent in GHL, so it
+   shows the surface it is placed on. 650px is the form's width in GHL. */
+.plain {
+  width: 100%;
+  max-width: 650px;
+  margin-inline: auto;
+}
+
 .head {
   max-width: 34rem;
   margin: 0 auto clamp(24px, 3vw, 36px);

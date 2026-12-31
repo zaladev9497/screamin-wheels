@@ -58,6 +58,12 @@ type GhlFormProps = {
   headingId?: string;
   /** One plain sentence under the heading. */
   intro?: string;
+  /** No card: the form sits straight on the section's own background. Use it
+   *  only for a form whose background in GHL is transparent (the footer
+   *  newsletter form). */
+  plain?: boolean;
+  /** What a visitor without JavaScript reads instead of the form. */
+  noScriptText?: string;
 };
 
 export default function GhlForm({
@@ -67,11 +73,13 @@ export default function GhlForm({
   heading,
   headingId,
   intro,
+  plain = false,
+  noScriptText = "This request form needs JavaScript to load.",
 }: GhlFormProps) {
   const frameId = `inline-${formId}`;
 
   return (
-    <div className={styles.wrap}>
+    <div className={plain ? styles.plain : styles.wrap}>
       {heading ? (
         <div className={styles.head}>
           <h2 id={headingId} className={styles.heading}>
@@ -107,7 +115,7 @@ export default function GhlForm({
 
       <noscript>
         <p className={styles.fallback}>
-          This request form needs JavaScript to load. Email us at{" "}
+          {noScriptText} Email us at{" "}
           <a href="mailto:swb7@screaminwheelsblades.com">
             swb7@screaminwheelsblades.com
           </a>{" "}

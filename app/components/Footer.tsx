@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import GhlForm from "./GhlForm";
 import ProposalChoice from "./ProposalChoice";
 import styles from "./Footer.module.css";
 
@@ -182,6 +183,21 @@ export default function Footer() {
           </ul>
         </div>
       </div>
+
+      {/* Newsletter sign-up: GHL form "Website Newsletter Subscriptions".
+          Its heading, field and button are styled in GHL's form builder. */}
+      <section
+        className={`container ${styles.newsletter}`}
+        aria-label="Newsletter sign-up"
+      >
+        <GhlForm
+          formId="RBB7Wvr1ujVhPHxOOGBD"
+          formName="Website Newsletter Subscriptions"
+          height={260}
+          plain
+          noScriptText="The newsletter sign-up needs JavaScript to load."
+        />
+      </section>
 
       <div className={styles.bottom}>
         <div className={`container ${styles.bottomInner}`}>

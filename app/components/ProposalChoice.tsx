@@ -30,12 +30,15 @@ type ProposalChoiceProps = {
   className?: string;
   /** Give the primary option the magnetic hover used by the page's other CTAs. */
   magnetic?: boolean;
+  /** Hide the "Request an Event Proposal" line visually; screen readers still hear it. */
+  hideLabel?: boolean;
 };
 
 export default function ProposalChoice({
   id,
   className,
   magnetic = false,
+  hideLabel = false,
 }: ProposalChoiceProps) {
   const [primary, secondary] = PROPOSAL_OPTIONS;
 
@@ -47,7 +50,7 @@ export default function ProposalChoice({
 
   return (
     <div className={clsx(s.root, className)} role="group" aria-labelledby={id}>
-      <p id={id} className={s.label}>
+      <p id={id} className={hideLabel ? "sr-only" : s.label}>
         Request an Event Proposal
       </p>
       <div className={s.options}>

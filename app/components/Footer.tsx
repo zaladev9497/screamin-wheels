@@ -78,7 +78,11 @@ export default function Footer() {
             className={styles.wordmark}
           />
         </Link>
-        <ProposalChoice id="footer-proposal" className={styles.proposal} />
+        <ProposalChoice
+          id="footer-proposal"
+          className={styles.proposal}
+          hideLabel
+        />
       </div>
 
       <div className={`container ${styles.grid}`}>
@@ -138,6 +142,19 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              {/* A static file, not a route: a plain <a> so the Wix export
+                  leaves the href alone. Opens in the browser's PDF viewer. */}
+              <a
+                href="/docs/waiver.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.colLink}
+                aria-label="Waiver (PDF, opens in a new tab)"
+              >
+                Waiver
+              </a>
+            </li>
           </ul>
         </nav>
 

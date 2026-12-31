@@ -15,7 +15,7 @@
 .top {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 32px 48px;
   padding-top: clamp(48px, 5vw, 72px);

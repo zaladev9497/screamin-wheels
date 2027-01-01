@@ -14,8 +14,9 @@ import s from "./InstagramFeed.module.css";
  * Latest @popupandroll posts, shown as a mosaic on the Gallery page.
  *
  * By default the posts come from app/data/instagram.ts: photos saved into the
- * site plus links to the posts, with no Instagram login. Update that list by
- * hand when new posts go up.
+ * site plus links to the posts, with no Instagram login. scripts/
+ * sync-instagram.mjs refreshes that list from Carmen's current Wix site on
+ * every `npm run build:wix`, so it is only as new as the last deploy.
  *
  * Optional, for posts that update by themselves: a Behold.so JSON feed
  * (https://behold.so). Behold holds the Instagram login and keeps the access

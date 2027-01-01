@@ -6,9 +6,9 @@ import Footer from "./components/Footer";
 import Script from "next/script";
 import { SmoothScroll } from "@/app/components/motion";
 
-/* The GHL chat widget Carmen's current site already uses. The bot that answers
-   it (SWB Website Assistant) is set up in GHL → AI Agents → Conversation AI. */
-const GHL_CHAT_WIDGET_ID = "699797b79122a86b1df138b9";
+/* GHL chat widget, from GHL → Sites → Chat Widget → Get Code. The bot that
+   answers it is set up in GHL → AI Agents → Conversation AI. */
+const GHL_CHAT_WIDGET_ID = "6b352267555108f259e978c6";
 
 const SITE_URL = "https://screaminwheelsblades.com";
 const SITE_NAME = "Screamin' Wheels & Blades";
@@ -113,8 +113,8 @@ export default function RootLayout({
           <Footer />
         </SmoothScroll>
         <Script
-          src="https://beta.leadconnectorhq.com/loader.js"
-          data-resources-url="https://beta.leadconnectorhq.com/chat-widget/loader.js"
+          src="https://widgets.leadconnectorhq.com/loader.js"
+          data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
           data-widget-id={GHL_CHAT_WIDGET_ID}
           strategy="lazyOnload"
         />

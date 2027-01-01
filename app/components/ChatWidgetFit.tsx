@@ -95,18 +95,36 @@ export default function ChatWidgetFit() {
       return true;
     }
 
+    // Visitors can close the Wix badge (it is then removed from the page), so
+    // watch the badge, its container and the body's direct children, and
+    // drop the bubble back down when it goes.
+    const watcher = new MutationObserver(() => fit());
+    let watched: Element | null = null;
+    function watchBadge() {
+      const badge = document.getElementById("wixheadless-banner-container");
+      if (!badge || badge === watched) return;
+      watched = badge;
+      watcher.disconnect();
+      watcher.observe(document.body, { childList: true });
+      if (badge.parentElement) watcher.observe(badge.parentElement, { childList: true });
+      watcher.observe(badge, { attributes: true });
+    }
+
     // The widget and the Wix badge both load late, so keep checking for a
     // while, and again whenever the page is resized.
     let tries = 0;
     const timer = window.setInterval(() => {
       tries += 1;
-      if ((fit() && tries >= 10) || tries >= 60) window.clearInterval(timer);
+      const ready = fit();
+      watchBadge();
+      if ((ready && tries >= 10) || tries >= 60) window.clearInterval(timer);
     }, 1000);
     window.addEventListener("resize", fit);
 
     return () => {
       window.clearInterval(timer);
       window.removeEventListener("resize", fit);
+      watcher.disconnect();
     };
   }, []);
 

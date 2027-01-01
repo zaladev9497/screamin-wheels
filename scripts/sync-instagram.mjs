@@ -99,6 +99,16 @@ async function main() {
   }
 
   await mkdir(IMG_DIR, { recursive: true });
+
+  // Posts saved last time, so a photo that fails to download now (Instagram's
+  // image links are sometimes slow or expired) keeps its earlier copy instead
+  // of dropping out of the gallery.
+  const before = await readFile(DATA_FILE, "utf8")
+    .then((text) => JSON.parse(text))
+    .catch(() => []);
+  const savedBefore = new Map(before.map((p) => [p.link, p]));
+  const onDisk = new Set(await readdir(IMG_DIR));
+
   const saved = [];
   for (const post of latest) {
     const file = `${post.code}.jpg`;
@@ -120,7 +130,13 @@ async function main() {
         date: post.date,
       });
     } catch (err) {
-      log(`skipped ${post.link}: ${err.message}`);
+      const earlier = savedBefore.get(post.link);
+      if (earlier && onDisk.has(path.basename(earlier.image))) {
+        saved.push(earlier);
+        log(`kept the saved photo for ${post.link} (download failed: ${err.message})`);
+      } else {
+        log(`skipped ${post.link}: ${err.message}`);
+      }
     }
   }
 

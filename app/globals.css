@@ -544,3 +544,9 @@ time,
     transform: none;
   }
 }
+
+/* Hide GHL's chat bubble while the mobile menu is open, so it can't cover
+   the menu's buttons. Its size and position are set in ChatWidgetFit.tsx. */
+body:has([aria-controls="swb-primary-menu"][aria-expanded="true"]) chat-widget {
+  display: none;
+}

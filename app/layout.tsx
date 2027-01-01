@@ -3,6 +3,7 @@ import "./globals.css";
 import styles from "./layout.module.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ChatWidgetFit from "./components/ChatWidgetFit";
 import Script from "next/script";
 import { SmoothScroll } from "@/app/components/motion";
 
@@ -118,6 +119,7 @@ export default function RootLayout({
           data-widget-id={GHL_CHAT_WIDGET_ID}
           strategy="lazyOnload"
         />
+        <ChatWidgetFit />
       </body>
     </html>
   );

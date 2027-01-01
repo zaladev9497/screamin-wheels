@@ -1,6 +1,7 @@
 "use client";
 
 import Script from "next/script";
+import { useEffect, useRef } from "react";
 import styles from "./GhlForm.module.css";
 
 /* -----------------------------------------------------------------------------
@@ -34,6 +35,14 @@ import styles from "./GhlForm.module.css";
    3. THE REDIRECT. Any post-submit redirect is configured in GHL and must
       target the PARENT window, not the iframe - otherwise the destination
       opens inside this box at form width. Verify on a real submission.
+
+   After a submit that shows GHL's on-page message instead of redirecting
+   (the under-$2,500 path), the iframe keeps the full form height and GHL
+   centres the message in it, so a visitor who just clicked the button at
+   the bottom sees an empty white box. GHL posts ["set-sticky-contacts", ...]
+   to this page at the moment of submit (checked on a real submission,
+   2027-01-01), so we use that to bring the middle of the box - where the
+   message is - into view.
 
    One known failure mode: data-cookie-consent="true" with provider "auto"
    makes the embed look for a consent manager on this page. There isn't one.
@@ -77,6 +86,29 @@ export default function GhlForm({
   noScriptText = "This request form needs JavaScript to load.",
 }: GhlFormProps) {
   const frameId = `inline-${formId}`;
+  const frameRef = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    function onMessage(e: MessageEvent) {
+      const frame = frameRef.current;
+      if (!frame || e.source !== frame.contentWindow) return;
+      if (!Array.isArray(e.data) || e.data[0] !== "set-sticky-contacts") return;
+
+      // Give GHL a moment to swap the form for its message.
+      window.setTimeout(() => {
+        const box = frame.getBoundingClientRect();
+        const middle = box.top + box.height / 2;
+        if (middle > 0 && middle < window.innerHeight) return;
+        window.scrollTo({
+          top: window.scrollY + middle - window.innerHeight / 2,
+          behavior: "auto",
+        });
+      }, 400);
+    }
+
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
 
   return (
     <div className={plain ? styles.plain : styles.wrap}>
@@ -91,6 +123,7 @@ export default function GhlForm({
 
       <iframe
         src={`${GHL_FORM_ORIGIN}/${formId}`}
+        ref={frameRef}
         id={frameId}
         title={formName}
         className={styles.frame}
